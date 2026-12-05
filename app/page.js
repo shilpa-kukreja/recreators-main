@@ -9,12 +9,13 @@ import { TestimonialSlider1 } from "@/components/sliders/TestimonialSlider";
 import RiddaLayout from "@/layout/RiddaLayout";
 import Link from "next/link";
 
+
 const page = () => {
   return (
     <RiddaLayout>
       {/* Hero Area Start */}
-      <section className="hero-area-four bgc-black text-white rel z-2">
-        <div className="container px-xxl-0  pt-180 rpt-90">
+      <section className="hero-area-four  text-white rel z-2">
+        <div className="container px-xxl-0  pt-80 rpt-90">
           <div className="row pt-50">
             <div className="col-xl-10">
               <div
@@ -23,14 +24,14 @@ const page = () => {
                 data-aos-duration={1500}
                 data-aos-offset={50}
               >
-                <h1 className="sm:!text-8xl !text-5xl line-clamp-6">
+                <h1 className="sm:!text-8xl !text-[#f9914a] !text-5xl line-clamp-6">
                   Ideas
                   <br />
                   Identity
                   <br />
                   Impact
                 </h1>
-                <p className="!text-xl !text-justify">
+                <p className="!text-xl !text-[#111111] !text-justify">
                   ReCreators is the digital marketing agency for brands who
                   refuse to be forgettable. Packaging that stops the scroll.
                   Branding people actually remember. Websites and campaigns
@@ -40,12 +41,20 @@ const page = () => {
                 </p>
                 <Link
                   href="/project-grid"
-                  className="theme-btn mt-30 rmt-15 mb-65 rmb-30"
+                  className="theme-btn !bg-[#f9914a] !text-white mt-30 rmt-15 mb-20 rmb-30
+    transition-all duration-300 ease-in-out
+    hover:!bg-[#e77d35]
+    hover:!text-white
+    hover:shadow-lg
+    hover:shadow-orange-500/20
+    active:scale-[0.98]"
                 >
-                  <span>Explore Our Projects</span>
+                  <span className="!text-white transition-colors duration-300">
+                    Explore Our Projects
+                  </span>
                 </Link>
                 <h5>300+ Trusted Clients</h5>
-                <div className="trusted-clients mt-25">
+                {/* <div className="trusted-clients mt-25">
                   <img
                     data-aos="fade-right"
                     data-aos-duration={1500}
@@ -88,7 +97,7 @@ const page = () => {
                     src="assets/images/hero/author6.jpg"
                     alt="Author"
                   />
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
@@ -108,14 +117,14 @@ const page = () => {
             />
           </div> */}
 
-          <div className="hero-image">
+          <div className="hero-image !mb-20">
             <img src="assets/images/hero/hero-four.jpg" alt />
           </div>
         </div>
       </section>
       {/* Hero Area End */}
       {/* Counter Area start */}
-      <div className="counter-area bgc-black pt-120 rpt-100 rel z-1">
+      <div className="counter-area  pt-80 rpt-100 rel z-1">
         <div className="row  align-items-center">
           <div
             className="col-xxl-5"
@@ -138,13 +147,13 @@ const page = () => {
           </div> */}
           <span className="marquee-wrap">
             <span className="marquee-inner left">
-              <span className="marquee-item">Web Design Agency</span>
+              <span className="marquee-item !text-[#f9914a]" >Web Design Agency</span>
             </span>
             <span className="marquee-inner left">
-              <span className="marquee-item">Web Design Agency</span>
+              <span className="marquee-item !text-[#f9914a]">Web Design Agency</span>
             </span>
             <span className="marquee-inner left">
-              <span className="marquee-item">Web Design Agency</span>
+              <span className="marquee-item !text-[#f9914a]">Web Design Agency</span>
             </span>
           </span>
         </div>
@@ -221,7 +230,7 @@ const page = () => {
                 <Link
                   href="/project-list"
                   className="theme-btn style-two"
-                  // data-hover="Explore Our Projects"
+                // data-hover="Explore Our Projects"
                 >
                   <span>Explore Our Projects</span>
                 </Link>
@@ -239,18 +248,18 @@ const page = () => {
       <Services />
       {/* Services Area End */}
       {/* Working Process Area Start */}
-      <section className="working-process-area bgc-black text-white rel z-1">
-        <div className="container sm:pt-130 !pt-10 rpt-100 sm:!pb-10 !pb-10 rpb-50">
-          <div className="row justify-content-center">
+      <section className="working-process-area bgc-black text-white rel z-1 !pb-0 !mb-0">
+        <div className="container sm:pt-130 !pt-10 rpt-100 !pb-0 !mb-0">
+         <div className="row sm:!gap-50 !gap-5 justify-content-center rel !mb-0">
             <div className="col-xl-7 col-lg-9 col-md-11">
               <div
-                className="section-title sm:mb-50 !mb-5 text-center"
+                className="section-title  !mb-16 text-center"
                 data-aos="fade-up"
                 data-aos-duration={1500}
                 data-aos-offset={50}
               >
-                <span className="subtitle mt-10 sm:!mb-20 !mb-5">
-Our Process                </span>
+                <span className="subtitle mt-10 sm:!mb-10 !mb-5">
+                  Our Process                </span>
                 <h2>From Curious to Convinced.</h2>
               </div>
             </div>
@@ -289,7 +298,7 @@ Our Process                </span>
               >
                 <div className="content">
                   <h5>
-Design & Strategise    
+                    Design & Strategise
                   </h5>
                   <p>
                     Creative strategy meets design to craft tailored solutions
@@ -321,7 +330,7 @@ Design & Strategise
                 <div className="circle" />
                 <div className="content">
                   <h5>
-Build & Refine            
+                    Build & Refine
                   </h5>
                   <p>
                     We design, develop, and test- with your feedback shaping every single round.
@@ -339,7 +348,7 @@ Build & Refine
               >
                 <div className="content">
                   <h5>
-                  Launch & Grow
+                    Launch & Grow
                   </h5>
                   <p>
                     We launch, we learn, we level up- growth doesn't stop when the site goes live.
@@ -392,10 +401,10 @@ Build & Refine
                 data-aos-offset={50}
               >
                 <a
-                  href="assets/images/projects/project-image1.jpg"
+                  href="assets/images/projects/Project1.png"
                   className="image"
                 >
-                  <img src="assets/images/projects/Group1.png" alt="Project" />
+                  <img src="assets/images/projects/Project1.png" alt="Project" />
                 </a>
                 <div className="content">
                   <span className="category">Marketing</span>
@@ -413,10 +422,10 @@ Build & Refine
                 data-aos-offset={50}
               >
                 <a
-                  href="assets/images/projects/project-image2.jpg"
+                  href="assets/images/projects/Project4.png"
                   className="image"
                 >
-                  <img src="assets/images/projects/Group2.png" alt="Project" />
+                  <img src="assets/images/projects/Project4.png" alt="Project" />
                 </a>
                 <div className="content">
                   <span className="category">Marketing</span>
@@ -434,10 +443,10 @@ Build & Refine
                 data-aos-offset={50}
               >
                 <a
-                  href="assets/images/projects/project-image2.jpg"
+                  href="assets/images/projects/Project5.png"
                   className="image"
                 >
-                  <img src="assets/images/projects/Group3.png" alt="Project" />
+                  <img src="assets/images/projects/Project5.png" alt="Project" />
                 </a>
                 <div className="content">
                   <span className="category">Marketing</span>
@@ -455,10 +464,10 @@ Build & Refine
                 data-aos-offset={50}
               >
                 <a
-                  href="assets/images/projects/project-image4.jpg"
+                  href="assets/images/projects/Project2.png"
                   className="image"
                 >
-                  <img src="assets/images/projects/Group4.png" alt="Project" />
+                  <img src="assets/images/projects/Project2.png" alt="Project" />
                 </a>
                 <div className="content">
                   <span className="category">Marketing</span>
@@ -476,10 +485,10 @@ Build & Refine
                 data-aos-offset={50}
               >
                 <a
-                  href="assets/images/projects/project-image5.jpg"
+                  href="assets/images/projects/Project3.png"
                   className="image"
                 >
-                  <img src="assets/images/projects/Group5.png" alt="Project" />
+                  <img src="assets/images/projects/Project3.png" alt="Project" />
                 </a>
                 <div className="content">
                   <span className="category">Marketing</span>
@@ -497,10 +506,10 @@ Build & Refine
                 data-aos-offset={50}
               >
                 <a
-                  href="assets/images/projects/project-image6.jpg"
+                  href="assets/images/projects/Project6.png"
                   className="image"
                 >
-                  <img src="assets/images/projects/Group1.png" alt="Project" />
+                  <img src="assets/images/projects/Project6.png" alt="Project" />
                 </a>
                 <div className="content">
                   <span className="category">Marketing</span>
@@ -514,7 +523,7 @@ Build & Refine
               <Link
                 href="project-grid"
                 className="theme-btn style-two mt-20"
-                // data-hover="Explore Projects"
+              // data-hover="Explore Projects"
               >
                 <span>Explore Projects</span>
               </Link>

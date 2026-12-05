@@ -20,7 +20,7 @@ export default function CrmHero() {
 
   return (
     <section
-      className="!relative !w-full !overflow-hidden !bg-[#0A0A0F] !text-white !mt-10"
+      className="!relative !w-full !overflow-hidden !bg-[#0A0A0F] !text-white !mt-16"
       style={{ "--brand": "#FF6B35" }} // 🎨 change to your logo color
     >
       {/* Glow */}

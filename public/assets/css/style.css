@@ -6755,7 +6755,7 @@ h6, .h6, .tab-style-one li button, .about-circles .circle, .faq-nav li a {
   bottom: 10%;
   max-width: 15%; }
 
-.work-process-shapes:after {
+/* .work-process-shapes:after {
   content: '';
   z-index: -1;
   position: absolute;
@@ -6772,27 +6772,9 @@ h6, .h6, .tab-style-one li button, .about-circles .circle, .faq-nav li a {
   @media only screen and (max-width: 1199px) {
     .work-process-shapes:after {
       width: 300px;
-      height: 100px; } }
+      height: 100px; } } */
 
-.hero-area-shapes:before {
-  content: '';
-  z-index: -1;
-  position: absolute;
-  left: 0;
-  top: 30%;
-  width: 1000px;
-  height: 300px;
-  -webkit-filter: blur(100px);
-  filter: blur(100px);
-  /* background: var(--ridda-primary-color); */
-  background: #f9881f;
-  -webkit-transform: translate(-10%) rotate(-9.61deg);
-  -ms-transform: translate(-10%) rotate(-9.61deg);
-  transform: translate(-10%) rotate(-9.61deg); }
-  @media only screen and (max-width: 991px) {
-    .hero-area-shapes:before {
-      width: 500px;
-      height: 200px; } }
+
 
 .hero-area-shapes .shape {
   z-index: -1;

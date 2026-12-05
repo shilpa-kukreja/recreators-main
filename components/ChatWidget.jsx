@@ -219,7 +219,7 @@ export default function ChatWidget() {
                 <h3 className="!text-[15px] !font-semibold !text-white !tracking-[-0.01em] !truncate">
                   ReCreators AI
                 </h3>
-                <span
+                {/* <span
                   className="!rounded-full !border !px-2 !py-[3px] !text-[9px] !font-bold !uppercase !tracking-[0.1em]"
                   style={{
                     borderColor: 'rgba(249,145,74,0.4)',
@@ -229,7 +229,7 @@ export default function ChatWidget() {
                   }}
                 >
                   AI
-                </span>
+                </span> */}
               </div>
               <div className="!mt-1 !flex !items-center !gap-1.5">
                 <span className="!relative !flex !h-1.5 !w-1.5">

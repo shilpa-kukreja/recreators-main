@@ -3,7 +3,7 @@ import Link from "next/link";
 const PageBanner = ({ pageTitle, pageName, textCenter = false }) => {
   return (
     <section className="page-banner-area bgc-black text-white rel z-1 overflow-hidden">
-      <div className="container   py-200 rpt-100 rpb-120">
+      <div className="container   !py-20 rpt-100 rpb-120">
         <div
           className={`banner-inner px-xl-4 pt-90 ${
             textCenter ? "text-center" : ""
@@ -36,9 +36,9 @@ const PageBanner = ({ pageTitle, pageName, textCenter = false }) => {
         </div>
       </div>
       <div className="page-banner-shapes">
-        <div className={`shape ${textCenter ? "position-two" : ""}`}>
+        {/* <div className={`shape ${textCenter ? "position-two" : ""}`}>
           <img src="/assets/images/shapes/hero-shape.png" alt="Shape" />
-        </div>
+        </div> */}
         {/* {!textCenter && (
           <div
             className="banner-image"
@@ -52,7 +52,7 @@ const PageBanner = ({ pageTitle, pageName, textCenter = false }) => {
 
         <span className="marquee-wrap">
           <span className="marquee-inner left">
-            <span className="marquee-item">Recreators design and media private limited</span>
+            <span className="marquee-item ">Recreators design and media private limited</span>
           </span>
           <span className="marquee-inner left">
             <span className="marquee-item">Web Design Agency</span>
