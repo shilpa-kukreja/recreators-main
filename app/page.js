@@ -422,10 +422,10 @@ const page = () => {
                 data-aos-offset={50}
               >
                 <a
-                  href="assets/images/projects/Project4.png"
+                  href="assets/images/projects/project4.png"
                   className="image"
                 >
-                  <img src="assets/images/projects/Project4.png" alt="Project" />
+                  <img src="assets/images/projects/project4.png" alt="Project" />
                 </a>
                 <div className="content">
                   <span className="category">Marketing</span>
@@ -443,10 +443,10 @@ const page = () => {
                 data-aos-offset={50}
               >
                 <a
-                  href="assets/images/projects/Project5.png"
+                  href="assets/images/projects/project5.png"
                   className="image"
                 >
-                  <img src="assets/images/projects/Project5.png" alt="Project" />
+                  <img src="assets/images/projects/project5.png" alt="Project" />
                 </a>
                 <div className="content">
                   <span className="category">Marketing</span>
@@ -485,10 +485,10 @@ const page = () => {
                 data-aos-offset={50}
               >
                 <a
-                  href="assets/images/projects/Project3.png"
+                  href="assets/images/projects/project3.png"
                   className="image"
                 >
-                  <img src="assets/images/projects/Project3.png" alt="Project" />
+                  <img src="assets/images/projects/project3.png" alt="Project" />
                 </a>
                 <div className="content">
                   <span className="category">Marketing</span>
@@ -506,10 +506,10 @@ const page = () => {
                 data-aos-offset={50}
               >
                 <a
-                  href="assets/images/projects/Project6.png"
+                  href="assets/images/projects/project6.png"
                   className="image"
                 >
-                  <img src="assets/images/projects/Project6.png" alt="Project" />
+                  <img src="assets/images/projects/project6.png" alt="Project" />
                 </a>
                 <div className="content">
                   <span className="category">Marketing</span>
