@@ -135,6 +135,7 @@ import PackagingTestimonialsSection from "@/components/Packaging-design/Packagin
 import PackagingFaqSection from "@/components/Packaging-design/PackagingFaqSection";
 import PackagingEnquirySection from "@/components/Packaging-design/PackagingEnquirySection";
 import PackagingFooter from "@/components/Packaging-design/PackagingFooter";
+import MobileStickyActionBar from "@/components/Packaging-design/MobileStickyActionBar";
 
 
 
@@ -162,6 +163,7 @@ export default function PackagingDesignPage() {
       <PackagingFaqSection/>
       <PackagingEnquirySection/>
       <PackagingFooter/>
+      <MobileStickyActionBar/>
     </main>
   );
 }
