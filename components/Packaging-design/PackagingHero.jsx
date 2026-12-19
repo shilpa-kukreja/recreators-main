@@ -158,13 +158,13 @@ export default function PackagingHero() {
           className="!pointer-events-none !absolute !inset-0 !bg-[radial-gradient(#d4d4d8_1px,transparent_1px)] !bg-[length:28px_28px] !opacity-30"
         />
 
-        <div
+        {/* <div
           aria-hidden="true"
           style={{
             transform: `translate(${mousePos.x * -0.7}px, ${mousePos.y * -0.7}px)`,
           }}
           className="!pointer-events-none !absolute !left-1/2 !top-10 !-z-0 !h-[300px] !w-[680px] !-translate-x-1/2 !rounded-full !bg-gradient-to-tr !from-[#E61C6D]/12 !via-[#C5F021]/20 !to-[#F04423]/12 !blur-3xl !transition-transform !duration-200 !ease-out"
-        />
+        /> */}
 
         <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 !text-center sm:!px-6 lg:!px-8">
           {/* Compact Top Row: Eyebrow + Legacy */}

@@ -165,7 +165,7 @@ export default function PackagingBeforeAfterSection() {
       className="!relative !block !border-t !border-neutral-200/80 !bg-white !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
       {/* Clean White Studio Grid + Soft Depth Glow */}
-      <div
+      {/* <div
         aria-hidden="true"
         className="!pointer-events-none !absolute !inset-0 !bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] !bg-[length:26px_26px] !opacity-45"
       />
@@ -176,16 +176,16 @@ export default function PackagingBeforeAfterSection() {
       <div
         aria-hidden="true"
         className="!pointer-events-none !absolute !-right-32 !bottom-16 !h-[420px] !w-[420px] !rounded-full !bg-[#164E54]/10 !blur-3xl"
-      />
+      /> */}
 
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-center !gap-12 lg:!grid-cols-12 lg:!gap-14">
           {/* Left Editorial Column */}
           <div className="lg:!col-span-5">
-            <div className="!mb-5 !inline-flex !items-center !gap-2 !rounded-full !border !border-neutral-200 !bg-neutral-50 !px-3.5 !py-1.5 !text-xs !font-bold !text-neutral-700 !shadow-2xs">
+            {/* <div className="!mb-5 !inline-flex !items-center !gap-2 !rounded-full !border !border-neutral-200 !bg-neutral-50 !px-3.5 !py-1.5 !text-xs !font-bold !text-neutral-700 !shadow-2xs">
               <Sparkles className="!h-3.5 !w-3.5 !text-[#C2410C]" />
               <span>Perception Shift · Before &amp; After</span>
-            </div>
+            </div> */}
 
             <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.5rem] !font-black !leading-[1.03] !tracking-[-0.03em] !text-neutral-950">
               {current.headlineStart}{" "}

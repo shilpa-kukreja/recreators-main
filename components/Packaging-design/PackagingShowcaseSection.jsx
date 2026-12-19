@@ -641,7 +641,7 @@ export default function PackagingShowcaseSection() {
       id="work"
       className="!relative !block !border-t !border-neutral-100 !bg-white !py-20 !text-neutral-950 !opacity-100 !overflow-x-clip sm:!py-12"
     >
-      <div
+      {/* <div
         aria-hidden="true"
         className="!pointer-events-none !absolute !inset-0 !bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] !bg-[length:26px_26px] !opacity-45"
       />
@@ -652,15 +652,15 @@ export default function PackagingShowcaseSection() {
       <div
         aria-hidden="true"
         className="!pointer-events-none !absolute !-left-28 !bottom-24 !h-[360px] !w-[360px] !rounded-full !bg-[#E61C6D]/8 !blur-3xl"
-      />
+      /> */}
 
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-center !gap-10 lg:!grid-cols-12 lg:!gap-12">
           <div className="lg:!col-span-6">
-            <div className="!mb-4 !inline-flex !items-center !gap-2 !rounded-full !border !border-neutral-200 !bg-neutral-50 !px-3.5 !py-1.5 !text-xs !font-bold !text-neutral-700">
+            {/* <div className="!mb-4 !inline-flex !items-center !gap-2 !rounded-full !border !border-neutral-200 !bg-neutral-50 !px-3.5 !py-1.5 !text-xs !font-bold !text-neutral-700">
               <Sparkles className="!h-3.5 !w-3.5 !text-[#E61C6D]" />
               <span>Structural &amp; Shelf Packaging</span>
-            </div>
+            </div> */}
 
             <h2 className="!text-4xl !font-black !leading-[1.03] !tracking-[-0.03em] !text-neutral-950 sm:!text-5xl lg:!text-[3.6rem]">
               Packaging that gets{" "}
@@ -715,12 +715,12 @@ export default function PackagingShowcaseSection() {
               {/* <p className="!text-xs !font-bold !uppercase !tracking-[0.18em] !text-neutral-500">
                 Drag or scroll to explore packs
               </p> */}
-              <div className="!hidden !h-1 !w-24 !overflow-hidden !rounded-full !bg-neutral-200 sm:!block">
+              {/* <div className="!hidden !h-1 !w-24 !overflow-hidden !rounded-full !bg-neutral-200 sm:!block">
                 <div
                   style={{ width: `${Math.round(progressRatio * 100)}%` }}
                   className="!h-full !rounded-full !bg-neutral-950 !transition-[width] !duration-150"
                 />
-              </div>
+              </div> */}
             </div>
 
             <div className="!flex !items-center !gap-2.5">
