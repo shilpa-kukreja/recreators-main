@@ -188,13 +188,21 @@ export default function PackagingHero() {
             }}
             className="group !flex !items-center !gap-1 focus:!outline-none"
           >
-            <div className="!flex !flex-col !items-start !leading-none">
-              <span className="!h-1.5 !w-1.5 !rounded-[1px] !bg-[#F04423] !mb-0.5 !transition-transform !duration-300 group-hover:!translate-x-1" />
-              <span className="!text-xl !font-black !tracking-tighter !text-white">
-                RE<span className="!text-[#F04423]">.</span>
-              </span>
-              <span className="!h-1.5 !w-1.5 !rounded-[1px] !bg-[#F04423] !mt-0.5 !transition-transform !duration-300 group-hover:!-translate-x-1" />
-            </div>
+            <div className="!relative !flex !h-10 !items-center !overflow-hidden">
+  <img
+    src="/assets/images/landing-page/RCLogo.png"
+    alt="Recreators"
+    className="!h-8 !w-auto !object-contain !transition-transform !duration-300 group-hover:!scale-105"
+    onError={(e) => {
+      e.currentTarget.style.display = "none";
+      const fallback = e.currentTarget.nextElementSibling;
+      if (fallback) fallback.style.display = "inline-flex";
+    }}
+  />
+  <span className="!hidden !items-center !text-xl !font-black !tracking-tighter !text-white">
+    RE<span className="!text-[#F04423]">.</span>
+  </span>
+</div>
           </a>
 
           {/* Desktop Section Links */}
@@ -221,7 +229,7 @@ export default function PackagingHero() {
           {/* Right CTA + Mobile Menu Trigger */}
           <div className="!flex !items-center !gap-2">
             <a
-              href="https://wa.me/910000000000?text=Hi%20Recreators%2C%20I%27m%20interested%20in%20Packaging%20Design"
+              href="https://wa.me/919811247795?text=Hi%20Recreators%2C%20I%27m%20interested%20in%20Packaging%20Design"
               target="_blank"
               rel="noopener noreferrer"
               className="group !inline-flex !items-center !gap-1.5 !rounded-xl !bg-[#F04423] !px-3 sm:!px-4 !py-2 !text-xs sm:!text-sm !font-bold !text-white !shadow-[0_8px_24px_rgba(240,68,35,0.35)] !transition-all !duration-200 hover:!bg-[#e03a1a] hover:!-translate-y-0.5"
@@ -309,7 +317,7 @@ export default function PackagingHero() {
           {/* Drawer Footer CTA */}
           <div className="!mt-4 !border-t !border-white/10 !pt-4">
             <a
-              href="https://wa.me/910000000000?text=Hi%20Recreators%2C%20I%27m%20interested%20in%20Packaging%20Design"
+              href="https://wa.me/919811247795?text=Hi%20Recreators%2C%20I%27m%20interested%20in%20Packaging%20Design"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setDrawerOpen(false)}

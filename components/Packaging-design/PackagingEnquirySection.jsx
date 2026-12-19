@@ -13,10 +13,10 @@ import {
   AlertCircle,
 } from "lucide-react";
 
-const PHONE_DISPLAY = "+91 73409 06729";
-const PHONE_TEL = "tel:+917340906729";
-const WHATSAPP_NUMBER = "917340906729";
-const EMAIL_ADDRESS = "info@desigyn.com";
+const PHONE_DISPLAY = "+919811247795";
+const PHONE_TEL = "tel:+919811247795";
+const WHATSAPP_NUMBER = "919811247795";
+const EMAIL_ADDRESS = "shilpa@recreatorsdesign.com";
 
 const serviceOptions = [
   "Packaging & dielines",

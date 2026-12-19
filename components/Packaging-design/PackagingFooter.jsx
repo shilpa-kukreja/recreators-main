@@ -4,9 +4,9 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUp, Copy, Check, ArrowUpRight, Mail, Phone } from "lucide-react";
 
-const EMAIL = "info@desigyn.com";
-const PHONE_DISPLAY = "+91 73409 06729";
-const PHONE_TEL = "tel:+917340906729";
+const EMAIL = "shilpa@recreatorsdesign.com";
+const PHONE_DISPLAY = "+91 98112 47795";
+const PHONE_TEL = "tel:+919811247795";
 
 const navLinks = [
   { label: "Main site", href: "/" },
@@ -79,13 +79,21 @@ export default function PackagingFooter() {
               aria-label="Desigyn Agency Home"
               className="!inline-flex !items-center !gap-3 !group"
             >
-              <div className="!relative !inline-flex !flex-col !items-start !justify-center !leading-none">
-                <span className="!h-2 !w-2.5 !rounded-[1px] !bg-[#F04423] !mb-1 !transition-transform !duration-300 group-hover:!scale-x-150" />
-                <span className="!text-4xl sm:!text-5xl !font-black !tracking-[-0.06em] !text-[#0A0A0B]">
-                  RE.
-                </span>
-                <span className="!h-2 !w-2.5 !rounded-[1px] !bg-[#F04423] !mt-1 !transition-transform !duration-300 group-hover:!scale-x-150" />
-              </div>
+                  <div className="!relative !flex !h-10 !items-center !overflow-hidden">
+  <img
+    src="/assets/images/landing-page/RCLogo.png"
+    alt="Recreators"
+    className="!h-8 !w-auto !object-contain !transition-transform !duration-300 group-hover:!scale-105"
+    onError={(e) => {
+      e.currentTarget.style.display = "none";
+      const fallback = e.currentTarget.nextElementSibling;
+      if (fallback) fallback.style.display = "inline-flex";
+    }}
+  />
+  <span className="!hidden !items-center !text-xl !font-black !tracking-tighter !text-white">
+    RE<span className="!text-[#F04423]">.</span>
+  </span>
+</div>
               {/* <div className="!flex !flex-col !border-l !border-neutral-200 !pl-4">
                 <span className="!text-sm !font-extrabold !tracking-tight !text-[#0A0A0B]">
                   Desigyn Agency
@@ -166,7 +174,7 @@ export default function PackagingFooter() {
           <p className="!text-xs sm:!text-sm !font-medium !text-neutral-500">
             © 2026{" "}
             <strong className="!font-bold !text-[#0A0A0B]">
-              Desigyn Agency
+              Recreators Design Agency
             </strong>{" "}
             · {EMAIL} · {PHONE_DISPLAY}
           </p>
