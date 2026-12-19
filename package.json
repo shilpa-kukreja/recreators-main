@@ -22,6 +22,7 @@
     "lucide-react": "^0.544.0",
     "mongodb": "^7.10.1",
     "next": "^14.2.35",
+    "nodemailer": "^10.6.8",
     "postcss": "^8.5.35",
     "prop-types": "^15.8.1",
     "react": "^18.3.1",

@@ -97,10 +97,39 @@ export default function PackagingInquirySection() {
     }
   };
 
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
+ const handleFormSubmit = async (e) => {
+  e.preventDefault();
+  setSubmitError("");
+  setSending(true);
+
+  try {
+    const response = await fetch("/api/inquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: formData.name,
+        contact: formData.contact,
+        timeline: formData.timeline,
+        services: selectedHelp.join(", ") || "Not specified",
+        stage: selectedStage || "Not specified",
+        message: formData.notes || messageValue,
+      }),
+    });
+
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Could not send email right now.");
+    }
+
     setSubmitted(true);
-  };
+  } catch (err) {
+    setSubmitError(
+      err?.message || "Failed to send email. Please try WhatsApp instead."
+    );
+  } finally {
+    setSending(false);
+  }
+};
 
   return (
     <section
