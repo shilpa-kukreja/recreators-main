@@ -270,7 +270,7 @@ export default function PackagingBrandingSection() {
     <section
       ref={sectionRef}
       id="branding"
-      className="!relative !block !border-t !border-neutral-200/80 !bg-white !py-12 sm:!py-16 !text-neutral-950"
+      className="!relative !block !border-t !overflow-x-clip !border-neutral-200/80 !bg-white !py-12 sm:!py-16 !text-neutral-950"
     >
       {/* Subtle White Studio Grid + Cohesive Accent Halos */}
       {/* <div

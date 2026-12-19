@@ -116,10 +116,10 @@ function TestimonialCard({ item, isVisible, onPlay }) {
         >
           <Play className="!ml-0.5 !h-4 !w-4 !fill-current" />
         </button>
-
+{/* 
         <span className="!pointer-events-none !absolute !top-4 !left-4 !rounded-full !border !border-white/15 !bg-black/60 !px-3 !py-1 !text-[10px] !font-bold !uppercase !tracking-wider !text-white !backdrop-blur-md">
           {item.brand}
-        </span>
+        </span> */}
       </div>
 
       {/* Right Editorial Quote Panel */}
@@ -134,9 +134,9 @@ function TestimonialCard({ item, isVisible, onPlay }) {
         <div className="!relative !z-10">
           <div className="!flex !items-center !justify-between !gap-2">
             <Quote className="!h-6 !w-6 !text-[#F04423]" />
-            <span className="!rounded-full !border !border-white/12 !bg-white/8 !px-3 !py-1 !text-[11px] !font-bold !text-[#C5F021]">
+            {/* <span className="!rounded-full !border !border-white/12 !bg-white/8 !px-3 !py-1 !text-[11px] !font-bold !text-[#C5F021]">
               {item.metric}
-            </span>
+            </span> */}
           </div>
 
           <p className="!mt-4 !text-base sm:!text-[1.08rem] !font-semibold !leading-snug !text-white">
@@ -149,7 +149,7 @@ function TestimonialCard({ item, isVisible, onPlay }) {
             <p className="!text-sm !font-extrabold !text-white">{item.name}</p>
             <p className="!mt-0.5 !text-xs !text-neutral-400">{item.role}</p>
           </div>
-
+{/* 
           <button
             type="button"
             onClick={() => onPlay(item)}
@@ -157,7 +157,7 @@ function TestimonialCard({ item, isVisible, onPlay }) {
           >
             <span>Watch clip</span>
             <ArrowUpRight className="!h-3.5 !w-3.5" />
-          </button>
+          </button> */}
         </div>
       </div>
     </article>
@@ -261,7 +261,7 @@ export default function PackagingTestimonialsSection() {
           </div>
 
           {/* Pagination Controls */}
-          <div className="!flex !items-center !gap-2.5">
+          {/* <div className="!flex !items-center !gap-2.5">
             <button
               type="button"
               onClick={() => setPageIndex((p) => (p - 1 + totalPages) % totalPages)}
@@ -281,7 +281,7 @@ export default function PackagingTestimonialsSection() {
             >
               <ChevronRight className="!h-4 !w-4" />
             </button>
-          </div>
+          </div> */}
         </div>
 
         {/* 2-Card Editorial Grid */}

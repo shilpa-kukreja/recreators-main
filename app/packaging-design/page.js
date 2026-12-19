@@ -132,6 +132,9 @@ import PackagingWebAppCtaSection from "@/components/Packaging-design/PackagingWe
 import PackagingInquirySection from "@/components/Packaging-design/PackagingInquirySection";
 import PackagingHowItWorksSection from "@/components/Packaging-design/PackagingHowItWorksSection";
 import PackagingTestimonialsSection from "@/components/Packaging-design/PackagingTestimonialsSection";
+import PackagingFaqSection from "@/components/Packaging-design/PackagingFaqSection";
+import PackagingEnquirySection from "@/components/Packaging-design/PackagingEnquirySection";
+import PackagingFooter from "@/components/Packaging-design/PackagingFooter";
 
 
 
@@ -156,6 +159,9 @@ export default function PackagingDesignPage() {
       <PackagingInquirySection/>
       <PackagingHowItWorksSection/>
       <PackagingTestimonialsSection />
+      <PackagingFaqSection/>
+      <PackagingEnquirySection/>
+      <PackagingFooter/>
     </main>
   );
 }
