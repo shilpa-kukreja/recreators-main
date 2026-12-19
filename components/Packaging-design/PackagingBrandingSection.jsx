@@ -226,7 +226,7 @@ export default function PackagingBrandingSection() {
             {card.tag}
           </span> */}
 
-          <button
+          {/* <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
@@ -236,7 +236,7 @@ export default function PackagingBrandingSection() {
             className="!flex !h-10 !w-10 !cursor-pointer !items-center !justify-center !rounded-full !border !border-white/25 !bg-[#0A0A0B]/70 !text-white !backdrop-blur-md !transition-all !duration-300 group-hover:!border-[#C5F021] group-hover:!bg-[#C5F021] group-hover:!text-neutral-950"
           >
             <ArrowUpRight className="!h-4 !w-4" />
-          </button>
+          </button> */}
         </div>
 
         {/* Bottom Editorial Caption + Hover Summary */}
@@ -281,10 +281,10 @@ export default function PackagingBrandingSection() {
         aria-hidden="true"
         className="!pointer-events-none !absolute !-left-36 !top-24 !h-[420px] !w-[420px] !rounded-full !bg-[#E61C6D]/9 !blur-3xl"
       /> */}
-      <div
+      {/* <div
         aria-hidden="true"
         className="!pointer-events-none !absolute !-right-36 !bottom-24 !h-[420px] !w-[420px] !rounded-full !bg-[#C5F021]/14 !blur-3xl"
-      />
+      /> */}
 
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-start !gap-12 lg:!grid-cols-12 lg:!gap-14">

@@ -390,7 +390,7 @@ export default function Packaging3DVisualsSection() {
       className="!relative !block !border-t !border-neutral-200/80 !bg-white !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
       {/* Matching White Studio Grid & Subtle Ambient Glows */}
-      <div
+      {/* <div
         aria-hidden="true"
         className="!pointer-events-none !absolute !inset-0 !bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] !bg-[length:28px_28px] !opacity-40"
       />
@@ -401,7 +401,7 @@ export default function Packaging3DVisualsSection() {
       <div
         aria-hidden="true"
         className="!pointer-events-none !absolute !-right-36 !bottom-20 !h-[420px] !w-[420px] !rounded-full !bg-[#C5F021]/14 !blur-3xl"
-      />
+      /> */}
 
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-center !gap-12 lg:!grid-cols-12 lg:!gap-14">
@@ -607,13 +607,13 @@ export default function Packaging3DVisualsSection() {
         {/* Bottom 6-Card Auto-Playing 3D Motion Strip */}
         <div className="!mt-16 sm:!mt-20 !rounded-[2.25rem] !border !border-neutral-200/80 !bg-neutral-50/80 !p-4 sm:!p-6 !shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
           <div className="!mb-4 !flex !flex-wrap !items-center !justify-between !gap-3 !px-1">
-            <div className="!flex !items-center !gap-2.5">
+            {/* <div className="!flex !items-center !gap-2.5">
               <span className="!h-2 !w-2 !rounded-full !bg-[#C5F021] !ring-4 !ring-[#C5F021]/25" />
               <p className="!text-xs !font-extrabold !uppercase !tracking-[0.18em] !text-neutral-800">
                 Auto-Playing 3D Motion Reels
               </p>
-            </div>
-
+            </div> */}
+{/* 
             <button
               type="button"
               onClick={() => setReelsPaused((p) => !p)}
@@ -621,7 +621,7 @@ export default function Packaging3DVisualsSection() {
             >
               {reelsPaused ? <Play className="!h-3.5 !w-3.5" /> : <Pause className="!h-3.5 !w-3.5" />}
               <span>{reelsPaused ? "Play reels" : "Pause reels"}</span>
-            </button>
+            </button> */}
           </div>
 
           <div className="!flex !gap-4 !overflow-x-auto !pb-2 lg:!grid lg:!grid-cols-6 lg:!overflow-visible lg:!pb-0">

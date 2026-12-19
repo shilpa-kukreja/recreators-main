@@ -218,10 +218,10 @@ export default function PackagingSocialFeedSection() {
         <div className="!grid !grid-cols-1 !items-center !gap-12 lg:!grid-cols-12 lg:!gap-10">
           {/* Left Editorial Column */}
           <div className="lg:!col-span-5">
-            <div className="!mb-5 !inline-flex !items-center !gap-2 !rounded-full !border !border-neutral-200 !bg-white !px-3.5 !py-1.5 !text-xs !font-bold !text-neutral-800 !shadow-2xs">
+            {/* <div className="!mb-5 !inline-flex !items-center !gap-2 !rounded-full !border !border-neutral-200 !bg-white !px-3.5 !py-1.5 !text-xs !font-bold !text-neutral-800 !shadow-2xs">
               <Sparkles className="!h-3.5 !w-3.5 !text-[#E61C6D]" />
               <span>Always-On Content Engine</span>
-            </div>
+            </div> */}
 
             <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.85rem] !font-black !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
               A feed that looks

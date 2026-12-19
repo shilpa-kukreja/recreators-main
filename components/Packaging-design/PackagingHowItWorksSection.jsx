@@ -249,14 +249,14 @@ export default function PackagingHowItWorksSection() {
               </span>
             </h2>
           </div>
-
+{/* 
           <a
             href="#inquiry"
             className="group !inline-flex !items-center !gap-2 !rounded-full !border !border-neutral-200 !bg-white !px-5 !py-2.5 !text-xs sm:!text-sm !font-bold !text-neutral-900 !shadow-2xs !transition hover:!border-[#0A0A0B] hover:!bg-[#0A0A0B] hover:!text-white"
           >
             <span>Start step 01</span>
             <ArrowUpRight className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!translate-x-0.5 group-hover:!-translate-y-0.5" />
-          </a>
+          </a> */}
         </div>
 
         {/* Connected Scroll Progress Rail */}

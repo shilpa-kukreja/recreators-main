@@ -222,14 +222,14 @@ export default function PackagingInquirySection() {
             <div className="!relative !overflow-hidden !rounded-[2.25rem] !border !border-neutral-200/90 !bg-neutral-50 !p-5 sm:!p-7 !shadow-[0_28px_75px_rgba(10,10,11,0.09)]">
               {/* Top Status Bar */}
               <div className="!mb-4 !flex !items-center !justify-between !gap-2">
-                <div className="!flex !items-center !gap-2">
+                {/* <div className="!flex !items-center !gap-2">
                   <span className="!h-2.5 !w-2.5 !rounded-full !bg-[#C5F021] !ring-4 !ring-[#C5F021]/25" />
                   <span className="!text-xs !font-extrabold !uppercase !tracking-[0.14em] !text-neutral-800">
                     {showForm ? "Direct Studio Form" : "Live WhatsApp Draft"}
                   </span>
-                </div>
+                </div> */}
 
-                {!showForm && (
+                {/* {!showForm && (
                   <button
                     type="button"
                     onClick={handleCopy}
@@ -237,7 +237,7 @@ export default function PackagingInquirySection() {
                   >
                     {copied ? "Copied" : "Copy text"}
                   </button>
-                )}
+                )} */}
               </div>
 
               {!showForm ? (
