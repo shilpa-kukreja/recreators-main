@@ -1,0 +1,329 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { MessageCircle, ArrowUpRight, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
+
+const navLinks = [
+  { name: "Packaging", href: "/packaging-design", active: true },
+  { name: "Branding", href: "/branding" },
+  { name: "3D visuals", href: "/3d-visuals" },
+  { name: "Social media", href: "/social-media" },
+  { name: "Film", href: "/film" },
+];
+
+const heroSlides = [
+  {
+    src: "/assets/images/landing-page/slider3.jpg",
+    alt: "FMCG, food, and personal care packaging design showcase",
+    tag: "FMCG & Retail Shelf Impact",
+    stat: "110%",
+    statLabel: "Increase in Purchase Intent",
+  },
+  {
+    src: "/assets/images/landing-page/slider2.jpg",
+    alt: "Luxury structural boxes and tactile finishes",
+    tag: "Structural & Tactile Finishes",
+    stat: "3.4x",
+    statLabel: "Faster Recall on Aisle",
+  },
+  {
+    src: "/assets/images/landing-page/package-design-bunch.webp",
+    alt: "D2C pouch, jar, and label systems",
+    tag: "D2C Ready Mockup Systems",
+    stat: "20+",
+    statLabel: "Years of Packaging Craft",
+  },
+];
+
+export default function PackagingHero() {
+  const [count, setCount] = useState(0);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const currentSlide = heroSlides[activeSlide];
+
+  // Count up to the active slide's numeric target
+  useEffect(() => {
+    const target = parseFloat(currentSlide.stat) || 110;
+    const isDecimal = !Number.isInteger(target);
+    let frame = 0;
+    const totalFrames = 36;
+
+    const timer = setInterval(() => {
+      frame += 1;
+      const progress = Math.min(frame / totalFrames, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = target * eased;
+      setCount(isDecimal ? Number(val.toFixed(1)) : Math.round(val));
+      if (progress >= 1) clearInterval(timer);
+    }, 24);
+
+    return () => clearInterval(timer);
+  }, [activeSlide, currentSlide.stat]);
+
+  // Navbar elevation on scroll
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Auto-advance hero showcase
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 4200);
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
+    setMousePos({ x, y });
+  };
+
+  const goToSlide = (index) => {
+    setActiveSlide((index + heroSlides.length) % heroSlides.length);
+  };
+
+  const statSuffix = currentSlide.stat.includes("%")
+    ? "%"
+    : currentSlide.stat.includes("x")
+    ? "x"
+    : currentSlide.stat.includes("+")
+    ? "+"
+    : "";
+
+  return (
+    <div
+      onMouseMove={handleMouseMove}
+      className="!bg-white !text-neutral-900 !font-sans selection:!bg-[#E61C6D] selection:!text-white !overflow-x-clip"
+    >
+      {/* ==================== NAVBAR ==================== */}
+      <header
+        className={`!sticky !top-0 !z-50 !w-full !transition-all !duration-300 ${
+          isScrolled
+            ? "!bg-[#0A0A0B]/95 !backdrop-blur-xl !shadow-2xl !border-b !border-white/10"
+            : "!bg-[#0A0A0B] !border-b !border-white/5"
+        }`}
+      >
+        <div className="!mx-auto !flex !h-16 !max-w-7xl !items-center !justify-between !px-4 sm:!px-6 lg:!px-8">
+          <Link href="/" className="group !flex !items-center !gap-1 focus:!outline-none">
+            <div className="!flex !flex-col !items-start !leading-none">
+              <span className="!h-1.5 !w-1.5 !rounded-[1px] !bg-[#F04423] !mb-0.5 !transition-transform !duration-300 group-hover:!translate-x-1" />
+              <span className="!text-xl !font-black !tracking-tighter !text-white">
+                RE<span className="!text-[#F04423]">.</span>
+              </span>
+              <span className="!h-1.5 !w-1.5 !rounded-[1px] !bg-[#F04423] !mt-0.5 !transition-transform !duration-300 group-hover:!-translate-x-1" />
+            </div>
+          </Link>
+
+          <nav className="!hidden md:!flex !items-center !gap-1 !rounded-full !border !border-white/10 !bg-[#17171A]/90 !p-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`!rounded-full !px-4 !py-1.5 !text-sm !font-medium !transition-all !duration-200 ${
+                  link.active
+                    ? "!bg-white/15 !text-white !shadow-sm !ring-1 !ring-white/15"
+                    : "!text-neutral-300 hover:!bg-white/5 hover:!text-white"
+                }`}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+
+          <a
+            href="https://wa.me/910000000000?text=Hi%20Recreators%2C%20I%27m%20interested%20in%20Packaging%20Design"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group !inline-flex !items-center !gap-2 !rounded-xl !bg-[#F04423] !px-4 !py-2 !text-sm !font-bold !text-white !shadow-[0_8px_24px_rgba(240,68,35,0.35)] !transition-all !duration-200 hover:!bg-[#e03a1a] hover:!-translate-y-0.5"
+          >
+            <MessageCircle className="!h-4 !w-4 !fill-white/20 !transition-transform !duration-200 group-hover:!scale-110" />
+            <span>WhatsApp us</span>
+          </a>
+        </div>
+      </header>
+
+      {/* ==================== COMPACT ABOVE-THE-FOLD HERO ==================== */}
+      <section className="!relative !bg-white !pt-6 !pb-10 sm:!pt-8 sm:!pb-14">
+        <div
+          aria-hidden="true"
+          className="!pointer-events-none !absolute !inset-0 !bg-[radial-gradient(#d4d4d8_1px,transparent_1px)] !bg-[length:28px_28px] !opacity-30"
+        />
+
+        <div
+          aria-hidden="true"
+          style={{
+            transform: `translate(${mousePos.x * -0.7}px, ${mousePos.y * -0.7}px)`,
+          }}
+          className="!pointer-events-none !absolute !left-1/2 !top-10 !-z-0 !h-[300px] !w-[680px] !-translate-x-1/2 !rounded-full !bg-gradient-to-tr !from-[#E61C6D]/12 !via-[#C5F021]/20 !to-[#F04423]/12 !blur-3xl !transition-transform !duration-200 !ease-out"
+        />
+
+        <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 !text-center sm:!px-6 lg:!px-8">
+          {/* Compact Top Row: Eyebrow + Legacy */}
+          <div className="!mb-3 !flex !flex-wrap !items-center !justify-center !gap-2">
+            <div className="!inline-flex !items-center !gap-1.5 !rounded-full !border !border-neutral-200 !bg-white/90 !px-3.5 !py-1 !shadow-xs">
+              <Sparkles className="!h-3.5 !w-3.5 !text-[#E61C6D]" />
+              <span className="!text-[11px] !font-extrabold !uppercase !tracking-[0.18em] !text-neutral-800">
+                Packaging Design Company &amp; Branding Agency India
+              </span>
+            </div>
+            <span className="!rounded-full !bg-neutral-100 !px-3 !py-1 !text-[11px] !font-bold !text-neutral-600">
+              Since 2003
+            </span>
+          </div>
+
+          {/* Tighter Display Headline */}
+          <h1 className="!mx-auto !max-w-5xl !text-3xl !font-black !tracking-[-0.03em] !text-neutral-950 sm:!text-5xl lg:!text-[3.5rem] lg:!leading-[1.05]">
+            We Build Brands That Perform –{" "}
+            <span className="!relative !inline-block !text-[#E61C6D]">
+              Guaranteed.
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 280 14"
+                className="!absolute !-bottom-1.5 !left-0 !w-full !text-[#C5F021]"
+                fill="none"
+              >
+                <path
+                  d="M2 10C65 3 190 1 278 9"
+                  stroke="currentColor"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </h1>
+
+          {/* Inline CTA Bar */}
+          <div className="!mt-4 !flex !flex-wrap !items-center !justify-center !gap-2.5">
+            <a
+              href="#work"
+              className="group !inline-flex !items-center !gap-1.5 !rounded-full !bg-neutral-950 !px-5 !py-2 !text-xs sm:!text-sm !font-bold !text-white !shadow-md !transition-all !duration-200 hover:!bg-neutral-800"
+            >
+              <span>View Packaging Work</span>
+              <ArrowUpRight className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!translate-x-0.5 group-hover:!-translate-y-0.5" />
+            </a>
+            <a
+              href="#quote"
+              className="!inline-flex !items-center !gap-1.5 !rounded-full !border !border-neutral-200 !bg-white !px-5 !py-2 !text-xs sm:!text-sm !font-bold !text-neutral-900 !transition-all !duration-200 hover:!border-neutral-400"
+            >
+              Get a Quote
+            </a>
+          </div>
+
+          {/* ==================== AUTO-CHANGING HERO STAGE ==================== */}
+          <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            className="!relative !mx-auto !mt-6 !max-w-6xl !overflow-hidden !rounded-3xl !border !border-neutral-200/80 !bg-neutral-950 !shadow-[0_24px_70px_rgba(10,10,11,0.16)]"
+          >
+            {/* Top Auto-Cycle Progress Bars */}
+            {/* <div className="!absolute !top-0 !left-0 !right-0 !z-30 !grid !grid-cols-3 !gap-1.5 !p-3">
+              {heroSlides.map((slide, idx) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => goToSlide(idx)}
+                  aria-label={`Show slide ${idx + 1}`}
+                  className="!h-1 !w-full !overflow-hidden !rounded-full !bg-white/25 !cursor-pointer"
+                >
+                  <span
+                    className={`!block !h-full !rounded-full !bg-[#C5F021] !transition-all ${
+                      idx === activeSlide
+                        ? "!w-full !duration-[4200ms] !ease-linear"
+                        : idx < activeSlide
+                        ? "!w-full !duration-200"
+                        : "!w-0 !duration-200"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div> */}
+
+            {/* Slides Container */}
+            <div className="!relative !h-[300px] sm:!h-[390px] lg:!h-[440px] !w-full">
+              {heroSlides.map((slide, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <div
+                    key={slide.src}
+                    style={{
+                      transform: isActive
+                        ? `translate3d(${mousePos.x * 0.25}px, ${mousePos.y * 0.25}px, 0) scale(1.03)`
+                        : "scale(1.08)",
+                    }}
+                    className={`!absolute !inset-0 !transition-all !duration-700 !ease-out ${
+                      isActive
+                        ? "!opacity-100 !z-10"
+                        : "!opacity-0 !z-0 !pointer-events-none"
+                    }`}
+                  >
+                    <img
+                      src={slide.src}
+                      alt={slide.alt}
+                      className="!h-full !w-full !object-cover"
+                    />
+                    {/* <div className="!absolute !inset-0 !bg-gradient-to-t !from-black/65 !via-black/15 !to-black/25" /> */}
+                  </div>
+                );
+              })}
+
+              {/* Floating Neon Lime Stat Badge */}
+             
+             <div
+  style={{
+    transform: `translateX(calc(-50% + ${mousePos.x * -0.55}px)) translateY(${mousePos.y * -0.55}px)`,
+  }}
+  className="!absolute !left-1/2 !bottom-20 !z-20 !flex !h-28 !w-28 sm:!h-36 sm:!w-36 !flex-col !items-center !justify-center !rounded-full !bg-[#C5F021] !text-center !shadow-[0_18px_45px_rgba(197,240,33,0.45)] !ring-6 !ring-white/30 !transition-transform !duration-200 !ease-out"
+>
+  <span className="!text-3xl sm:!text-4xl !font-black !tracking-tight !text-neutral-950 !tabular-nums">
+    {count}
+    {statSuffix}
+  </span>
+
+  <span className="!mt-0.5 !max-w-[96px] !text-[10px] sm:!text-[11px] !font-extrabold !leading-tight !text-neutral-900">
+    {currentSlide.statLabel}
+  </span>
+</div>
+
+              {/* Bottom Caption & Controls */}
+              <div className="!absolute !bottom-0 !left-0 !right-0 !z-20 !flex !items-end !justify-between !gap-4 !p-4 sm:!p-6">
+                {/* <div className="!text-left">
+                  <span className="!inline-flex !items-center !rounded-full !bg-white/15 !px-3 !py-1 !text-[11px] !font-bold !text-white !backdrop-blur-md">
+                    {currentSlide.tag}
+                  </span>
+                </div> */}
+
+                {/* <div className="!flex !items-center !gap-2">
+                  <button
+                    type="button"
+                    onClick={() => goToSlide(activeSlide - 1)}
+                    aria-label="Previous packaging slide"
+                    className="!flex !h-9 !w-9 !items-center !justify-center !rounded-full !border !border-white/20 !bg-black/45 !text-white !backdrop-blur-md !transition hover:!bg-white !hover:text-neutral-950 !cursor-pointer"
+                  >
+                    <ChevronLeft className="!h-4 !w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goToSlide(activeSlide + 1)}
+                    aria-label="Next packaging slide"
+                    className="!flex !h-9 !w-9 !items-center !justify-center !rounded-full !border !border-white/20 !bg-black/45 !text-white !backdrop-blur-md !transition hover:!bg-white !hover:text-neutral-950 !cursor-pointer"
+                  >
+                    <ChevronRight className="!h-4 !w-4" />
+                  </button>
+                </div> */}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
