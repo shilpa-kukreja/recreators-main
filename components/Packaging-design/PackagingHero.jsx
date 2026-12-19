@@ -1,16 +1,34 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { MessageCircle, ArrowUpRight, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  MessageCircle,
+  ArrowUpRight,
+  Sparkles,
+  ChevronLeft,
+  ChevronRight,
+  Menu,
+  X,
+} from "lucide-react";
 
 const navLinks = [
-  { name: "Packaging", href: "/packaging-design", active: true },
-  { name: "Branding", href: "/branding" },
-  { name: "3D visuals", href: "/3d-visuals" },
-  { name: "Social media", href: "/social-media" },
-  { name: "Film", href: "/film" },
+  { name: "Packaging", href: "#packaging-showcase", id: "packaging-showcase" },
+  { name: "Branding", href: "#branding", id: "branding" },
+  { name: "3D visuals", href: "#3d-visuals", id: "3d-visuals" },
+  { name: "Social media", href: "#social-media", id: "social-media" },
+  { name: "Films", href: "#films", id: "films" },
+  { name: "FAQ", href: "#faq", id: "faq" },
 ];
+
+const drawerExtraLinks = [
+  { name: "Before & after", href: "#before-after", id: "before-after" },
+  { name: "Brief builder", href: "#inquiry", id: "inquiry" },
+  { name: "How it works", href: "#how-it-works", id: "how-it-works" },
+  { name: "Client stories", href: "#brands", id: "brands" },
+  { name: "Enquiry form", href: "#enquiry", id: "enquiry" },
+];
+
+const allSectionLinks = [...navLinks, ...drawerExtraLinks];
 
 const heroSlides = [
   {
@@ -42,6 +60,8 @@ export default function PackagingHero() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("packaging-showcase");
 
   const currentSlide = heroSlides[activeSlide];
 
@@ -64,12 +84,29 @@ export default function PackagingHero() {
     return () => clearInterval(timer);
   }, [activeSlide, currentSlide.stat]);
 
-  // Navbar elevation on scroll
+  // Navbar elevation + active section scroll spy
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 12);
+
+      const scrollPosition = window.scrollY + 140;
+      let current = activeSection;
+
+      for (const link of allSectionLinks) {
+        const el = document.getElementById(link.id);
+        if (el && el.offsetTop <= scrollPosition) {
+          current = link.id;
+        }
+      }
+
+      if (current !== activeSection) {
+        setActiveSection(current);
+      }
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [activeSection]);
 
   // Auto-advance hero showcase
   useEffect(() => {
@@ -80,11 +117,39 @@ export default function PackagingHero() {
     return () => clearInterval(interval);
   }, [isPaused]);
 
+  // Escape key + body scroll lock when right-side mobile drawer is open
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [drawerOpen]);
+
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
     const y = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
     setMousePos({ x, y });
+  };
+
+  const handleSectionJump = (e, href, id) => {
+    e.preventDefault();
+    setDrawerOpen(false);
+    setActiveSection(id);
+
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   const goToSlide = (index) => {
@@ -101,19 +166,28 @@ export default function PackagingHero() {
 
   return (
     <div
+      id="top"
       onMouseMove={handleMouseMove}
       className="!bg-white !text-neutral-900 !font-sans selection:!bg-[#E61C6D] selection:!text-white !overflow-x-clip"
     >
-      {/* ==================== NAVBAR ==================== */}
+      {/* ==================== FIXED STICKY NAVBAR (SECTION LINKS ONLY) ==================== */}
       <header
-        className={`!sticky !top-0 !z-50 !w-full !transition-all !duration-300 ${
+        className={`!fixed !top-0 !left-0 !right-0 !z-50 !w-full !transition-all !duration-300 ${
           isScrolled
             ? "!bg-[#0A0A0B]/95 !backdrop-blur-xl !shadow-2xl !border-b !border-white/10"
             : "!bg-[#0A0A0B] !border-b !border-white/5"
         }`}
       >
         <div className="!mx-auto !flex !h-16 !max-w-7xl !items-center !justify-between !px-4 sm:!px-6 lg:!px-8">
-          <Link href="/" className="group !flex !items-center !gap-1 focus:!outline-none">
+          {/* Logo scrolls back to top */}
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="group !flex !items-center !gap-1 focus:!outline-none"
+          >
             <div className="!flex !flex-col !items-start !leading-none">
               <span className="!h-1.5 !w-1.5 !rounded-[1px] !bg-[#F04423] !mb-0.5 !transition-transform !duration-300 group-hover:!translate-x-1" />
               <span className="!text-xl !font-black !tracking-tighter !text-white">
@@ -121,50 +195,139 @@ export default function PackagingHero() {
               </span>
               <span className="!h-1.5 !w-1.5 !rounded-[1px] !bg-[#F04423] !mt-0.5 !transition-transform !duration-300 group-hover:!-translate-x-1" />
             </div>
-          </Link>
+          </a>
 
+          {/* Desktop Section Links */}
           <nav className="!hidden md:!flex !items-center !gap-1 !rounded-full !border !border-white/10 !bg-[#17171A]/90 !p-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={`!rounded-full !px-4 !py-1.5 !text-sm !font-medium !transition-all !duration-200 ${
-                  link.active
-                    ? "!bg-white/15 !text-white !shadow-sm !ring-1 !ring-white/15"
-                    : "!text-neutral-300 hover:!bg-white/5 hover:!text-white"
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  onClick={(e) => handleSectionJump(e, link.href, link.id)}
+                  className={`!rounded-full !px-4 !py-1.5 !text-sm !font-medium !transition-all !duration-200 ${
+                    isActive
+                      ? "!bg-white/15 !text-[#C5F021] !shadow-sm !ring-1 !ring-white/15"
+                      : "!text-neutral-300 hover:!bg-white/5 hover:!text-white"
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </nav>
 
-          <a
-            href="https://wa.me/910000000000?text=Hi%20Recreators%2C%20I%27m%20interested%20in%20Packaging%20Design"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group !inline-flex !items-center !gap-2 !rounded-xl !bg-[#F04423] !px-4 !py-2 !text-sm !font-bold !text-white !shadow-[0_8px_24px_rgba(240,68,35,0.35)] !transition-all !duration-200 hover:!bg-[#e03a1a] hover:!-translate-y-0.5"
-          >
-            <MessageCircle className="!h-4 !w-4 !fill-white/20 !transition-transform !duration-200 group-hover:!scale-110" />
-            <span>WhatsApp us</span>
-          </a>
+          {/* Right CTA + Mobile Menu Trigger */}
+          <div className="!flex !items-center !gap-2">
+            <a
+              href="https://wa.me/910000000000?text=Hi%20Recreators%2C%20I%27m%20interested%20in%20Packaging%20Design"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group !inline-flex !items-center !gap-1.5 !rounded-xl !bg-[#F04423] !px-3 sm:!px-4 !py-2 !text-xs sm:!text-sm !font-bold !text-white !shadow-[0_8px_24px_rgba(240,68,35,0.35)] !transition-all !duration-200 hover:!bg-[#e03a1a] hover:!-translate-y-0.5"
+            >
+              <MessageCircle className="!h-4 !w-4 !fill-white/20 !transition-transform !duration-200 group-hover:!scale-110" />
+              <span>WhatsApp</span>
+              <span className="!hidden sm:!inline">us</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={drawerOpen}
+              className="!inline-flex md:!hidden !h-10 !w-10 !cursor-pointer !items-center !justify-center !rounded-xl !border !border-white/15 !bg-white/10 !text-white !transition hover:!border-[#C5F021] hover:!text-[#C5F021]"
+            >
+              <Menu className="!h-5 !w-5" />
+            </button>
+          </div>
         </div>
       </header>
 
+      {/* ==================== MOBILE RIGHT-SIDE DRAWER (SECTION LINKS ONLY) ==================== */}
+      <div
+        className={`!fixed !inset-0 !z-[70] md:!hidden !transition-opacity !duration-300 ${
+          drawerOpen
+            ? "!pointer-events-auto !opacity-100"
+            : "!pointer-events-none !opacity-0"
+        }`}
+      >
+        <div
+          onClick={() => setDrawerOpen(false)}
+          aria-hidden="true"
+          className="!absolute !inset-0 !bg-black/65 !backdrop-blur-xs"
+        />
+
+        <aside
+          aria-label="Mobile navigation"
+          className={`!absolute !top-0 !right-0 !bottom-0 !flex !w-[84vw] !max-w-[340px] !flex-col !justify-between !border-l !border-white/10 !bg-[#0A0A0B] !p-5 !text-white !shadow-2xl !transition-transform !duration-300 !ease-out ${
+            drawerOpen ? "!translate-x-0" : "!translate-x-full"
+          }`}
+        >
+          <div className="!flex !min-h-0 !flex-1 !flex-col !overflow-y-auto !pr-1">
+            {/* Drawer Header */}
+            <div className="!flex !items-center !justify-between !border-b !border-white/10 !pb-4">
+              <div className="!flex !items-center !gap-2">
+                <span className="!h-2 !w-2 !rounded-full !bg-[#C5F021]" />
+                <span className="!text-xs !font-extrabold !uppercase !tracking-[0.18em] !text-neutral-300">
+                  Jump to section
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Close navigation menu"
+                className="!flex !h-9 !w-9 !cursor-pointer !items-center !justify-center !rounded-full !border !border-white/15 !bg-white/5 !text-white !transition hover:!bg-white hover:!text-neutral-950"
+              >
+                <X className="!h-4 !w-4" />
+              </button>
+            </div>
+
+            {/* Section Links */}
+            <div className="!mt-5 !flex !flex-col !gap-1.5">
+              {allSectionLinks.map((sec) => {
+                const isActive = activeSection === sec.id;
+                return (
+                  <a
+                    key={sec.id}
+                    href={sec.href}
+                    onClick={(e) => handleSectionJump(e, sec.href, sec.id)}
+                    className={`!flex !items-center !justify-between !rounded-xl !px-4 !py-3 !text-sm !font-bold !transition ${
+                      isActive
+                        ? "!bg-white/12 !text-[#C5F021] !ring-1 !ring-white/15"
+                        : "!text-neutral-200 hover:!bg-white/5 hover:!text-white"
+                    }`}
+                  >
+                    <span>{sec.name}</span>
+                    <ArrowUpRight className="!h-4 !w-4 !opacity-70" />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Drawer Footer CTA */}
+          <div className="!mt-4 !border-t !border-white/10 !pt-4">
+            <a
+              href="https://wa.me/910000000000?text=Hi%20Recreators%2C%20I%27m%20interested%20in%20Packaging%20Design"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setDrawerOpen(false)}
+              className="!flex !w-full !items-center !justify-center !gap-2 !rounded-xl !bg-[#F04423] !px-4 !py-3 !text-sm !font-bold !text-white !shadow-lg !transition hover:!bg-[#d93819]"
+            >
+              <MessageCircle className="!h-4 !w-4" />
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+
       {/* ==================== COMPACT ABOVE-THE-FOLD HERO ==================== */}
-      <section className="!relative !bg-white !pt-6 !pb-10 sm:!pt-8 sm:!pb-14">
+      <section className="!relative !bg-white !pt-22 !pb-10 sm:!pt-24 sm:!pb-14">
         <div
           aria-hidden="true"
           className="!pointer-events-none !absolute !inset-0 !bg-[radial-gradient(#d4d4d8_1px,transparent_1px)] !bg-[length:28px_28px] !opacity-30"
         />
-
-        {/* <div
-          aria-hidden="true"
-          style={{
-            transform: `translate(${mousePos.x * -0.7}px, ${mousePos.y * -0.7}px)`,
-          }}
-          className="!pointer-events-none !absolute !left-1/2 !top-10 !-z-0 !h-[300px] !w-[680px] !-translate-x-1/2 !rounded-full !bg-gradient-to-tr !from-[#E61C6D]/12 !via-[#C5F021]/20 !to-[#F04423]/12 !blur-3xl !transition-transform !duration-200 !ease-out"
-        /> */}
 
         <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 !text-center sm:!px-6 lg:!px-8">
           {/* Compact Top Row: Eyebrow + Legacy */}
@@ -204,14 +367,16 @@ export default function PackagingHero() {
           {/* Inline CTA Bar */}
           <div className="!mt-4 !flex !flex-wrap !items-center !justify-center !gap-2.5">
             <a
-              href="#work"
+              href="#packaging-showcase"
+              onClick={(e) => handleSectionJump(e, "#packaging-showcase", "packaging-showcase")}
               className="group !inline-flex !items-center !gap-1.5 !rounded-full !bg-neutral-950 !px-5 !py-2 !text-xs sm:!text-sm !font-bold !text-white !shadow-md !transition-all !duration-200 hover:!bg-neutral-800"
             >
               <span>View Packaging Work</span>
               <ArrowUpRight className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!translate-x-0.5 group-hover:!-translate-y-0.5" />
             </a>
             <a
-              href="#quote"
+              href="#enquiry"
+              onClick={(e) => handleSectionJump(e, "#enquiry", "enquiry")}
               className="!inline-flex !items-center !gap-1.5 !rounded-full !border !border-neutral-200 !bg-white !px-5 !py-2 !text-xs sm:!text-sm !font-bold !text-neutral-900 !transition-all !duration-200 hover:!border-neutral-400"
             >
               Get a Quote
@@ -224,30 +389,6 @@ export default function PackagingHero() {
             onMouseLeave={() => setIsPaused(false)}
             className="!relative !mx-auto !mt-6 !max-w-6xl !overflow-hidden !rounded-3xl !border !border-neutral-200/80 !bg-neutral-950 !shadow-[0_24px_70px_rgba(10,10,11,0.16)]"
           >
-            {/* Top Auto-Cycle Progress Bars */}
-            {/* <div className="!absolute !top-0 !left-0 !right-0 !z-30 !grid !grid-cols-3 !gap-1.5 !p-3">
-              {heroSlides.map((slide, idx) => (
-                <button
-                  key={slide.src}
-                  type="button"
-                  onClick={() => goToSlide(idx)}
-                  aria-label={`Show slide ${idx + 1}`}
-                  className="!h-1 !w-full !overflow-hidden !rounded-full !bg-white/25 !cursor-pointer"
-                >
-                  <span
-                    className={`!block !h-full !rounded-full !bg-[#C5F021] !transition-all ${
-                      idx === activeSlide
-                        ? "!w-full !duration-[4200ms] !ease-linear"
-                        : idx < activeSlide
-                        ? "!w-full !duration-200"
-                        : "!w-0 !duration-200"
-                    }`}
-                  />
-                </button>
-              ))}
-            </div> */}
-
-            {/* Slides Container */}
             <div className="!relative !h-[300px] sm:!h-[390px] lg:!h-[440px] !w-full">
               {heroSlides.map((slide, idx) => {
                 const isActive = idx === activeSlide;
@@ -270,43 +411,35 @@ export default function PackagingHero() {
                       alt={slide.alt}
                       className="!h-full !w-full !object-cover"
                     />
-                    {/* <div className="!absolute !inset-0 !bg-gradient-to-t !from-black/65 !via-black/15 !to-black/25" /> */}
                   </div>
                 );
               })}
 
               {/* Floating Neon Lime Stat Badge */}
-             
-             <div
-  style={{
-    transform: `translateX(calc(-50% + ${mousePos.x * -0.55}px)) translateY(${mousePos.y * -0.55}px)`,
-  }}
-  className="!absolute !left-1/2 !bottom-20 !z-20 !flex !h-28 !w-28 sm:!h-36 sm:!w-36 !flex-col !items-center !justify-center !rounded-full !bg-[#C5F021] !text-center !shadow-[0_18px_45px_rgba(197,240,33,0.45)] !ring-6 !ring-white/30 !transition-transform !duration-200 !ease-out"
->
-  <span className="!text-3xl sm:!text-4xl !font-black !tracking-tight !text-neutral-950 !tabular-nums">
-    {count}
-    {statSuffix}
-  </span>
+              <div
+                style={{
+                  transform: `translateX(calc(-50% + ${mousePos.x * -0.55}px)) translateY(${mousePos.y * -0.55}px)`,
+                }}
+                className="!absolute !left-1/2 !bottom-20 !z-20 !flex !h-28 !w-28 sm:!h-36 sm:!w-36 !flex-col !items-center !justify-center !rounded-full !bg-[#C5F021] !text-center !shadow-[0_18px_45px_rgba(197,240,33,0.45)] !ring-6 !ring-white/30 !transition-transform !duration-200 !ease-out"
+              >
+                <span className="!text-3xl sm:!text-4xl !font-black !tracking-tight !text-neutral-950 !tabular-nums">
+                  {count}
+                  {statSuffix}
+                </span>
 
-  <span className="!mt-0.5 !max-w-[96px] !text-[10px] sm:!text-[11px] !font-extrabold !leading-tight !text-neutral-900">
-    {currentSlide.statLabel}
-  </span>
-</div>
+                <span className="!mt-0.5 !max-w-[96px] !text-[10px] sm:!text-[11px] !font-extrabold !leading-tight !text-neutral-900">
+                  {currentSlide.statLabel}
+                </span>
+              </div>
 
-              {/* Bottom Caption & Controls */}
-              <div className="!absolute !bottom-0 !left-0 !right-0 !z-20 !flex !items-end !justify-between !gap-4 !p-4 sm:!p-6">
-                {/* <div className="!text-left">
-                  <span className="!inline-flex !items-center !rounded-full !bg-white/15 !px-3 !py-1 !text-[11px] !font-bold !text-white !backdrop-blur-md">
-                    {currentSlide.tag}
-                  </span>
-                </div> */}
-
-                {/* <div className="!flex !items-center !gap-2">
+              {/* Bottom Controls */}
+              <div className="!absolute !bottom-0 !left-0 !right-0 !z-20 !flex !items-end !justify-end !gap-4 !p-4 sm:!p-6">
+                <div className="!flex !items-center !gap-2">
                   <button
                     type="button"
                     onClick={() => goToSlide(activeSlide - 1)}
                     aria-label="Previous packaging slide"
-                    className="!flex !h-9 !w-9 !items-center !justify-center !rounded-full !border !border-white/20 !bg-black/45 !text-white !backdrop-blur-md !transition hover:!bg-white !hover:text-neutral-950 !cursor-pointer"
+                    className="!flex !h-9 !w-9 !cursor-pointer !items-center !justify-center !rounded-full !border !border-white/20 !bg-black/45 !text-white !backdrop-blur-md !transition hover:!bg-white hover:!text-neutral-950"
                   >
                     <ChevronLeft className="!h-4 !w-4" />
                   </button>
@@ -314,11 +447,11 @@ export default function PackagingHero() {
                     type="button"
                     onClick={() => goToSlide(activeSlide + 1)}
                     aria-label="Next packaging slide"
-                    className="!flex !h-9 !w-9 !items-center !justify-center !rounded-full !border !border-white/20 !bg-black/45 !text-white !backdrop-blur-md !transition hover:!bg-white !hover:text-neutral-950 !cursor-pointer"
+                    className="!flex !h-9 !w-9 !cursor-pointer !items-center !justify-center !rounded-full !border !border-white/20 !bg-black/45 !text-white !backdrop-blur-md !transition hover:!bg-white hover:!text-neutral-950"
                   >
                     <ChevronRight className="!h-4 !w-4" />
                   </button>
-                </div> */}
+                </div>
               </div>
             </div>
           </div>
