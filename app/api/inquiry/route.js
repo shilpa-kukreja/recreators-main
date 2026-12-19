@@ -1,6 +1,11 @@
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 
+// Add this temporary test right here
+// export async function GET() {
+//   return NextResponse.json({ ok: true, route: "/api/inquiry" });
+// }
+
 export async function POST(req) {
   try {
     const body = await req.json();

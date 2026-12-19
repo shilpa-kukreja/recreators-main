@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   MessageCircle,
@@ -10,8 +10,7 @@ import {
   Check,
   ArrowUpRight,
   Send,
-  Sparkles,
-  RotateCcw,
+  AlertCircle,
 } from "lucide-react";
 
 const PHONE_DISPLAY = "+91 73409 06729";
@@ -49,15 +48,9 @@ export default function PackagingEnquirySection() {
     notes: "",
   });
   const [copiedKey, setCopiedKey] = useState("");
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [submitted, setSubmitted] = useState(false);
-
-  const filledCount = useMemo(() => {
-    return [form.name, form.phone, form.business, form.need].filter(
-      (v) => v.trim().length > 0
-    ).length;
-  }, [form]);
-
-  const completionPct = Math.round((filledCount / 4) * 100);
 
   const copyValue = async (key, text) => {
     try {
@@ -69,9 +62,49 @@ export default function PackagingEnquirySection() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitError("");
+    setSending(true);
+
+    try {
+      const response = await fetch("/api/inquiry", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    name: form.name,
+    contact: form.phone,
+    timeline: "Not specified",
+    services: form.need || "Not specified",
+    stage: form.business ? `Business: ${form.business}` : "Not specified",
+    message: form.notes || `Business: ${form.business || "N/A"}`,
+  }),
+});
+
+const rawText = await response.text();
+let data = {};
+try {
+  data = JSON.parse(rawText);
+} catch {
+  throw new Error(
+    `API returned HTML (${response.status}) instead of JSON. Check app/api/inquiry/route.js.`
+  );
+}
+
+if (!response.ok || !data.success) {
+  throw new Error(data.error || "Could not send email right now.");
+}
+
+     
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err?.message || "Failed to send email. Please try WhatsApp instead."
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleReset = () => {
@@ -82,6 +115,7 @@ export default function PackagingEnquirySection() {
       need: "",
       notes: "",
     });
+    setSubmitError("");
     setSubmitted(false);
   };
 
@@ -90,29 +124,10 @@ export default function PackagingEnquirySection() {
       id="enquiry"
       className="!relative !block !border-t !border-neutral-200/90 !bg-white !py-12 sm:!py-16 !text-[#0A0A0B] !overflow-x-clip"
     >
-      {/* Subtle White Studio Grid & Soft Brand Halos */}
-      {/* <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !inset-0 !bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] !bg-[length:28px_28px] !opacity-40"
-      />
-      <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !-left-36 !top-20 !h-[420px] !w-[420px] !rounded-full !bg-[#F04423]/8 !blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !-right-36 !bottom-16 !h-[420px] !w-[420px] !rounded-full !bg-[#C5F021]/14 !blur-3xl"
-      /> */}
-
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-start !gap-12 lg:!grid-cols-12 lg:!gap-14">
           {/* Left Sticky Concierge Column */}
           <div className="lg:!col-span-5 lg:!sticky lg:!top-24">
-            {/* <div className="!mb-4 !inline-flex !items-center !gap-2 !rounded-full !border !border-neutral-200 !bg-white !px-3.5 !py-1.5 !text-xs !font-bold !text-neutral-800 !shadow-2xs">
-              <Sparkles className="!h-3.5 !w-3.5 !text-[#E61C6D]" />
-              <span>Project Concierge · Clear Quote</span>
-            </div> */}
-
             <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-black !leading-[1.01] !tracking-[-0.035em] !text-[#0A0A0B]">
               Tell us about your{" "}
               <span className="!mt-1 !block !font-serif !font-medium !italic !tracking-[-0.015em] !text-[#F04423]">
@@ -199,49 +214,21 @@ export default function PackagingEnquirySection() {
           {/* Right Architectural Enquiry Card */}
           <div className="lg:!col-span-7">
             <div className="!relative !overflow-hidden !rounded-[2.25rem] !border !border-neutral-200/90 !bg-neutral-50/75 !p-6 sm:!p-9 !shadow-[0_28px_80px_rgba(10,10,11,0.09)]">
-              {/* Top Completion Meter */}
-              {/* <div className="!mb-6 !flex !items-center !justify-between !gap-4">
-                <div className="!flex !items-center !gap-2">
-                  <span className="!h-2.5 !w-2.5 !rounded-full !bg-[#C5F021] !ring-4 !ring-[#C5F021]/25" />
-                  <span className="!text-[11px] !font-extrabold !uppercase !tracking-[0.18em] !text-neutral-700">
-                    Brief Readiness · {completionPct}%
-                  </span>
-                </div>
-
-                {filledCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="!inline-flex !cursor-pointer !items-center !gap-1 !text-xs !font-semibold !text-neutral-500 !transition hover:!text-[#0A0A0B]"
-                  >
-                    <RotateCcw className="!h-3.5 !w-3.5" />
-                    <span>Clear</span>
-                  </button>
-                )}
-              </div> */}
-
-              {/* <div className="!mb-7 !h-1.5 !w-full !overflow-hidden !rounded-full !bg-neutral-200">
-                <div
-                  style={{ width: `${Math.max(12, completionPct)}%` }}
-                  className="!h-full !rounded-full !bg-gradient-to-r !from-[#F04423] !via-[#E61C6D] !to-[#C5F021] !transition-[width] !duration-300"
-                />
-              </div> */}
-
               {submitted ? (
                 <div className="!rounded-[1.75rem] !border !border-neutral-200 !bg-white !p-8 !text-center !shadow-xs">
                   <div className="!mx-auto !mb-4 !flex !h-14 !w-14 !items-center !justify-center !rounded-full !bg-[#0A0A0B] !text-[#C5F021]">
                     <Check className="!h-6 !w-6" />
                   </div>
                   <h3 className="!text-2xl !font-black !tracking-tight !text-[#0A0A0B]">
-                    Enquiry ready for review
+                    Enquiry sent
                   </h3>
                   <p className="!mx-auto !mt-2 !max-w-md !text-sm !leading-relaxed !text-neutral-600">
-                    Thanks{form.name ? `, ${form.name}` : ""}. We&apos;ve logged your
+                    Thanks{form.name ? `, ${form.name}` : ""}. We&apos;ve received your
                     brief for{" "}
                     <strong className="!text-[#0A0A0B]">
                       {form.business || "your brand"}
                     </strong>{" "}
-                    and can also jump straight into WhatsApp for a faster reply.
+                    and will reply within a day.
                   </p>
 
                   <div className="!mt-7 !flex !flex-wrap !items-center !justify-center !gap-3">
@@ -399,12 +386,20 @@ export default function PackagingEnquirySection() {
                     />
                   </div>
 
+                  {submitError && (
+                    <div className="!flex !items-start !gap-2 !rounded-xl !border !border-red-200 !bg-red-50 !px-4 !py-3 !text-xs !font-medium !text-red-700">
+                      <AlertCircle className="!mt-0.5 !h-4 !w-4 !shrink-0" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="group !inline-flex !w-full !cursor-pointer !items-center !justify-center !gap-2.5 !rounded-2xl !bg-[#F04423] !px-6 !py-4 !text-sm sm:!text-base !font-bold !text-white !shadow-[0_14px_34px_rgba(240,68,35,0.28)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!bg-[#d93819]"
+                    disabled={sending}
+                    className="group !inline-flex !w-full !cursor-pointer !items-center !justify-center !gap-2.5 !rounded-2xl !bg-[#F04423] !px-6 !py-4 !text-sm sm:!text-base !font-bold !text-white !shadow-[0_14px_34px_rgba(240,68,35,0.28)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!bg-[#d93819] disabled:!cursor-not-allowed disabled:!opacity-70"
                   >
                     <Send className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!translate-x-0.5 group-hover:!-translate-y-0.5" />
-                    <span>Send enquiry</span>
+                    <span>{sending ? "Sending..." : "Send enquiry"}</span>
                   </button>
 
                   <p className="!text-center !text-xs !text-neutral-500">
