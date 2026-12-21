@@ -117,14 +117,14 @@ const page = () => {
             />
           </div> */}
 
-          <div className="hero-image !mb-20">
+          <div className="hero-image !mb-0 sm:!mb-20">
             <img src="assets/images/hero/hero-four.jpg" alt />
           </div>
         </div>
       </section>
       {/* Hero Area End */}
       {/* Counter Area start */}
-      <div className="counter-area  pt-80 rpt-100 rel z-1">
+      <div className="counter-area pt-40  sm:pt-80 rpt-100 rel z-1">
         <div className="row  align-items-center">
           <div
             className="col-xxl-5"

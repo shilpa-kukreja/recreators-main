@@ -1011,7 +1011,7 @@ FINAL RULES
 
 /* ================== 🆕 SOCKET.IO / VIDEO CALL SETUP ================== */
 
-const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173,https://myinnerside.com')
+const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173,https://recreatorsdesign.com/')
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean);
