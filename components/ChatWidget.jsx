@@ -101,10 +101,6 @@ export default function ChatWidget() {
           from { opacity: 0; transform: translateY(6px); }
           to { opacity: 1; transform: translateY(0); }
         }
-        @keyframes cw-shimmer {
-          0% { background-position: -200% 0; }
-          100% { background-position: 200% 0; }
-        }
         .cw-aurora {
           background-size: 200% 200%;
           animation: cw-aurora 9s ease-in-out infinite;
@@ -121,10 +117,6 @@ export default function ChatWidget() {
         .cw-fade-up {
           animation: cw-fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        .cw-shimmer {
-          background-size: 200% auto;
-          animation: cw-shimmer 6s linear infinite;
-        }
         .cw-scroll::-webkit-scrollbar { width: 6px; }
         .cw-scroll::-webkit-scrollbar-track { background: transparent; }
         .cw-scroll::-webkit-scrollbar-thumb {
@@ -137,11 +129,10 @@ export default function ChatWidget() {
       `}</style>
 
       {/*
-        IMPORTANT: wrapper is pointer-events-none so its invisible box
-        NEVER blocks the header Menu / Download buttons.
-        Only the trigger button and the open chat window are clickable.
+        Wrapper: pointer-events-none so it NEVER blocks header clicks.
+        Only the trigger button and the OPEN chat window are clickable.
       */}
-      <div className="!fixed !bottom-4 sm:!bottom-7 !right-4 sm:!right-7 !z-[1005] !font-sans !pointer-events-none">
+      <div className="!fixed !bottom-4 sm:!bottom-7 !right-4 sm:!right-7 !z-[10000] !font-sans !pointer-events-none">
         {/* ==================== CHAT WINDOW ==================== */}
         <div
           className={`!mb-4 !w-[92vw] !max-w-[400px] !origin-bottom-right !transition-all !duration-700 !flex !flex-col !overflow-hidden !rounded-[28px] !relative ${
@@ -150,8 +141,8 @@ export default function ChatWidget() {
               : '!scale-90 !opacity-0 !translate-y-6 !pointer-events-none'
           }`}
           style={{
-            height: 'min(560px, calc(100dvh - 120px))',
-            minHeight: '360px',
+            height: 'min(560px, calc(100dvh - 150px))',
+            minHeight: '280px',
             transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
             background:
               'linear-gradient(180deg, #0e0a07 0%, #0a0705 60%, #070504 100%)',
@@ -159,7 +150,6 @@ export default function ChatWidget() {
               '0 40px 100px -25px rgba(0,0,0,0.95), 0 0 0 1px rgba(249,145,74,0.12), inset 0 1px 0 rgba(255,255,255,0.06)',
           }}
         >
-          {/* Aurora background — orange glow */}
           <div
             className="!pointer-events-none !absolute !inset-0 !opacity-40 cw-aurora"
             style={{
@@ -168,12 +158,10 @@ export default function ChatWidget() {
             }}
           />
 
-          {/* Top sheen */}
           <span className="!pointer-events-none !absolute !inset-x-6 !top-0 !h-px !bg-gradient-to-r !from-transparent !via-[#f9914a]/40 !to-transparent !z-10" />
 
-          {/* ==================== HEADER ==================== */}
+          {/* HEADER */}
           <div className="!relative !px-5 !py-4 !flex !items-center !gap-3 !border-b !border-[#f9914a]/[0.1] !bg-white/[0.015] !backdrop-blur-xl !z-10">
-            {/* Avatar with orbit ring */}
             <div className="!relative !shrink-0">
               <div className="!absolute !-inset-1 !rounded-full cw-orbit">
                 <div
@@ -189,7 +177,6 @@ export default function ChatWidget() {
                 />
               </div>
 
-              {/* avatar */}
               <div
                 className="!relative !h-11 !w-11 !rounded-full !flex !items-center !justify-center !shadow-[0_8px_24px_-8px_rgba(249,145,74,0.8)]"
                 style={{
@@ -217,7 +204,6 @@ export default function ChatWidget() {
               </div>
             </div>
 
-            {/* Name + status */}
             <div className="!flex-1 !min-w-0">
               <div className="!flex !items-center !gap-2">
                 <h3 className="!text-[15px] !font-semibold !text-white !tracking-[-0.01em] !truncate">
@@ -235,7 +221,6 @@ export default function ChatWidget() {
               </div>
             </div>
 
-            {/* Close */}
             <button
               onClick={() => setOpen(false)}
               aria-label="Close chat"
@@ -255,7 +240,7 @@ export default function ChatWidget() {
             </button>
           </div>
 
-          {/* ==================== MESSAGES ==================== */}
+          {/* MESSAGES */}
           <div
             ref={scrollRef}
             className="!flex-1 !overflow-y-auto !px-4 !py-4 !space-y-3 !relative !z-10 cw-scroll"
@@ -297,7 +282,6 @@ export default function ChatWidget() {
               </div>
             )}
 
-            {/* Suggestion chips */}
             {showSuggestions && !loading && (
               <div className="!pt-2 !flex !flex-wrap !gap-2 cw-fade-up">
                 {suggestions.map((s, i) => (
@@ -319,7 +303,7 @@ export default function ChatWidget() {
             )}
           </div>
 
-          {/* ==================== INPUT ==================== */}
+          {/* INPUT */}
           <div className="!px-3 !py-3 !border-t !border-[#f9914a]/[0.08] !bg-white/[0.01] !backdrop-blur-xl !relative !z-10">
             <div
               className="!flex !items-end !gap-2 !rounded-2xl !border !border-white/[0.08] !bg-white/[0.03] focus-within:!border-[#f9914a]/50 focus-within:!bg-[#f9914a]/[0.04] focus-within:!shadow-[0_0_0_4px_rgba(249,145,74,0.1)] !transition-all !duration-500"
@@ -405,7 +389,7 @@ export default function ChatWidget() {
           </div>
         </div>
 
-        {/* ==================== FLOATING TRIGGER BUTTON ==================== */}
+        {/* TRIGGER BUTTON */}
         <div className="!flex !justify-end">
           <button
             onClick={() => setOpen(!open)}
