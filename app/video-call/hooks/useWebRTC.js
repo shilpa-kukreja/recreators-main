@@ -1,33 +1,44 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-function buildIceConfig() {
-  const iceServers = [
-    { urls: 'stun:stun.l.google.com:19302' },
-    { urls: 'stun:stun.relay.metered.ca:80' },
-    {
-      urls: 'turn:global.relay.metered.ca:80',
-      username: '72b25569a9f4216bdabf262f',
-      credential: 'Q2fiT/3ItbLoNIum',
-    },
-    {
-      urls: 'turn:global.relay.metered.ca:80?transport=tcp',
-      username: '72b25569a9f4216bdabf262f',
-      credential: 'Q2fiT/3ItbLoNIum',
-    },
-    {
-      urls: 'turn:global.relay.metered.ca:443',
-      username: '72b25569a9f4216bdabf262f',
-      credential: 'Q2fiT/3ItbLoNIum',
-    },
-    {
-      urls: 'turns:global.relay.metered.ca:443?transport=tcp',
-      username: '72b25569a9f4216bdabf262f',
-      credential: 'Q2fiT/3ItbLoNIum',
-    },
-  ];
+// function buildIceConfig() {
+//   const iceServers = [
+//     { urls: 'stun:stun.l.google.com:19302' },
+//     { urls: 'stun:stun.relay.metered.ca:80' },
+//     {
+//       urls: 'turn:global.relay.metered.ca:80',
+//       username: '72b25569a9f4216bdabf262f',
+//       credential: 'Q2fiT/3ItbLoNIum',
+//     },
+//     {
+//       urls: 'turn:global.relay.metered.ca:80?transport=tcp',
+//       username: '72b25569a9f4216bdabf262f',
+//       credential: 'Q2fiT/3ItbLoNIum',
+//     },
+//     {
+//       urls: 'turn:global.relay.metered.ca:443',
+//       username: '72b25569a9f4216bdabf262f',
+//       credential: 'Q2fiT/3ItbLoNIum',
+//     },
+//     {
+//       urls: 'turns:global.relay.metered.ca:443?transport=tcp',
+//       username: '72b25569a9f4216bdabf262f',
+//       credential: 'Q2fiT/3ItbLoNIum',
+//     },
+//   ];
 
-  return { iceServers, iceCandidatePoolSize: 10 };
+//   return { iceServers, iceCandidatePoolSize: 10 };
+// }
+
+
+function buildIceConfig(turnServers = []) {
+  return {
+    iceServers: [
+      { urls: "stun:stun.l.google.com:19302" },
+      ...turnServers,
+    ],
+    iceCandidatePoolSize: 10,
+  };
 }
 
 

@@ -187,6 +187,8 @@ app.use(
   cors({
     origin: [
       "https://08z4s4jn-3000.inc1.devtunnels.ms",
+      "https://api.recreatorsdesign.com",
+      "https://recreatorsdesign.com",
       "http://localhost:3000",
       "https://recreators-main.vercel.app",
     ],
