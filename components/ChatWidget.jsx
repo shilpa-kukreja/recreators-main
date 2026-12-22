@@ -136,15 +136,18 @@ export default function ChatWidget() {
         }
       `}</style>
 
-      <div className="!fixed !bottom-5 sm:!bottom-8 !right-4 sm:!right-7 !z-[80] !font-sans">
+      {/* Higher z-index (!z-[1005]) ensures chat widget is always above the fixed header */}
+      <div className="!fixed !bottom-4 sm:!bottom-7 !right-4 sm:!right-7 !z-[1005] !font-sans">
         {/* ==================== CHAT WINDOW ==================== */}
         <div
-          className={`!mb-4 !w-[92vw] !max-w-[400px] !h-[580px] !origin-bottom-right !transition-all !duration-700 !flex !flex-col !overflow-hidden !rounded-[28px] !relative ${
+          className={`!mb-4 !w-[92vw] !max-w-[400px] !origin-bottom-right !transition-all !duration-700 !flex !flex-col !overflow-hidden !rounded-[28px] !relative ${
             open
               ? '!scale-100 !opacity-100 !translate-y-0 !pointer-events-auto'
               : '!scale-90 !opacity-0 !translate-y-6 !pointer-events-none'
           }`}
           style={{
+            height: 'min(560px, calc(100dvh - 135px))',
+            minHeight: '380px',
             transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
             background:
               'linear-gradient(180deg, #0e0a07 0%, #0a0705 60%, #070504 100%)',
@@ -208,9 +211,6 @@ export default function ChatWidget() {
                   <path d="M9 13v2" />
                 </svg>
               </div>
-
-              {/* online dot */}
-              {/* <span className="!absolute !-bottom-0.5 !-right-0.5 !h-3.5 !w-3.5 !rounded-full !bg-emerald-400 !ring-2 !ring-[#0e0a07] !shadow-[0_0_12px_rgba(52,211,153,0.8)]" /> */}
             </div>
 
             {/* Name + status */}
@@ -219,17 +219,6 @@ export default function ChatWidget() {
                 <h3 className="!text-[15px] !font-semibold !text-white !tracking-[-0.01em] !truncate">
                   ReCreators AI
                 </h3>
-                {/* <span
-                  className="!rounded-full !border !px-2 !py-[3px] !text-[9px] !font-bold !uppercase !tracking-[0.1em]"
-                  style={{
-                    borderColor: 'rgba(249,145,74,0.4)',
-                    background:
-                      'linear-gradient(135deg, rgba(249,145,74,0.2), rgba(251,191,36,0.15))',
-                    color: '#fbbf24',
-                  }}
-                >
-                  AI
-                </span> */}
               </div>
               <div className="!mt-1 !flex !items-center !gap-1.5">
                 <span className="!relative !flex !h-1.5 !w-1.5">
@@ -346,7 +335,7 @@ export default function ChatWidget() {
                 }}
                 rows={1}
                 placeholder="Ask anything..."
-                className="!flex-1 !resize-none !bg-transparent !text-[13.5px] !text-white placeholder:!text-white/30 !px-4 !py-3 !outline-none !max-h-[120px]"
+                className="!flex-1 !resize-none !bg-transparent !text-[13.5px] !text-white placeholder:!text-white/30 !px-4 !py-3 !border-0 !ring-0 !shadow-none focus:!outline-none focus:!ring-0 !max-h-[120px]"
                 style={{ scrollbarWidth: 'none' }}
               />
               <button
