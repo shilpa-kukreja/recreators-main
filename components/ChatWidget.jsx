@@ -136,8 +136,12 @@ export default function ChatWidget() {
         }
       `}</style>
 
-      {/* Higher z-index (!z-[1005]) ensures chat widget is always above the fixed header */}
-      <div className="!fixed !bottom-4 sm:!bottom-7 !right-4 sm:!right-7 !z-[1005] !font-sans">
+      {/*
+        IMPORTANT: wrapper is pointer-events-none so its invisible box
+        NEVER blocks the header Menu / Download buttons.
+        Only the trigger button and the open chat window are clickable.
+      */}
+      <div className="!fixed !bottom-4 sm:!bottom-7 !right-4 sm:!right-7 !z-[1005] !font-sans !pointer-events-none">
         {/* ==================== CHAT WINDOW ==================== */}
         <div
           className={`!mb-4 !w-[92vw] !max-w-[400px] !origin-bottom-right !transition-all !duration-700 !flex !flex-col !overflow-hidden !rounded-[28px] !relative ${
@@ -146,8 +150,8 @@ export default function ChatWidget() {
               : '!scale-90 !opacity-0 !translate-y-6 !pointer-events-none'
           }`}
           style={{
-            height: 'min(560px, calc(100dvh - 135px))',
-            minHeight: '380px',
+            height: 'min(560px, calc(100dvh - 120px))',
+            minHeight: '360px',
             transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
             background:
               'linear-gradient(180deg, #0e0a07 0%, #0a0705 60%, #070504 100%)',
@@ -406,14 +410,13 @@ export default function ChatWidget() {
           <button
             onClick={() => setOpen(!open)}
             aria-label={open ? 'Close chat' : 'Open chat'}
-            className="!group !relative !flex !h-14 !w-14 !items-center !justify-center !rounded-full !text-white !transition-all !duration-500 hover:!scale-[1.08] hover:!-translate-y-1 active:!scale-95 cw-float"
+            className="!group !relative !flex !h-14 !w-14 !items-center !justify-center !rounded-full !text-white !transition-all !duration-500 hover:!scale-[1.08] hover:!-translate-y-1 active:!scale-95 cw-float !pointer-events-auto"
             style={{
               background:
                 'linear-gradient(145deg, #fbbf24 0%, #f9914a 45%, #ea580c 100%)',
               transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           >
-            {/* slow glow pulse */}
             <span
               className={`!pointer-events-none !absolute !inset-0 !rounded-full ${
                 !open ? 'cw-glow-pulse' : ''
@@ -425,16 +428,13 @@ export default function ChatWidget() {
               }}
             />
 
-            {/* inner glow */}
             <span className="!pointer-events-none !absolute !inset-0 !rounded-full !bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.45),transparent_55%)]" />
             <span className="!pointer-events-none !absolute !inset-[1px] !rounded-full !ring-1 !ring-inset !ring-white/20" />
 
-            {/* shimmer sweep on hover */}
             <span className="!pointer-events-none !absolute !inset-0 !overflow-hidden !rounded-full">
               <span className="!absolute !inset-0 !-translate-x-full !bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,0.6)_50%,transparent_70%)] !transition-transform !duration-[900ms] !ease-out group-hover:!translate-x-full" />
             </span>
 
-            {/* icon */}
             <span className="!relative !transition-transform !duration-500 group-hover:!scale-110">
               {open ? (
                 <svg

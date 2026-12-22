@@ -1472,31 +1472,31 @@ const Header1 = () => {
 
   return (
     <>
-      {/* ================= Main Header ================= */}
+      {/* ================= Main Header — compact & sleek ================= */}
       <header
         className={`!fixed !top-0 !left-0 !w-full !z-[999] !pointer-events-auto !transition-all !duration-500 ${
           scrolled
-            ? "!bg-black/85 !backdrop-blur-xl !py-3.5 !shadow-[0_10px_40px_-10px_rgba(0,0,0,0.85)]"
-            : "!bg-black !py-6 sm:!py-7"
+            ? "!bg-black/85 !backdrop-blur-xl !py-2.5 !shadow-[0_8px_30px_-10px_rgba(0,0,0,0.85)]"
+            : "!bg-black !py-3.5 sm:!py-4"
         }`}
       >
         {/* Glowing bottom divider */}
-        <div className="!pointer-events-none !absolute !bottom-0 !left-0 !h-[2px] !w-full !bg-gradient-to-r !from-transparent !via-orange-500/60 !to-transparent" />
+        <div className="!pointer-events-none !absolute !bottom-0 !left-0 !h-px !w-full !bg-gradient-to-r !from-transparent !via-orange-500/50 !to-transparent" />
 
         {/* Soft ambient glow */}
-        <div className="!pointer-events-none !absolute !-top-24 !left-1/2 !h-44 !w-[700px] !-translate-x-1/2 !rounded-full !bg-orange-500/15 !blur-[110px]" />
+        <div className="!pointer-events-none !absolute !-top-24 !left-1/2 !h-36 !w-[560px] !-translate-x-1/2 !rounded-full !bg-orange-500/10 !blur-[100px]" />
 
         <div className="!container !mx-auto !px-4 sm:!px-6 !flex !items-center !justify-between !relative !z-10">
           {/* ---------- LEFT: Desktop Nav ---------- */}
-          <nav className="!hidden lg:!flex !items-center !gap-1.5 !relative !z-20 !pointer-events-auto">
+          <nav className="!hidden lg:!flex !items-center !gap-0.5 !relative !z-20 !pointer-events-auto">
             {navLinks.map((item) => (
               <Link
                 key={item.text}
                 href={item.href}
-                className="!group !relative !px-4 xl:!px-5 !py-2.5 !text-[15px] xl:!text-[16px] !font-medium !tracking-wide !text-gray-200 hover:!text-white !transition-colors !duration-300 !pointer-events-auto"
+                className="!group !relative !px-3.5 xl:!px-4 !py-2 !text-[14px] !font-medium !tracking-wide !text-gray-300 hover:!text-white !transition-colors !duration-300 !pointer-events-auto"
               >
                 {item.text}
-                <span className="!absolute !left-1/2 !bottom-0 !h-[2px] !w-0 !-translate-x-1/2 !rounded-full !bg-gradient-to-r !from-orange-400 !to-amber-500 !transition-all !duration-300 group-hover:!w-8" />
+                <span className="!absolute !left-1/2 !bottom-0 !h-[2px] !w-0 !-translate-x-1/2 !rounded-full !bg-gradient-to-r !from-orange-400 !to-amber-500 !transition-all !duration-300 group-hover:!w-6" />
               </Link>
             ))}
           </nav>
@@ -1510,23 +1510,21 @@ const Header1 = () => {
               src="/assets/images/logos/RCLogo.png"
               alt="Logo"
               className={`!w-auto !transition-all !duration-500 ${
-                scrolled
-                  ? "!h-8 md:!h-9"
-                  : "!h-10 sm:!h-12 md:!h-14"
-              } !drop-shadow-[0_0_24px_rgba(249,115,22,0.45)]`}
+                scrolled ? "!h-7 md:!h-8" : "!h-8 sm:!h-9 md:!h-10"
+              } !drop-shadow-[0_0_18px_rgba(249,115,22,0.35)]`}
             />
           </Link>
 
           {/* ---------- RIGHT: Download PDF + Menu Button ---------- */}
-          <div className="!ml-auto !flex !items-center !gap-2.5 sm:!gap-3.5 !relative !z-30 !pointer-events-auto">
+          <div className="!ml-auto !flex !items-center !gap-2 sm:!gap-2.5 !relative !z-30 !pointer-events-auto">
             {/* Download PDF button */}
             <Link
               href="/download-pdf"
               onClick={(e) => e.stopPropagation()}
-              className="!group !hidden sm:!inline-flex !relative !z-40 !pointer-events-auto !cursor-pointer !items-center !gap-2 !rounded-full !border !border-orange-400/45 !bg-orange-500/10 !px-4 xl:!px-5 !py-2.5 xl:!py-3 !text-[12px] xl:!text-[13px] !font-semibold !uppercase !tracking-[0.15em] !text-orange-300 !backdrop-blur-md !transition-all !duration-300 hover:!border-orange-400 hover:!bg-orange-500/20 hover:!text-white hover:!shadow-[0_0_28px_-5px_rgba(249,115,22,0.75)]"
+              className="!group !hidden sm:!inline-flex !relative !z-40 !pointer-events-auto !cursor-pointer !items-center !gap-2 !rounded-full !border !border-orange-400/40 !bg-orange-500/10 !px-3.5 !py-2 !text-[11px] !font-semibold !uppercase !tracking-[0.15em] !text-orange-300 !backdrop-blur-md !transition-all !duration-300 hover:!border-orange-400 hover:!bg-orange-500/20 hover:!text-white hover:!shadow-[0_0_22px_-5px_rgba(249,115,22,0.7)]"
             >
               <FiDownload
-                size={15}
+                size={13}
                 className="!transition-transform !duration-300 group-hover:!translate-y-0.5 !pointer-events-none"
               />
               Download PDF
@@ -1541,13 +1539,13 @@ const Header1 = () => {
                 setOpen(true);
               }}
               aria-label="Open menu"
-              className="!group !relative !z-40 !pointer-events-auto !cursor-pointer !flex !items-center !gap-2.5 !rounded-full !border !border-white/15 !bg-white/5 !px-4 !py-2.5 sm:!px-5 sm:!py-3 !text-white !backdrop-blur-md !transition-all !duration-300 hover:!border-orange-400/60 hover:!bg-orange-500/10 hover:!text-orange-300 hover:!shadow-[0_0_25px_-5px_rgba(249,115,22,0.6)]"
+              className="!group !relative !z-40 !pointer-events-auto !cursor-pointer !flex !items-center !gap-2 !rounded-full !border !border-white/15 !bg-white/5 !px-3 !py-2 sm:!px-4 sm:!py-2.5 !text-white !backdrop-blur-md !transition-all !duration-300 hover:!border-orange-400/60 hover:!bg-orange-500/10 hover:!text-orange-300 hover:!shadow-[0_0_22px_-5px_rgba(249,115,22,0.6)]"
             >
-              <span className="!hidden sm:!block !text-[12px] xl:!text-[13px] !font-semibold !uppercase !tracking-[0.2em] !pointer-events-none">
+              <span className="!hidden sm:!block !text-[11px] !font-semibold !uppercase !tracking-[0.2em] !pointer-events-none">
                 Menu
               </span>
               <FiMenu
-                size={23}
+                size={20}
                 className="!transition-transform !duration-300 group-hover:!rotate-90 !pointer-events-none"
               />
             </button>
@@ -1555,7 +1553,7 @@ const Header1 = () => {
         </div>
       </header>
 
-      {/* ================= Clean User-Friendly Overlay Menu ================= */}
+      {/* ================= Overlay Menu (above header + chat) ================= */}
       <div
         className={`!fixed !inset-0 !bg-gradient-to-br !from-gray-900 !via-black !to-gray-900 !text-white !z-[2000] !transform !transition-all !duration-500 !ease-in-out ${
           open
@@ -1565,7 +1563,7 @@ const Header1 = () => {
       >
         {/* Top Bar */}
         <div className="!sticky !top-0 !z-20 !bg-black/80 !backdrop-blur-md !border-b !border-white/10">
-          <div className="!container !mx-auto !px-4 sm:!px-6 !flex !items-center !justify-between !py-4">
+          <div className="!container !mx-auto !px-4 sm:!px-6 !flex !items-center !justify-between !py-3.5">
             <Link
               href="/"
               className="!inline-block !pointer-events-auto"
@@ -1605,7 +1603,7 @@ const Header1 = () => {
         </div>
 
         {/* Clean Readable Multi-Column Menu */}
-        <div className="!container !mx-auto !px-4 sm:!px-6 !py-8 !overflow-y-auto !h-[calc(100%-73px)] scrollbar-hide">
+        <div className="!container !mx-auto !px-4 sm:!px-6 !py-8 !overflow-y-auto !h-[calc(100%-69px)] scrollbar-hide">
           <div className="!grid !grid-cols-1 sm:!grid-cols-2 lg:!grid-cols-3 xl:!grid-cols-4 !gap-x-8 !gap-y-9">
             {menuData.map((section, i) => (
               <div
