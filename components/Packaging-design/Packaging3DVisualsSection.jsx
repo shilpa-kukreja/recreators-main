@@ -1207,7 +1207,7 @@ export default function Packaging3DVisualsSection() {
 
           {/* Right Column: Editorial Copy & Use-Case Rows */}
           <div className="lg:!col-span-6">
-            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.85rem] !font-black !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
+            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.85rem] !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
               Product shots,{" "}
               <span className="wa-text-gradient !tracking-[-0.01em]">
                 no

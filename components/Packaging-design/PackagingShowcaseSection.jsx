@@ -801,7 +801,7 @@ const servicePills = [
   "3D printed samples",
 ];
 
-const HERO_IMAGE = "/assets/images/landing-page/hero.webp";
+// const HERO_IMAGE = "/assets/images/landing-page/hero.webp";
 
 const showcaseCards = [
   { id: "kokumba", title: "Kokumba soda · studio concept", image: "/assets/images/landing-page/01.png" },
@@ -1045,12 +1045,33 @@ export default function PackagingShowcaseSection() {
 
           <div className="lg:!col-span-6">
             <div className="group !relative !h-[440px] sm:!h-[520px] !w-full !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-gradient-to-br !from-[#fafaf8] !via-[#f1f5f4] !to-[#e6efed] !shadow-[0_24px_70px_rgba(10,10,11,0.10)]">
-              <StudioImage
+              {/* <StudioImage
                 src={HERO_IMAGE}
                 alt="Packaging design studio concept"
                 draggable={false}
                 className="!h-full !w-full !object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-[1.03]"
-              />
+              /> */}
+              <video
+  autoPlay
+  muted
+  loop
+  playsInline
+  
+  preload="auto"
+  className="!block !h-full !w-full !object-cover"
+  onError={(e) => {
+    console.error("Video loading error:", e.currentTarget.error);
+  }}
+  onCanPlay={() => {
+    console.log("Packaging video is ready to play");
+  }}
+>
+  <source
+    src="/assets/images/landing-page/Boxvideo.mp4"
+    type="video/mp4"
+  />
+  Your browser does not support HTML video.
+</video> 
             </div>
           </div>
         </div>
@@ -1103,6 +1124,22 @@ export default function PackagingShowcaseSection() {
                           draggable={false}
                           className="!h-full !w-full !object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-105"
                         />
+
+                        {/* <video
+  className="!h-full !w-full !object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-[1.03]"
+  autoPlay
+  muted
+  loop
+  playsInline
+  preload="metadata"
+  poster="/assets/images/landing-page/hero.webp"
+>
+  <source
+    src="/assets/videos/packaging-showreel.mp4"
+    type="video/mp4"
+  />
+  Your browser does not support the video tag.
+</video> */}
                       </div>
 
                       <svg

@@ -28,6 +28,49 @@ const stageOptions = [
   "Refreshing my brand",
 ];
 
+// Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)
+const sectionStyles = `
+  .ht-scope,
+  .ht-scope * {
+    font-family: "Helvetica-Thin", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  }
+
+  .ht-scope,
+  .ht-scope *,
+  .ht-scope .font-thin,
+  .ht-scope .font-extralight,
+  .ht-scope .font-light,
+  .ht-scope .font-normal,
+  .ht-scope .font-medium,
+  .ht-scope .font-semibold,
+  .ht-scope .font-bold,
+  .ht-scope .font-extrabold,
+  .ht-scope .font-black,
+  .ht-scope .font-serif,
+  .ht-scope strong,
+  .ht-scope b,
+  .ht-scope h1,
+  .ht-scope h2,
+  .ht-scope h3,
+  .ht-scope h4,
+  .ht-scope h5,
+  .ht-scope h6,
+  .ht-scope th {
+    font-weight: 400 !important;
+  }
+
+  .wa-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+  }
+  .wa-text-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+`;
+
 function buildDraftMessage(selectedHelp, selectedStage) {
   const servicesLine =
     selectedHelp.length > 0
@@ -137,15 +180,17 @@ export default function PackagingInquirySection() {
   return (
     <section
       id="inquiry"
-      className="!relative !block  !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
+      <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
+
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-start !gap-12 lg:!grid-cols-12 lg:!gap-14">
           {/* Left Column: Selector Chips */}
           <div className="lg:!col-span-7">
-            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-black !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
+            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
               Tell us what{" "}
-              <span className="!font-serif !font-medium !italic !tracking-[-0.01em] !text-[#F04423]">
+              <span className="wa-text-gradient !tracking-[-0.01em]">
                 you need.
               </span>
             </h2>
@@ -280,7 +325,7 @@ export default function PackagingInquirySection() {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group !inline-flex !w-full !items-center !justify-center !gap-2.5 !rounded-2xl !bg-[#F04423] !px-6 !py-4 !text-sm !font-bold !text-white !shadow-[0_14px_34px_rgba(240,68,35,0.3)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!bg-[#d93819]"
+                      className="wa-gradient group !inline-flex !w-full !items-center !justify-center !gap-2.5 !rounded-2xl !px-6 !py-4 !text-sm !font-bold !text-white !shadow-[0_14px_34px_rgba(240,68,35,0.3)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!brightness-110"
                     >
                       <MessageCircle className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!scale-110" />
                       <span>Send on WhatsApp</span>
@@ -380,7 +425,7 @@ export default function PackagingInquirySection() {
                       <button
                         type="submit"
                         disabled={sending}
-                        className="!inline-flex !w-full !cursor-pointer !items-center !justify-center !gap-2 !rounded-2xl !bg-[#F04423] !px-6 !py-3.5 !text-sm !font-bold !text-white !transition hover:!bg-[#d93819] disabled:!cursor-not-allowed disabled:!opacity-70"
+                        className="wa-gradient !inline-flex !w-full !cursor-pointer !items-center !justify-center !gap-2 !rounded-2xl !px-6 !py-3.5 !text-sm !font-bold !text-white !transition hover:!brightness-110 disabled:!cursor-not-allowed disabled:!opacity-70"
                       >
                         <Send className="!h-4 !w-4" />
                         <span>{sending ? "Sending..." : "Send brief"}</span>

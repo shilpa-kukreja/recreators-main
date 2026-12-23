@@ -76,6 +76,49 @@ const faqItems = [
   },
 ];
 
+// Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)
+const sectionStyles = `
+  .ht-scope,
+  .ht-scope * {
+    font-family: "Helvetica-Thin", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  }
+
+  .ht-scope,
+  .ht-scope *,
+  .ht-scope .font-thin,
+  .ht-scope .font-extralight,
+  .ht-scope .font-light,
+  .ht-scope .font-normal,
+  .ht-scope .font-medium,
+  .ht-scope .font-semibold,
+  .ht-scope .font-bold,
+  .ht-scope .font-extrabold,
+  .ht-scope .font-black,
+  .ht-scope .font-serif,
+  .ht-scope strong,
+  .ht-scope b,
+  .ht-scope h1,
+  .ht-scope h2,
+  .ht-scope h3,
+  .ht-scope h4,
+  .ht-scope h5,
+  .ht-scope h6,
+  .ht-scope th {
+    font-weight: 400 !important;
+  }
+
+  .wa-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+  }
+  .wa-text-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+`;
+
 function buildWhatsAppUrl(questionText = "") {
   const base = questionText
     ? `Hi Recreators, I have a question about "${questionText}".`
@@ -109,20 +152,17 @@ export default function PackagingFaqSection() {
   return (
     <section
       id="faq"
-      className="!relative !block  !border-neutral-200/90 !bg-transparent !py-12 sm:!py-16 !text-[#0A0A0B]"
+      className="ht-scope !relative !block !border-neutral-200/90 !bg-transparent !py-12 sm:!py-16 !text-[#0A0A0B]"
     >
+      <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
+
       <div className="!mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-start !gap-14 lg:!grid-cols-12 lg:!gap-16">
           {/* Left Sticky Editorial Column */}
           <div className="lg:!col-span-5 lg:!sticky lg:!top-24">
-            {/* <p className="!mb-4 !flex !items-center !gap-2.5 !text-[11px] !font-extrabold !uppercase !tracking-[0.22em] !text-neutral-500">
-              <span className="!h-2 !w-2 !rounded-full !bg-[#E61C6D]" />
-              <span>Frequently Asked</span>
-            </p> */}
-
-            <h2 className="!text-5xl sm:!text-6xl lg:!text-[4.25rem] !font-black !leading-[0.96] !tracking-[-0.04em] !text-[#0A0A0B]">
+            <h2 className="!text-5xl sm:!text-6xl lg:!text-[4.25rem] !font-light !leading-[0.96] !tracking-[-0.04em] !text-[#0A0A0B]">
               Good to{" "}
-              <span className="!block !font-serif !font-medium !italic !tracking-[-0.015em] !text-[#F04423]">
+              <span className="wa-text-gradient !block !tracking-[-0.015em]">
                 know.
               </span>
             </h2>
@@ -156,7 +196,7 @@ export default function PackagingFaqSection() {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group !inline-flex !flex-1 !items-center !justify-center !gap-2 !rounded-xl !bg-[#F04423] !px-4 !py-3 !text-xs !font-bold !text-white !transition-all !duration-200 hover:!bg-[#d93819]"
+                  className="wa-gradient group !inline-flex !flex-1 !items-center !justify-center !gap-2 !rounded-xl !px-4 !py-3 !text-xs !font-bold !text-white !transition-all !duration-200 hover:!brightness-110"
                 >
                   <MessageCircle className="!h-4 !w-4" />
                   <span>Ask on WhatsApp</span>
@@ -175,49 +215,7 @@ export default function PackagingFaqSection() {
           {/* Right Architectural Accordion Column */}
           <div className="lg:!col-span-7">
             {/* Clean Filter + Search Bar */}
-            <div className="!mb-8 !flex !flex-col !gap-4 !border-b !border-neutral-200 !pb-6 sm:!flex-row sm:!items-center sm:!justify-between">
-              {/* <div className="!flex !flex-wrap !items-center !gap-1.5">
-                {faqCategories.map((cat) => {
-                  const active = cat.id === activeCategory;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => setActiveCategory(cat.id)}
-                      className={`!cursor-pointer !rounded-full !px-4 !py-2 !text-xs !font-bold !transition-all !duration-200 ${
-                        active
-                          ? "!bg-[#0A0A0B] !text-white"
-                          : "!bg-neutral-100 !text-neutral-600 hover:!bg-neutral-200/80 hover:!text-[#0A0A0B]"
-                      }`}
-                    >
-                      {cat.label}
-                    </button>
-                  );
-                })}
-              </div> */}
-
-              {/* <div className="!relative !w-full sm:!w-56">
-                <Search className="!pointer-events-none !absolute !left-3.5 !top-1/2 !h-3.5 !w-3.5 !-translate-y-1/2 !text-neutral-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search questions..."
-                  aria-label="Search frequently asked questions"
-                  className="!w-full !rounded-full !border !border-neutral-200 !bg-neutral-50 !py-2 !pl-9 !pr-8 !text-xs !font-medium !text-[#0A0A0B] !placeholder:text-neutral-400 !transition focus:!border-[#0A0A0B] focus:!bg-white focus:!outline-none"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery("")}
-                    aria-label="Clear search"
-                    className="!absolute !right-2.5 !top-1/2 !-translate-y-1/2 !cursor-pointer !rounded-full !p-0.5 !text-neutral-400 hover:!text-[#0A0A0B]"
-                  >
-                    <X className="!h-3.5 !w-3.5" />
-                  </button>
-                )}
-              </div> */}
-            </div>
+            <div className="!mb-8 !flex !flex-col !gap-4 !border-b !border-neutral-200 !pb-6 sm:!flex-row sm:!items-center sm:!justify-between" />
 
             {/* Hairline Accordion List */}
             {visibleItems.length === 0 ? (
@@ -259,13 +257,6 @@ export default function PackagingFaqSection() {
                         className="!flex !w-full !cursor-pointer !items-center !justify-between !gap-6 !py-6 !pl-5 !pr-2 sm:!py-7 sm:!pl-7 sm:!pr-4 !text-left"
                       >
                         <div className="!flex !items-baseline !gap-5 sm:!gap-7">
-                          {/* <span
-                            className={`!shrink-0 !font-mono !text-xs !font-bold !tabular-nums !transition-colors !duration-200 ${
-                              isOpen ? "!text-[#F04423]" : "!text-neutral-400"
-                            }`}
-                          >
-                            {num}
-                          </span> */}
                           <span
                             className={`!text-lg sm:!text-[1.3rem] !font-bold !tracking-[-0.02em] !transition-colors !duration-200 ${
                               isOpen

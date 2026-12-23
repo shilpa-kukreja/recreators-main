@@ -1020,26 +1020,26 @@ const allSectionLinks = [...navLinks, ...drawerExtraLinks];
 
 const heroSlides = [
   {
-    src: "/assets/images/landing-page/slider3.jpg",
+    src: "/assets/images/landing-page/Mainbanner(1).png",
     alt: "FMCG, food, and personal care packaging design showcase",
     tag: "FMCG & Retail Shelf Impact",
     stat: "110%",
     statLabel: "Increase in Purchase Intent",
   },
-  {
-    src: "/assets/images/landing-page/slider2.jpg",
-    alt: "Luxury structural boxes and tactile finishes",
-    tag: "Structural & Tactile Finishes",
-    stat: "3.4x",
-    statLabel: "Faster Recall on Aisle",
-  },
-  {
-    src: "/assets/images/landing-page/package-design-bunch.webp",
-    alt: "D2C pouch, jar, and label systems",
-    tag: "D2C Ready Mockup Systems",
-    stat: "20+",
-    statLabel: "Years of Packaging Craft",
-  },
+  // {
+  //   src: "/assets/images/landing-page/slider2.jpg",
+  //   alt: "Luxury structural boxes and tactile finishes",
+  //   tag: "Structural & Tactile Finishes",
+  //   stat: "3.4x",
+  //   statLabel: "Faster Recall on Aisle",
+  // },
+  // {
+  //   src: "/assets/images/landing-page/package-design-bunch.webp",
+  //   alt: "D2C pouch, jar, and label systems",
+  //   tag: "D2C Ready Mockup Systems",
+  //   stat: "20+",
+  //   statLabel: "Years of Packaging Craft",
+  // },
 ];
 
 const heroStyles = `
@@ -1364,9 +1364,9 @@ export default function PackagingHero() {
       <section className="!relative !bg-transparent !pt-22 !pb-10 sm:!pt-24 sm:!pb-14">
         <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 !text-center sm:!px-6 lg:!px-8">
           <h1 className="!mx-auto !max-w-5xl !text-3xl !font-light !tracking-[-0.03em] !text-neutral-950 sm:!text-5xl lg:!text-[3.5rem] lg:!leading-[1.05]">
-            We Build Brands That Perform –{" "}
+            We design the pack they pick up –{" "}
             <span className="wa-text-gradient !relative !inline-block">
-              Guaranteed.
+              first.
             </span>
           </h1>
 
@@ -1418,7 +1418,7 @@ export default function PackagingHero() {
                 );
               })}
 
-              <div
+              {/* <div
                 style={{
                   transform: `translateX(calc(-50% + ${mousePos.x * -0.55}px)) translateY(${mousePos.y * -0.55}px)`,
                 }}
@@ -1432,9 +1432,9 @@ export default function PackagingHero() {
                 <span className="!mt-0.5 !max-w-[96px] !text-[10px] sm:!text-[11px] !font-extrabold !leading-tight !text-neutral-900">
                   {currentSlide.statLabel}
                 </span>
-              </div>
+              </div> */}
 
-              <div className="!absolute !bottom-0 !left-0 !right-0 !z-20 !flex !items-end !justify-end !gap-4 !p-4 sm:!p-6">
+              {/* <div className="!absolute !bottom-0 !left-0 !right-0 !z-20 !flex !items-end !justify-end !gap-4 !p-4 sm:!p-6">
                 <div className="!flex !items-center !gap-2">
                   <button
                     type="button"
@@ -1453,7 +1453,7 @@ export default function PackagingHero() {
                     <ChevronRight className="!h-4 !w-4" />
                   </button>
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

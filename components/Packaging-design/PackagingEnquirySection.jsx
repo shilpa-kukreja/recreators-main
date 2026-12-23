@@ -27,6 +27,49 @@ const serviceOptions = [
   "Website or app",
 ];
 
+// Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)
+const sectionStyles = `
+  .ht-scope,
+  .ht-scope * {
+    font-family: "Helvetica-Thin", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  }
+
+  .ht-scope,
+  .ht-scope *,
+  .ht-scope .font-thin,
+  .ht-scope .font-extralight,
+  .ht-scope .font-light,
+  .ht-scope .font-normal,
+  .ht-scope .font-medium,
+  .ht-scope .font-semibold,
+  .ht-scope .font-bold,
+  .ht-scope .font-extrabold,
+  .ht-scope .font-black,
+  .ht-scope .font-serif,
+  .ht-scope strong,
+  .ht-scope b,
+  .ht-scope h1,
+  .ht-scope h2,
+  .ht-scope h3,
+  .ht-scope h4,
+  .ht-scope h5,
+  .ht-scope h6,
+  .ht-scope th {
+    font-weight: 400 !important;
+  }
+
+  .wa-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+  }
+  .wa-text-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+`;
+
 function buildWhatsAppUrl(values) {
   const parts = [
     "Hi Desigyn, I'd like to share a quick project brief.",
@@ -69,33 +112,31 @@ export default function PackagingEnquirySection() {
 
     try {
       const response = await fetch("/api/inquiry", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    name: form.name,
-    contact: form.phone,
-    timeline: "Not specified",
-    services: form.need || "Not specified",
-    stage: form.business ? `Business: ${form.business}` : "Not specified",
-    message: form.notes || `Business: ${form.business || "N/A"}`,
-  }),
-});
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          contact: form.phone,
+          timeline: "Not specified",
+          services: form.need || "Not specified",
+          stage: form.business ? `Business: ${form.business}` : "Not specified",
+          message: form.notes || `Business: ${form.business || "N/A"}`,
+        }),
+      });
 
-const rawText = await response.text();
-let data = {};
-try {
-  data = JSON.parse(rawText);
-} catch {
-  throw new Error(
-    `API returned HTML (${response.status}) instead of JSON. Check app/api/inquiry/route.js.`
-  );
-}
+      const rawText = await response.text();
+      let data = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        throw new Error(
+          `API returned HTML (${response.status}) instead of JSON. Check app/api/inquiry/route.js.`
+        );
+      }
 
-if (!response.ok || !data.success) {
-  throw new Error(data.error || "Could not send email right now.");
-}
-
-     
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || "Could not send email right now.");
+      }
 
       setSubmitted(true);
     } catch (err) {
@@ -122,15 +163,17 @@ if (!response.ok || !data.success) {
   return (
     <section
       id="enquiry"
-      className="!relative !block  !border-neutral-200/90 !bg-transparent !py-12 sm:!py-16 !text-[#0A0A0B] !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/90 !bg-transparent !py-12 sm:!py-16 !text-[#0A0A0B] !overflow-x-clip"
     >
+      <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
+
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-start !gap-12 lg:!grid-cols-12 lg:!gap-14">
           {/* Left Sticky Concierge Column */}
           <div className="lg:!col-span-5 lg:!sticky lg:!top-24">
-            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-black !leading-[1.01] !tracking-[-0.035em] !text-[#0A0A0B]">
+            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-light !leading-[1.01] !tracking-[-0.035em] !text-[#0A0A0B]">
               Tell us about your{" "}
-              <span className="!mt-1 !block !font-serif !font-medium !italic !tracking-[-0.015em] !text-[#F04423]">
+              <span className="wa-text-gradient !mt-1 !block !tracking-[-0.015em]">
                 project.
               </span>
             </h2>
@@ -145,7 +188,7 @@ if (!response.ok || !data.success) {
                 href={buildWhatsAppUrl(form)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group !inline-flex !items-center !gap-3 !rounded-2xl !bg-[#F04423] !px-6 !py-4 !text-sm !font-bold !text-white !shadow-[0_14px_34px_rgba(240,68,35,0.28)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!bg-[#d93819]"
+                className="wa-gradient group !inline-flex !items-center !gap-3 !rounded-2xl !px-6 !py-4 !text-sm !font-bold !text-white !shadow-[0_14px_34px_rgba(240,68,35,0.28)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!brightness-110"
               >
                 <MessageCircle className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!scale-110" />
                 <span>Message us on WhatsApp</span>
@@ -236,7 +279,7 @@ if (!response.ok || !data.success) {
                       href={buildWhatsAppUrl(form)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="!inline-flex !items-center !gap-2 !rounded-xl !bg-[#F04423] !px-5 !py-3 !text-sm !font-bold !text-white !transition hover:!bg-[#d93819]"
+                      className="wa-gradient !inline-flex !items-center !gap-2 !rounded-xl !px-5 !py-3 !text-sm !font-bold !text-white !transition hover:!brightness-110"
                     >
                       <MessageCircle className="!h-4 !w-4" />
                       <span>Open on WhatsApp</span>
@@ -396,7 +439,7 @@ if (!response.ok || !data.success) {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="group !inline-flex !w-full !cursor-pointer !items-center !justify-center !gap-2.5 !rounded-2xl !bg-[#F04423] !px-6 !py-4 !text-sm sm:!text-base !font-bold !text-white !shadow-[0_14px_34px_rgba(240,68,35,0.28)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!bg-[#d93819] disabled:!cursor-not-allowed disabled:!opacity-70"
+                    className="wa-gradient group !inline-flex !w-full !cursor-pointer !items-center !justify-center !gap-2.5 !rounded-2xl !px-6 !py-4 !text-sm sm:!text-base !font-bold !text-white !shadow-[0_14px_34px_rgba(240,68,35,0.28)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!brightness-110 disabled:!cursor-not-allowed disabled:!opacity-70"
                   >
                     <Send className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!translate-x-0.5 group-hover:!-translate-y-0.5" />
                     <span>{sending ? "Sending..." : "Send enquiry"}</span>

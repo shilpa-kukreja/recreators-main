@@ -65,6 +65,49 @@ const testimonials = [
   },
 ];
 
+// Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)
+const sectionStyles = `
+  .ht-scope,
+  .ht-scope * {
+    font-family: "Helvetica-Thin", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  }
+
+  .ht-scope,
+  .ht-scope *,
+  .ht-scope .font-thin,
+  .ht-scope .font-extralight,
+  .ht-scope .font-light,
+  .ht-scope .font-normal,
+  .ht-scope .font-medium,
+  .ht-scope .font-semibold,
+  .ht-scope .font-bold,
+  .ht-scope .font-extrabold,
+  .ht-scope .font-black,
+  .ht-scope .font-serif,
+  .ht-scope strong,
+  .ht-scope b,
+  .ht-scope h1,
+  .ht-scope h2,
+  .ht-scope h3,
+  .ht-scope h4,
+  .ht-scope h5,
+  .ht-scope h6,
+  .ht-scope th {
+    font-weight: 400 !important;
+  }
+
+  .wa-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+  }
+  .wa-text-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+`;
+
 function TestimonialCard({ item, isVisible, onPlay }) {
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -116,10 +159,6 @@ function TestimonialCard({ item, isVisible, onPlay }) {
         >
           <Play className="!ml-0.5 !h-4 !w-4 !fill-current" />
         </button>
-{/* 
-        <span className="!pointer-events-none !absolute !top-4 !left-4 !rounded-full !border !border-white/15 !bg-black/60 !px-3 !py-1 !text-[10px] !font-bold !uppercase !tracking-wider !text-white !backdrop-blur-md">
-          {item.brand}
-        </span> */}
       </div>
 
       {/* Right Editorial Quote Panel */}
@@ -134,9 +173,6 @@ function TestimonialCard({ item, isVisible, onPlay }) {
         <div className="!relative !z-10">
           <div className="!flex !items-center !justify-between !gap-2">
             <Quote className="!h-6 !w-6 !text-[#F04423]" />
-            {/* <span className="!rounded-full !border !border-white/12 !bg-white/8 !px-3 !py-1 !text-[11px] !font-bold !text-[#C5F021]">
-              {item.metric}
-            </span> */}
           </div>
 
           <p className="!mt-4 !text-base sm:!text-[1.08rem] !font-semibold !leading-snug !text-white">
@@ -149,15 +185,6 @@ function TestimonialCard({ item, isVisible, onPlay }) {
             <p className="!text-sm !font-extrabold !text-white">{item.name}</p>
             <p className="!mt-0.5 !text-xs !text-neutral-400">{item.role}</p>
           </div>
-{/* 
-          <button
-            type="button"
-            onClick={() => onPlay(item)}
-            className="!inline-flex !cursor-pointer !items-center !gap-1 !text-xs !font-bold !text-neutral-300 !transition hover:!text-[#C5F021]"
-          >
-            <span>Watch clip</span>
-            <ArrowUpRight className="!h-3.5 !w-3.5" />
-          </button> */}
         </div>
       </div>
     </article>
@@ -227,61 +254,21 @@ export default function PackagingTestimonialsSection() {
     <section
       ref={sectionRef}
       id="brands"
-      className="!relative !block  !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
-      {/* Clean White Studio Grid & Cohesive Ambient Glows */}
-      {/* <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !inset-0 !bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] !bg-[length:28px_28px] !opacity-40"
-      />
-      <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !-left-36 !top-24 !h-[420px] !w-[420px] !rounded-full !bg-[#E61C6D]/8 !blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !-right-36 !bottom-20 !h-[420px] !w-[420px] !rounded-full !bg-[#C5F021]/14 !blur-3xl"
-      /> */}
+      <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         {/* Header Row */}
         <div className="!mb-12 !flex !flex-col !items-start !justify-between !gap-6 md:!flex-row md:!items-end">
           <div>
-            {/* <div className="!mb-4 !inline-flex !items-center !gap-2 !rounded-full !border !border-neutral-200 !bg-white !px-3.5 !py-1.5 !text-xs !font-bold !text-neutral-800 !shadow-2xs">
-              <Sparkles className="!h-3.5 !w-3.5 !text-[#E61C6D]" />
-              <span>Client Stories · Verified Launches</span>
-            </div> */}
-
-            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-black !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
+            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
               Brands we&apos;ve{" "}
-              <span className="!font-serif !font-medium !italic !tracking-[-0.01em] !text-[#F04423]">
+              <span className="wa-text-gradient !tracking-[-0.01em]">
                 built for.
               </span>
             </h2>
           </div>
-
-          {/* Pagination Controls */}
-          {/* <div className="!flex !items-center !gap-2.5">
-            <button
-              type="button"
-              onClick={() => setPageIndex((p) => (p - 1 + totalPages) % totalPages)}
-              aria-label="Previous client stories"
-              className="!flex !h-11 !w-11 !cursor-pointer !items-center !justify-center !rounded-full !border !border-neutral-300 !bg-white !text-neutral-900 !transition hover:!border-[#0A0A0B] hover:!bg-[#0A0A0B] hover:!text-white"
-            >
-              <ChevronLeft className="!h-4 !w-4" />
-            </button>
-            <span className="!px-2 !text-xs !font-extrabold !text-neutral-700 !tabular-nums">
-              0{pageIndex + 1} / 0{totalPages}
-            </span>
-            <button
-              type="button"
-              onClick={() => setPageIndex((p) => (p + 1) % totalPages)}
-              aria-label="Next client stories"
-              className="!flex !h-11 !w-11 !cursor-pointer !items-center !justify-center !rounded-full !border !border-neutral-300 !bg-white !text-neutral-900 !transition hover:!border-[#0A0A0B] hover:!bg-[#0A0A0B] hover:!text-white"
-            >
-              <ChevronRight className="!h-4 !w-4" />
-            </button>
-          </div> */}
         </div>
 
         {/* 2-Card Editorial Grid */}
@@ -295,25 +282,6 @@ export default function PackagingTestimonialsSection() {
             />
           ))}
         </div>
-
-        {/* Subtle Brand Roster Bar */}
-        {/* <div className="!mt-12 !flex !flex-wrap !items-center !justify-between !gap-4 !rounded-2xl !border !border-neutral-200/80 !bg-neutral-50/80 !px-6 !py-4">
-          <span className="!text-[11px] !font-extrabold !uppercase !tracking-[0.18em] !text-neutral-500">
-            Trusted across D2C, fintech &amp; editorial
-          </span>
-          <div className="!flex !flex-wrap !items-center !gap-x-7 !gap-y-2">
-            {testimonials.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setActiveStory(t)}
-                className="!cursor-pointer !text-sm !font-black !tracking-tight !text-neutral-800 !transition hover:!text-[#F04423]"
-              >
-                {t.brand}
-              </button>
-            ))}
-          </div>
-        </div> */}
       </div>
 
       {/* Video Story Modal */}
@@ -403,7 +371,7 @@ export default function PackagingTestimonialsSection() {
                 <a
                   href="#inquiry"
                   onClick={() => setActiveStory(null)}
-                  className="!inline-flex !flex-1 !items-center !justify-center !gap-2 !rounded-xl !bg-[#F04423] !px-4 !py-3 !text-sm !font-bold !text-white !transition hover:!bg-[#d93819]"
+                  className="wa-gradient !inline-flex !flex-1 !items-center !justify-center !gap-2 !rounded-xl !px-4 !py-3 !text-sm !font-bold !text-white !transition hover:!brightness-110"
                 >
                   <span>Build something like this</span>
                   <ArrowUpRight className="!h-4 !w-4" />

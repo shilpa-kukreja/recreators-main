@@ -43,6 +43,49 @@ const steps = [
   },
 ];
 
+// Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)
+const sectionStyles = `
+  .ht-scope,
+  .ht-scope * {
+    font-family: "Helvetica-Thin", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  }
+
+  .ht-scope,
+  .ht-scope *,
+  .ht-scope .font-thin,
+  .ht-scope .font-extralight,
+  .ht-scope .font-light,
+  .ht-scope .font-normal,
+  .ht-scope .font-medium,
+  .ht-scope .font-semibold,
+  .ht-scope .font-bold,
+  .ht-scope .font-extrabold,
+  .ht-scope .font-black,
+  .ht-scope .font-serif,
+  .ht-scope strong,
+  .ht-scope b,
+  .ht-scope h1,
+  .ht-scope h2,
+  .ht-scope h3,
+  .ht-scope h4,
+  .ht-scope h5,
+  .ht-scope h6,
+  .ht-scope th {
+    font-weight: 400 !important;
+  }
+
+  .wa-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+  }
+  .wa-text-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+`;
+
 function StepCard({ step, index, isActive, onSelect, progress }) {
   const cardRef = useRef(null);
   const [sheen, setSheen] = useState({ x: 50, y: 25, visible: false });
@@ -87,20 +130,6 @@ function StepCard({ step, index, isActive, onSelect, progress }) {
         className="!pointer-events-none !absolute !inset-0 !transition-opacity !duration-300"
       />
 
-      {/* Top Step Micro-Progress Accent */}
-      {/* <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !top-0 !left-0 !right-0 !h-1 !bg-black/5"
-      >
-        <div
-          style={{
-            width: `${Math.round(progress * 100)}%`,
-            backgroundColor: isActive ? "#C5F021" : step.accent,
-          }}
-          className="!h-full !transition-[width] !duration-200"
-        />
-      </div> */}
-
       <div className="!relative !z-10">
         {/* Header Row: Number + Icon */}
         <div className="!flex !items-center !justify-between !gap-3">
@@ -108,7 +137,7 @@ function StepCard({ step, index, isActive, onSelect, progress }) {
             <span
               className={`!rounded-full !px-3 !py-1 !text-[11px] !font-extrabold !tracking-[0.16em] !tabular-nums ${
                 isActive
-                  ? "!bg-white/12 !text-[#C5F021]"
+                  ? "!bg-white/12 !text-white"
                   : "!border !border-neutral-200 !bg-white !text-neutral-900"
               }`}
             >
@@ -127,7 +156,7 @@ function StepCard({ step, index, isActive, onSelect, progress }) {
           <div
             className={`!flex !h-11 !w-11 !items-center !justify-center !rounded-2xl !border !transition-all !duration-300 ${
               isActive
-                ? "!border-white/15 !bg-white/10 !text-[#C5F021]"
+                ? "!border-white/15 !bg-white/10 !text-white"
                 : "!border-neutral-200 !bg-white !text-neutral-900 group-hover:!border-[#F04423] group-hover:!text-[#F04423]"
             }`}
           >
@@ -217,63 +246,22 @@ export default function PackagingHowItWorksSection() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="!relative !block  !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
-      {/* Clean White Studio Grid & Subtle Ambient Glows */}
-      {/* <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !inset-0 !bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] !bg-[length:28px_28px] !opacity-40"
-      />
-      <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !-left-32 !top-20 !h-[400px] !w-[400px] !rounded-full !bg-[#F04423]/8 !blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !-right-32 !bottom-16 !h-[400px] !w-[400px] !rounded-full !bg-[#C5F021]/14 !blur-3xl"
-      /> */}
+      <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         {/* Header Row */}
         <div className="!mb-12 !flex !flex-col !items-start !justify-between !gap-6 md:!flex-row md:!items-end">
           <div>
-            {/* <div className="!mb-4 !inline-flex !items-center !gap-2 !rounded-full !border !border-neutral-200 !bg-white !px-3.5 !py-1.5 !text-xs !font-bold !text-neutral-800 !shadow-2xs">
-              <Sparkles className="!h-3.5 !w-3.5 !text-[#E61C6D]" />
-              <span>Simple Studio Workflow</span>
-            </div> */}
-
-            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-black !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
+            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
               How it{" "}
-              <span className="!font-serif !font-medium !italic !tracking-[-0.01em] !text-[#F04423]">
+              <span className="wa-text-gradient !tracking-[-0.01em]">
                 works.
               </span>
             </h2>
           </div>
-{/* 
-          <a
-            href="#inquiry"
-            className="group !inline-flex !items-center !gap-2 !rounded-full !border !border-neutral-200 !bg-white !px-5 !py-2.5 !text-xs sm:!text-sm !font-bold !text-neutral-900 !shadow-2xs !transition hover:!border-[#0A0A0B] hover:!bg-[#0A0A0B] hover:!text-white"
-          >
-            <span>Start step 01</span>
-            <ArrowUpRight className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!translate-x-0.5 group-hover:!-translate-y-0.5" />
-          </a> */}
         </div>
-
-        {/* Connected Scroll Progress Rail */}
-        {/* <div className="!mb-8 !hidden !items-center !gap-4 sm:!flex">
-          <span className="!text-[11px] !font-extrabold !uppercase !tracking-[0.16em] !text-neutral-500 !tabular-nums">
-            0{activeStep + 1} / 0{steps.length}
-          </span>
-          <div className="!relative !h-1.5 !flex-1 !overflow-hidden !rounded-full !bg-neutral-200/80">
-            <div
-              style={{ width: `${Math.max(18, Math.round(scrollProgress * 100))}%` }}
-              className="!h-full !rounded-full !bg-gradient-to-r !from-[#F04423] !via-[#E61C6D] !to-[#C5F021] !transition-[width] !duration-150"
-            />
-          </div>
-          <span className="!text-xs !font-bold !text-neutral-900">
-            {steps[activeStep]?.title}
-          </span>
-        </div> */}
 
         {/* 3-Column Process Cards */}
         <div className="!grid !grid-cols-1 !gap-5 md:!grid-cols-3 !items-stretch">
