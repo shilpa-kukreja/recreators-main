@@ -1044,7 +1044,7 @@ export default function PackagingShowcaseSection() {
           </div>
 
           <div className="lg:!col-span-6">
-            <div className="group !relative !h-[440px] sm:!h-[520px] !w-full !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-gradient-to-br !from-[#fafaf8] !via-[#f1f5f4] !to-[#e6efed] !shadow-[0_24px_70px_rgba(10,10,11,0.10)]">
+            <div className="group !relative !h-[440px] sm:!h-[620px] !w-full !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-gradient-to-br !from-[#fafaf8] !via-[#f1f5f4] !to-[#e6efed] !shadow-[0_24px_70px_rgba(10,10,11,0.10)]">
               {/* <StudioImage
                 src={HERO_IMAGE}
                 alt="Packaging design studio concept"

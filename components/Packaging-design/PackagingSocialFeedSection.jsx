@@ -458,7 +458,7 @@ const rightColumnItems = [
 const centerReel = {
   title: "Kokumba Reel",
   tag: "Auto-playing 3D Reel",
-  video: "/assets/images/landing-page/v-kok.mp4",
+  video: "/assets/images/landing-page/recreatorsmobilevideo.mp4",
   poster: "/assets/images/landing-page/social/kokumba-poster.webp",
 };
 
