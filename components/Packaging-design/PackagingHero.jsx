@@ -985,7 +985,6 @@
 
 
 
-
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -999,8 +998,9 @@ import {
   X,
 } from "lucide-react";
 
+// ✅ FIX 1: "Packaging" now points to #work (the real id on PackagingShowcaseSection)
 const navLinks = [
-  { name: "Packaging", href: "#packaging-showcase", id: "packaging-showcase" },
+  { name: "Packaging", href: "#work", id: "work" },
   { name: "Branding", href: "#branding", id: "branding" },
   { name: "3D visuals", href: "#3d-visuals", id: "3d-visuals" },
   { name: "Social media", href: "#social-media", id: "social-media" },
@@ -1026,20 +1026,6 @@ const heroSlides = [
     stat: "110%",
     statLabel: "Increase in Purchase Intent",
   },
-  // {
-  //   src: "/assets/images/landing-page/slider2.jpg",
-  //   alt: "Luxury structural boxes and tactile finishes",
-  //   tag: "Structural & Tactile Finishes",
-  //   stat: "3.4x",
-  //   statLabel: "Faster Recall on Aisle",
-  // },
-  // {
-  //   src: "/assets/images/landing-page/package-design-bunch.webp",
-  //   alt: "D2C pouch, jar, and label systems",
-  //   tag: "D2C Ready Mockup Systems",
-  //   stat: "20+",
-  //   statLabel: "Years of Packaging Craft",
-  // },
 ];
 
 const heroStyles = `
@@ -1069,6 +1055,21 @@ const heroStyles = `
   .ht-scope h6,
   .ht-scope th {
     font-weight: 400 !important;
+  }
+
+  /* ✅ FIX 2b: scroll-margin so any native anchor jump also clears the header */
+  #work,
+  #branding,
+  #3d-visuals,
+  #social-media,
+  #films,
+  #faq,
+  #before-after,
+  #inquiry,
+  #how-it-works,
+  #brands,
+  #enquiry {
+    scroll-margin-top: 88px;
   }
 
   @keyframes waPulse {
@@ -1107,7 +1108,8 @@ export default function PackagingHero() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("packaging-showcase");
+  // ✅ FIX 3: initial active section is now "work", not "packaging-showcase"
+  const [activeSection, setActiveSection] = useState("work");
 
   const currentSlide = heroSlides[activeSlide];
 
@@ -1183,15 +1185,20 @@ export default function PackagingHero() {
     setMousePos({ x, y });
   };
 
+  // ✅ FIX 2a: manual scroll with header offset so headings aren't hidden under the navbar
   const handleSectionJump = (e, href, id) => {
     e.preventDefault();
     setDrawerOpen(false);
     setActiveSection(id);
 
     const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (!target) return;
+
+    const HEADER_OFFSET = 80;
+    const elementTop = target.getBoundingClientRect().top + window.scrollY;
+    const scrollTo = Math.max(elementTop - HEADER_OFFSET, 0);
+
+    window.scrollTo({ top: scrollTo, behavior: "smooth" });
   };
 
   const goToSlide = (index) => {
@@ -1214,12 +1221,13 @@ export default function PackagingHero() {
     >
       <style dangerouslySetInnerHTML={{ __html: heroStyles }} />
 
-      <header
-        className={`!fixed !top-0 !left-0 !right-0 !z-50 !w-full !bg-transparent !transition-all !duration-300 ${isScrolled
-            ? "!shadow-[0_4px_20px_rgba(10,10,11,0.08)] !border-b !border-neutral-200/80"
-            : ""
-          }`}
-      >
+     <header
+  className={`!fixed !top-0 !left-0 !right-0 !z-50 !w-full !transition-all !duration-300 ${
+    isScrolled
+      ? "!bg-white/95 !backdrop-blur-md !shadow-[0_4px_20px_rgba(10,10,11,0.08)] !border-b !border-neutral-200/80"
+      : "!bg-transparent"
+  }`}
+>
         <div className="!mx-auto !flex !h-16 !max-w-7xl !items-center !justify-between !px-4 sm:!px-6 lg:!px-8">
           <a
             href="#top"
@@ -1254,10 +1262,11 @@ export default function PackagingHero() {
                   key={link.id}
                   href={link.href}
                   onClick={(e) => handleSectionJump(e, link.href, link.id)}
-                  className={`!rounded-full !px-4 !py-1.5 !text-sm !font-medium !transition-all !duration-200 ${isActive
+                  className={`!rounded-full !px-4 !py-1.5 !text-sm !font-medium !transition-all !duration-200 ${
+                    isActive
                       ? "!bg-white"
                       : "!text-neutral-600 hover:!bg-neutral-200/70 hover:!text-neutral-950"
-                    }`}
+                  }`}
                 >
                   {link.name}
                 </a>
@@ -1291,10 +1300,11 @@ export default function PackagingHero() {
       </header>
 
       <div
-        className={`!fixed !inset-0 !z-[70] md:!hidden !transition-opacity !duration-300 ${drawerOpen
+        className={`!fixed !inset-0 !z-[70] md:!hidden !transition-opacity !duration-300 ${
+          drawerOpen
             ? "!pointer-events-auto !opacity-100"
             : "!pointer-events-none !opacity-0"
-          }`}
+        }`}
       >
         <div
           onClick={() => setDrawerOpen(false)}
@@ -1304,8 +1314,9 @@ export default function PackagingHero() {
 
         <aside
           aria-label="Mobile navigation"
-          className={`!absolute !top-0 !right-0 !bottom-0 !flex !w-[84vw] !max-w-[340px] !flex-col !justify-between !border-l !border-white/10 !bg-[#0A0A0B] !p-5 !text-white !shadow-2xl !transition-transform !duration-300 !ease-out ${drawerOpen ? "!translate-x-0" : "!translate-x-full"
-            }`}
+          className={`!absolute !top-0 !right-0 !bottom-0 !flex !w-[84vw] !max-w-[340px] !flex-col !justify-between !border-l !border-white/10 !bg-[#0A0A0B] !p-5 !text-white !shadow-2xl !transition-transform !duration-300 !ease-out ${
+            drawerOpen ? "!translate-x-0" : "!translate-x-full"
+          }`}
         >
           <div className="!flex !min-h-0 !flex-1 !flex-col !overflow-y-auto !pr-1">
             <div className="!flex !items-center !justify-between !border-b !border-white/10 !pb-4">
@@ -1333,10 +1344,11 @@ export default function PackagingHero() {
                     key={sec.id}
                     href={sec.href}
                     onClick={(e) => handleSectionJump(e, sec.href, sec.id)}
-                    className={`!flex !items-center !justify-between !rounded-xl !px-4 !py-3 !text-sm !font-bold !transition ${isActive
+                    className={`!flex !items-center !justify-between !rounded-xl !px-4 !py-3 !text-sm !font-bold !transition ${
+                      isActive
                         ? "!bg-white/12 !text-[#C5F021] !ring-1 !ring-white/15"
                         : "!text-neutral-200 hover:!bg-white/5 hover:!text-white"
-                      }`}
+                    }`}
                   >
                     <span>{sec.name}</span>
                     <ArrowUpRight className="!h-4 !w-4 !opacity-70" />
@@ -1371,9 +1383,10 @@ export default function PackagingHero() {
           </h1>
 
           <div className="!mt-4 !flex !flex-wrap !items-center !justify-center !gap-2.5">
+            {/* ✅ FIX 4: href + id now match the real #work section */}
             <a
-              href="#packaging-showcase"
-              onClick={(e) => handleSectionJump(e, "#packaging-showcase", "packaging-showcase")}
+              href="#work"
+              onClick={(e) => handleSectionJump(e, "#work", "work")}
               className="wa-gradient group !inline-flex !items-center !gap-1.5 !rounded-full !px-5 !py-2 !text-xs sm:!text-sm !font-bold !text-white !shadow-md !transition-all !duration-200 hover:!brightness-110"
             >
               <span>View Packaging Work</span>
@@ -1391,7 +1404,7 @@ export default function PackagingHero() {
           <div
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-           className="!relative !mx-auto !mt-6 !max-w-6xl !overflow-hidden  !bg-transparent "
+            className="!relative !mx-auto !mt-6 !max-w-6xl !overflow-hidden !bg-transparent"
           >
             <div className="!relative !h-[300px] sm:!h-[390px] lg:!h-[440px] !w-full">
               {heroSlides.map((slide, idx) => {
@@ -1404,56 +1417,20 @@ export default function PackagingHero() {
                         ? `translate3d(${mousePos.x * 0.25}px, ${mousePos.y * 0.25}px, 0) scale(1.03)`
                         : "scale(1.08)",
                     }}
-                    className={`!absolute !inset-0 !transition-all !duration-700 !ease-out ${isActive
+                    className={`!absolute !inset-0 !transition-all !duration-700 !ease-out ${
+                      isActive
                         ? "!opacity-100 !z-10"
                         : "!opacity-0 !z-0 !pointer-events-none"
-                      }`}
+                    }`}
                   >
-                   <img
-  src={slide.src}
-  alt={slide.alt}
-  className="!h-full !w-full !object-contain"
-/>
+                    <img
+                      src={slide.src}
+                      alt={slide.alt}
+                      className="!h-full !w-full !object-contain"
+                    />
                   </div>
                 );
               })}
-
-              {/* <div
-                style={{
-                  transform: `translateX(calc(-50% + ${mousePos.x * -0.55}px)) translateY(${mousePos.y * -0.55}px)`,
-                }}
-                className="!absolute !left-1/2 !bottom-20 !z-20 !flex !h-28 !w-28 sm:!h-36 sm:!w-36 !flex-col !items-center !justify-center !rounded-full !bg-[#C5F021] !text-center !shadow-[0_18px_45px_rgba(197,240,33,0.45)] !ring-6 !ring-white/30 !transition-transform !duration-200 !ease-out"
-              >
-                <span className="!text-3xl sm:!text-4xl !font-black !tracking-tight !text-neutral-950 !tabular-nums">
-                  {count}
-                  {statSuffix}
-                </span>
-
-                <span className="!mt-0.5 !max-w-[96px] !text-[10px] sm:!text-[11px] !font-extrabold !leading-tight !text-neutral-900">
-                  {currentSlide.statLabel}
-                </span>
-              </div> */}
-
-              {/* <div className="!absolute !bottom-0 !left-0 !right-0 !z-20 !flex !items-end !justify-end !gap-4 !p-4 sm:!p-6">
-                <div className="!flex !items-center !gap-2">
-                  <button
-                    type="button"
-                    onClick={() => goToSlide(activeSlide - 1)}
-                    aria-label="Previous packaging slide"
-                    className="!flex !h-9 !w-9 !cursor-pointer !items-center !justify-center !rounded-full !border !border-white/20 !bg-black/45 !text-white !backdrop-blur-md !transition hover:!bg-white hover:!text-neutral-950"
-                  >
-                    <ChevronLeft className="!h-4 !w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => goToSlide(activeSlide + 1)}
-                    aria-label="Next packaging slide"
-                    className="!flex !h-9 !w-9 !cursor-pointer !items-center !justify-center !rounded-full !border !border-white/20 !bg-black/45 !text-white !backdrop-blur-md !transition hover:!bg-white hover:!text-neutral-950"
-                  >
-                    <ChevronRight className="!h-4 !w-4" />
-                  </button>
-                </div>
-              </div> */}
             </div>
           </div>
         </div>
