@@ -374,7 +374,6 @@
 // }
 
 
-
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -443,7 +442,50 @@ const brandCards = [
   },
 ];
 
-// Brand cards: bottom-right cut (same 8% as the packaging, 3D reel & social cards)
+// Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)
+const sectionStyles = `
+  .ht-scope,
+  .ht-scope * {
+    font-family: "Helvetica-Thin", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  }
+
+  .ht-scope,
+  .ht-scope *,
+  .ht-scope .font-thin,
+  .ht-scope .font-extralight,
+  .ht-scope .font-light,
+  .ht-scope .font-normal,
+  .ht-scope .font-medium,
+  .ht-scope .font-semibold,
+  .ht-scope .font-bold,
+  .ht-scope .font-extrabold,
+  .ht-scope .font-black,
+  .ht-scope .font-serif,
+  .ht-scope strong,
+  .ht-scope b,
+  .ht-scope h1,
+  .ht-scope h2,
+  .ht-scope h3,
+  .ht-scope h4,
+  .ht-scope h5,
+  .ht-scope h6,
+  .ht-scope th {
+    font-weight: 400 !important;
+  }
+
+  .wa-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+  }
+  .wa-text-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+`;
+
+// Brand cards: bottom-right cut (same 8% as packaging, 3D reel & social cards)
 const CARD_SHAPE = "polygon(0 0, 100% 0, 100% 92%, 92% 100%, 0 100%)";
 const CARD_POINTS = "0,0 100,0 100,92 92,100 0,100";
 
@@ -588,7 +630,6 @@ export default function PackagingBrandingSection() {
           isFull ? "!h-[330px] sm:!h-[395px]" : "!h-[370px] sm:!h-[450px]"
         }`}
       >
-        {/* Clipped image with bottom-right cut */}
         <div
           style={{ clipPath: CARD_SHAPE, WebkitClipPath: CARD_SHAPE }}
           className="!relative !h-full !w-full !overflow-hidden !bg-[#0A0A0B]"
@@ -600,7 +641,6 @@ export default function PackagingBrandingSection() {
           />
         </div>
 
-        {/* Outline following the cut */}
         <svg
           aria-hidden="true"
           viewBox="0 0 100 100"
@@ -616,13 +656,6 @@ export default function PackagingBrandingSection() {
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-
-        {/* Top Bar: Discipline Tag + Action Button */}
-        <div className="!absolute !top-4 !left-4 !right-4 !flex !items-center !justify-between !gap-2">
-          {/* <span className="!rounded-full !border !border-white/15 !bg-[#0A0A0B]/65 !px-3.5 !py-1 !text-[11px] !font-semibold !tracking-wide !text-white !backdrop-blur-md">
-            {card.tag}
-          </span> */}
-        </div>
       </article>
     );
   };
@@ -631,15 +664,17 @@ export default function PackagingBrandingSection() {
     <section
       ref={sectionRef}
       id="branding"
-      className="!relative !block  !overflow-x-clip !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950"
+      className="ht-scope !relative !block !overflow-x-clip !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950"
     >
+      <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
+
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-start !gap-12 lg:!grid-cols-12 lg:!gap-14">
           {/* Left Sticky Column */}
           <div className="lg:!col-span-5 lg:!sticky lg:!top-24">
-            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-black !leading-[0.99] !tracking-[-0.035em] !text-neutral-950">
+            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-light !leading-[0.99] !tracking-[-0.035em] !text-neutral-950">
               A brand people
-              <span className="!mt-1 !block !font-serif !font-medium !italic !tracking-[-0.01em] !text-[#E61C6D]">
+              <span className="wa-text-gradient !mt-1 !block !tracking-[-0.01em]">
                 recognise.
               </span>
             </h2>
@@ -658,7 +693,7 @@ export default function PackagingBrandingSection() {
                     key={pill}
                     className={`!rounded-full !px-3.5 !py-2 !text-xs sm:!text-sm !font-semibold !transition-all !duration-300 ${
                       highlighted
-                        ? "!bg-[#0A0A0B] !text-[#C5F021] !shadow-md !shadow-black/15"
+                        ? "!bg-[#0A0A0B] !text-white !shadow-md !shadow-black/15"
                         : "!border !border-neutral-200 !bg-white !text-neutral-700"
                     }`}
                   >
@@ -674,7 +709,7 @@ export default function PackagingBrandingSection() {
                 href={buildWhatsAppUrl("Branding & Identity")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group !inline-flex !items-center !gap-2.5 !rounded-xl !bg-[#F04423] !px-6 !py-3.5 !text-sm !font-bold !text-white !shadow-[0_12px_28px_rgba(240,68,35,0.25)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!bg-[#d93819]"
+                className="wa-gradient group !inline-flex !items-center !gap-2.5 !rounded-xl !px-6 !py-3.5 !text-sm !font-bold !text-white !shadow-[0_12px_28px_rgba(240,68,35,0.25)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!brightness-110"
               >
                 <MessageCircle className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!scale-110" />
                 <span>Ask about branding</span>
@@ -764,7 +799,7 @@ export default function PackagingBrandingSection() {
                   href={buildWhatsAppUrl(selectedBrand.title)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="!inline-flex !flex-1 !items-center !justify-center !gap-2 !rounded-xl !bg-[#F04423] !px-4 !py-3 !text-sm !font-bold !text-white !transition hover:!bg-[#d93819]"
+                  className="wa-gradient !inline-flex !flex-1 !items-center !justify-center !gap-2 !rounded-xl !px-4 !py-3 !text-sm !font-bold !text-white !transition hover:!brightness-110"
                 >
                   <MessageCircle className="!h-4 !w-4" />
                   <span>Inquire on WhatsApp</span>

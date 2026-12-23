@@ -787,6 +787,7 @@
 //   );
 // }
 
+
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -812,6 +813,66 @@ const showcaseCards = [
   { id: "drawer", title: "Drawer box · studio concept", image: "/assets/images/landing-page/07.png" },
   { id: "sunbox", title: "Suncomb wildflower · studio concept", image: "/assets/images/landing-page/08.png" },
 ];
+
+// Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)
+const sectionStyles = `
+  .ht-scope,
+  .ht-scope * {
+    font-family: "Helvetica-Thin", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  }
+
+  .ht-scope,
+  .ht-scope *,
+  .ht-scope .font-thin,
+  .ht-scope .font-extralight,
+  .ht-scope .font-light,
+  .ht-scope .font-normal,
+  .ht-scope .font-medium,
+  .ht-scope .font-semibold,
+  .ht-scope .font-bold,
+  .ht-scope .font-extrabold,
+  .ht-scope .font-black,
+  .ht-scope .font-serif,
+  .ht-scope strong,
+  .ht-scope b,
+  .ht-scope h1,
+  .ht-scope h2,
+  .ht-scope h3,
+  .ht-scope h4,
+  .ht-scope h5,
+  .ht-scope h6,
+  .ht-scope th {
+    font-weight: 400 !important;
+  }
+
+  @keyframes waPulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(240, 68, 35, 0.55), 0 8px 22px rgba(230, 28, 109, 0.35);
+    }
+    70% {
+      box-shadow: 0 0 0 12px rgba(240, 68, 35, 0), 0 8px 22px rgba(230, 28, 109, 0.35);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(240, 68, 35, 0), 0 8px 22px rgba(230, 28, 109, 0.35);
+    }
+  }
+  .wa-pulse {
+    animation: waPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  .wa-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+  }
+  .wa-text-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wa-pulse { animation: none; }
+  }
+`;
 
 function StudioImage({ src, alt, className = "", draggable = true }) {
   const [failed, setFailed] = useState(false);
@@ -850,7 +911,6 @@ export default function PackagingShowcaseSection() {
   const lastTimeRef = useRef(0);
   const dragRef = useRef({ active: false, startX: 0, startOffset: 0 });
 
-  // ==================== CONTINUOUS AUTO-MARQUEE ====================
   useEffect(() => {
     const track = trackRef.current;
     const viewport = viewportRef.current;
@@ -875,7 +935,7 @@ export default function PackagingShowcaseSection() {
     window.addEventListener("resize", measure);
 
     let mounted = true;
-    const SPEED = 90; // px per second
+    const SPEED = 90;
 
     const tick = (t) => {
       if (!mounted) return;
@@ -932,7 +992,6 @@ export default function PackagingShowcaseSection() {
     e?.currentTarget?.releasePointerCapture?.(e.pointerId);
   };
 
-  // Carousel cards: slightly bigger cut (8%)
   const CARD_SHAPE = "polygon(0 0, 100% 0, 100% 92%, 92% 100%, 0 100%)";
   const CARD_POINTS = "0,0 100,0 100,92 92,100 0,100";
 
@@ -940,14 +999,16 @@ export default function PackagingShowcaseSection() {
     <section
       ref={sectionRef}
       id="work"
-      className="!relative !block  !border-neutral-100 !bg-transparent !py-16 !text-neutral-950 !opacity-100 !overflow-x-clip sm:!py-12"
+      className="ht-scope !relative !block !border-neutral-100 !bg-transparent !py-16 !text-neutral-950 !opacity-100 !overflow-x-clip sm:!py-12"
     >
+      <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
+
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-center !gap-10 lg:!grid-cols-12 lg:!gap-12">
           <div className="lg:!col-span-6">
-            <h2 className="!text-4xl !font-black !leading-[1.03] !tracking-[-0.03em] !text-neutral-950 sm:!text-5xl lg:!text-[3.6rem]">
+            <h2 className="!text-4xl !font-light !leading-[1.03] !tracking-[-0.03em] !text-neutral-950 sm:!text-5xl lg:!text-[3.6rem]">
               Packaging that gets{" "}
-              <span className="!mt-1 !block !font-serif !font-semibold !italic !tracking-normal !text-[#9F1239]">
+              <span className="wa-text-gradient !mt-1 !block !tracking-normal">
                 picked up.
               </span>
             </h2>
@@ -974,7 +1035,7 @@ export default function PackagingShowcaseSection() {
                 href="https://wa.me/919811247795?text=Hi%20Recreators%2C%20I%20want%20to%20ask%20about%20packaging"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group !inline-flex !items-center !gap-2.5 !rounded-xl !bg-neutral-950 !px-6 !py-3.5 !text-sm !font-bold !text-white !shadow-xl !shadow-neutral-950/15 !transition-all !duration-300 hover:!-translate-y-0.5 hover:!bg-[#F04423]"
+                className="wa-gradient group !inline-flex !items-center !gap-2.5 !rounded-xl !px-6 !py-3.5 !text-sm !font-bold !text-white !shadow-xl !shadow-neutral-950/15 !transition-all !duration-300 hover:!-translate-y-0.5 hover:!brightness-110"
               >
                 <MessageCircle className="!h-4 !w-4 !transition-transform !duration-300 group-hover:!scale-110" />
                 <span>Ask about packaging</span>
@@ -982,7 +1043,6 @@ export default function PackagingShowcaseSection() {
             </div>
           </div>
 
-          {/* ==================== HERO IMAGE — NO CUT, CLEAN RECTANGLE ==================== */}
           <div className="lg:!col-span-6">
             <div className="group !relative !h-[440px] sm:!h-[520px] !w-full !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-gradient-to-br !from-[#fafaf8] !via-[#f1f5f4] !to-[#e6efed] !shadow-[0_24px_70px_rgba(10,10,11,0.10)]">
               <StudioImage
@@ -995,7 +1055,6 @@ export default function PackagingShowcaseSection() {
           </div>
         </div>
 
-        {/* ==================== CONTINUOUS BOTTOM CAROUSEL ==================== */}
         <div className="!mt-14 sm:!mt-16">
           <div className="!mb-5 !flex !items-center !justify-end !gap-4">
             <div className="!flex !items-center !gap-2.5">
@@ -1033,9 +1092,7 @@ export default function PackagingShowcaseSection() {
                     <article
                       key={`${card.id}-${copy}`}
                       className="group !relative !h-[330px] !w-[270px] !shrink-0 sm:!h-[370px] sm:!w-[330px]"
-                      // style={{ filter: "drop-shadow(0 18px 30px rgba(15,23,42,0.10))" }}
                     >
-                      {/* Clipped image with bottom-right cut */}
                       <div
                         style={{ clipPath: CARD_SHAPE, WebkitClipPath: CARD_SHAPE }}
                         className="!relative !h-full !w-full !overflow-hidden !bg-neutral-100"
@@ -1048,7 +1105,6 @@ export default function PackagingShowcaseSection() {
                         />
                       </div>
 
-                      {/* Outline following the cut */}
                       <svg
                         aria-hidden="true"
                         viewBox="0 0 100 100"

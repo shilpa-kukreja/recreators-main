@@ -801,6 +801,49 @@ const motionReels = [
   },
 ];
 
+// Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)
+const sectionStyles = `
+  .ht-scope,
+  .ht-scope * {
+    font-family: "Helvetica-Thin", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  }
+
+  .ht-scope,
+  .ht-scope *,
+  .ht-scope .font-thin,
+  .ht-scope .font-extralight,
+  .ht-scope .font-light,
+  .ht-scope .font-normal,
+  .ht-scope .font-medium,
+  .ht-scope .font-semibold,
+  .ht-scope .font-bold,
+  .ht-scope .font-extrabold,
+  .ht-scope .font-black,
+  .ht-scope .font-serif,
+  .ht-scope strong,
+  .ht-scope b,
+  .ht-scope h1,
+  .ht-scope h2,
+  .ht-scope h3,
+  .ht-scope h4,
+  .ht-scope h5,
+  .ht-scope h6,
+  .ht-scope th {
+    font-weight: 400 !important;
+  }
+
+  .wa-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+  }
+  .wa-text-gradient {
+    background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+`;
+
 // Reel cards: bottom-right cut (same 8% as the packaging carousel cards)
 const REEL_SHAPE = "polygon(0 0, 100% 0, 100% 92%, 92% 100%, 0 100%)";
 const REEL_POINTS = "0,0 100,0 100,92 92,100 0,100";
@@ -900,7 +943,6 @@ function ReelCard({ reel, reelsPaused, onOpen }) {
       className="group !relative !h-[330px] sm:!h-[360px] !w-[235px] sm:!w-auto !shrink-0 !cursor-pointer !transition-transform !duration-300 hover:!-translate-y-1.5"
       style={{ filter: "drop-shadow(0 18px 30px rgba(10,10,11,0.12))" }}
     >
-      {/* Clipped media with bottom-right cut */}
       <div
         style={{ clipPath: REEL_SHAPE, WebkitClipPath: REEL_SHAPE }}
         className="!relative !h-full !w-full !overflow-hidden !bg-[#0A0A0B]"
@@ -938,7 +980,6 @@ function ReelCard({ reel, reelsPaused, onOpen }) {
           </div>
         )}
 
-        {/* Top Controls */}
         <div className="!absolute !top-3 !left-3 !right-3 !flex !items-center !justify-between !gap-1.5">
           <div className="!flex !items-center !gap-1.5">
             <span className="!flex !h-7 !w-7 !items-center !justify-center !rounded-full !border !border-white/20 !bg-[#0A0A0B]/70 !text-white !opacity-0 !backdrop-blur-md !transition group-hover:!opacity-100">
@@ -948,7 +989,6 @@ function ReelCard({ reel, reelsPaused, onOpen }) {
         </div>
       </div>
 
-      {/* Outline following the cut */}
       <svg
         aria-hidden="true"
         viewBox="0 0 100 100"
@@ -1079,8 +1119,10 @@ export default function Packaging3DVisualsSection() {
     <section
       ref={sectionRef}
       id="3d-visuals"
-      className="!relative !block  !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
+      <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
+
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-center !gap-12 lg:!grid-cols-12 lg:!gap-14">
           {/* Left Column: Interactive Wireframe vs. Finished Shot Stage */}
@@ -1167,10 +1209,10 @@ export default function Packaging3DVisualsSection() {
           <div className="lg:!col-span-6">
             <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.85rem] !font-black !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
               Product shots,{" "}
-              <span className="!font-serif !font-medium !italic !tracking-[-0.01em] !text-[#F04423]">
+              <span className="wa-text-gradient !tracking-[-0.01em]">
                 no
               </span>
-              <span className="!mt-1 !block !font-serif !font-medium !italic !tracking-[-0.01em] !text-[#F04423]">
+              <span className="wa-text-gradient !mt-1 !block !tracking-[-0.01em]">
                 photo shoot.
               </span>
             </h2>
@@ -1215,7 +1257,7 @@ export default function Packaging3DVisualsSection() {
                 href={buildWhatsAppUrl(currentSubject.tab)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group !inline-flex !items-center !gap-2.5 !rounded-xl !bg-[#F04423] !px-6 !py-3.5 !text-sm !font-bold !text-white !shadow-[0_12px_30px_rgba(240,68,35,0.28)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!bg-[#d93819]"
+                className="wa-gradient group !inline-flex !items-center !gap-2.5 !rounded-xl !px-6 !py-3.5 !text-sm !font-bold !text-white !shadow-[0_12px_30px_rgba(240,68,35,0.28)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!brightness-110"
               >
                 <MessageCircle className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!scale-110" />
                 <span>Ask about 3D visuals</span>
@@ -1251,7 +1293,7 @@ export default function Packaging3DVisualsSection() {
         </div>
       </div>
 
-      {/* Lightbox Modal for Inspecting a Reel */}
+      {/* Lightbox Modal */}
       {activeReel && (
         <div
           onClick={() => setActiveReel(null)}
@@ -1289,7 +1331,7 @@ export default function Packaging3DVisualsSection() {
                 href={buildWhatsAppUrl(activeReel.title)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="!inline-flex !items-center !gap-2 !rounded-xl !bg-[#F04423] !px-4 !py-2.5 !text-xs !font-bold !text-white !transition hover:!bg-[#d93819]"
+                className="wa-gradient !inline-flex !items-center !gap-2 !rounded-xl !px-4 !py-2.5 !text-xs !font-bold !text-white !transition hover:!brightness-110"
               >
                 <MessageCircle className="!h-3.5 !w-3.5" />
                 <span>Request similar reel</span>
