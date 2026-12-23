@@ -794,11 +794,14 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 
 const servicePills = [
-  "Box and label design",
-  "Cutting and fold lines",
-  "Print-ready files",
-  "3D previews",
-  "3D printed samples",
+  "Boxes and cartons",
+  "Pouches and sachets",
+  "Labels",
+  "Jars, bottles and cans",
+  "Range and SKU systems",
+  "Packaging redesign",
+  "3D renders and mockups",
+  "Festive and gift editions"
 ];
 
 // const HERO_IMAGE = "/assets/images/landing-page/hero.webp";
