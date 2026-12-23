@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUp, Copy, Check, ArrowUpRight, Mail, Phone } from "lucide-react";
+import { ArrowUp, Copy, Check, ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
 
 const EMAIL = "shilpa@recreatorsdesign.com";
 const PHONE_DISPLAY = "+91 98112 47795";
@@ -54,21 +54,7 @@ export default function PackagingFooter() {
   };
 
   return (
-    <footer className="!relative !block  !border-neutral-200/90 !bg-transparent !text-[#0A0A0B] !overflow-x-clip">
-      {/* Subtle White Studio Grid & Soft Ambient Glows */}
-      {/* <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !inset-0 !bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] !bg-[length:28px_28px] !opacity-35"
-      />
-      <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !-left-32 !bottom-0 !h-[320px] !w-[320px] !rounded-full !bg-[#F04423]/7 !blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !-right-32 !top-0 !h-[300px] !w-[300px] !rounded-full !bg-[#C5F021]/14 !blur-3xl"
-      /> */}
-
+    <footer className="!relative !block !border-neutral-200/90 !bg-transparent !text-[#0A0A0B] !overflow-x-clip">
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 !pt-10 !pb-10 sm:!px-6 sm:!pt-10 lg:!px-8">
         {/* Top Row: Signature Mark + Direct Contact Pills + Back to Top */}
         <div className="!flex !flex-col !gap-10 lg:!flex-row lg:!items-end lg:!justify-between !border-b !border-neutral-200/90 !pb-10">
@@ -79,36 +65,31 @@ export default function PackagingFooter() {
               aria-label="Desigyn Agency Home"
               className="!inline-flex !items-center !gap-3 !group"
             >
-                  <div className="!relative !flex !h-10 !items-center !overflow-hidden">
-  <img
-    src="/assets/images/landing-page/RCLogo.png"
-    alt="Recreators"
-    className="!h-8 !w-auto !object-contain !transition-transform !duration-300 group-hover:!scale-105"
-    onError={(e) => {
-      e.currentTarget.style.display = "none";
-      const fallback = e.currentTarget.nextElementSibling;
-      if (fallback) fallback.style.display = "inline-flex";
-    }}
-  />
-  <span className="!hidden !items-center !text-xl !font-black !tracking-tighter !text-white">
-    RE<span className="!text-[#F04423]">.</span>
-  </span>
-</div>
-              {/* <div className="!flex !flex-col !border-l !border-neutral-200 !pl-4">
-                <span className="!text-sm !font-extrabold !tracking-tight !text-[#0A0A0B]">
-                  Desigyn Agency
+              <div className="!relative !flex !h-10 !items-center !overflow-hidden">
+                <img
+                  src="/assets/images/landing-page/RCLogo.png"
+                  alt="Recreators"
+                  className="!h-8 !w-auto !object-contain !transition-transform !duration-300 group-hover:!scale-105"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                    const fallback = e.currentTarget.nextElementSibling;
+                    if (fallback) fallback.style.display = "inline-flex";
+                  }}
+                />
+                <span className="!hidden !items-center !text-xl !font-black !tracking-tighter !text-white">
+                  RE<span className="!text-[#F04423]">.</span>
                 </span>
-                <span className="!mt-0.5 !inline-flex !items-center !gap-2 !text-xs !font-semibold !text-neutral-500">
-                  <span className="!h-2 !w-2 !rounded-full !bg-[#C5F021] !ring-4 !ring-[#C5F021]/25" />
-                  <span>Studio open · {istTime || "IST"}</span>
-                </span>
-              </div> */}
+              </div>
             </Link>
 
-            {/* <p className="!mt-5 !max-w-md !text-sm !leading-relaxed !text-neutral-600">
-              Packaging, brand identity, 3D product visuals, motion films, and
-              web experiences crafted under one roof.
-            </p> */}
+            {/* ✅ Address below logo */}
+            <address className="!mt-4 !flex !max-w-sm !items-start !gap-2 !not-italic !text-xs sm:!text-sm !leading-relaxed !text-neutral-600">
+              <MapPin className="!mt-0.5 !h-4 !w-4 !shrink-0 !text-[#F04423]" />
+              <span>
+                Metro Station, Tower-A, Office No. 910, Spectrum Mall,
+                Sector 75, Noida, Uttar Pradesh 201301
+              </span>
+            </address>
           </div>
 
           {/* Interactive Contact & Scroll-to-Top Cluster */}
