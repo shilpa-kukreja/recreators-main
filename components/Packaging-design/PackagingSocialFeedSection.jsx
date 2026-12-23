@@ -601,7 +601,7 @@ export default function PackagingSocialFeedSection() {
   return (
     <section
       id="social-media"
-      className="!relative !block !border-t !border-neutral-200/80 !bg-white !py-24 sm:!py-32 !text-neutral-950 !overflow-x-clip"
+      className="!relative !block  !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-center !gap-12 lg:!grid-cols-12 lg:!gap-10">

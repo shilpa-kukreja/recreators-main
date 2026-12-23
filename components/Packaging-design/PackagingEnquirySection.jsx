@@ -122,7 +122,7 @@ if (!response.ok || !data.success) {
   return (
     <section
       id="enquiry"
-      className="!relative !block !border-t !border-neutral-200/90 !bg-white !py-12 sm:!py-16 !text-[#0A0A0B] !overflow-x-clip"
+      className="!relative !block  !border-neutral-200/90 !bg-transparent !py-12 sm:!py-16 !text-[#0A0A0B] !overflow-x-clip"
     >
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-start !gap-12 lg:!grid-cols-12 lg:!gap-14">

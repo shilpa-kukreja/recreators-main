@@ -217,7 +217,7 @@ export default function PackagingHowItWorksSection() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="!relative !block !border-t !border-neutral-200/80 !bg-white !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="!relative !block  !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
       {/* Clean White Studio Grid & Subtle Ambient Glows */}
       {/* <div

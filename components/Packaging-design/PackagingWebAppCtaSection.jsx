@@ -51,7 +51,7 @@ export default function PackagingWebAppCtaSection() {
   return (
     <section
       id="websites-and-apps"
-      className="!relative !block !border-t !border-neutral-200/80 !bg-white !py-10 sm:!py-14 !text-neutral-950 !overflow-x-clip"
+      className="!relative !block  !border-neutral-200/80 !bg-transparent !py-10 sm:!py-14 !text-neutral-950 !overflow-x-clip"
     >
       {/* Clean White Studio Grid */}
       <div

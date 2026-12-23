@@ -54,7 +54,7 @@ export default function PackagingFooter() {
   };
 
   return (
-    <footer className="!relative !block !border-t !border-neutral-200/90 !bg-white !text-[#0A0A0B] !overflow-x-clip">
+    <footer className="!relative !block  !border-neutral-200/90 !bg-transparent !text-[#0A0A0B] !overflow-x-clip">
       {/* Subtle White Studio Grid & Soft Ambient Glows */}
       {/* <div
         aria-hidden="true"
