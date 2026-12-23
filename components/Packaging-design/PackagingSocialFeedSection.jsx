@@ -25,25 +25,25 @@ const leftColumnItems = [
     id: "route-365",
     title: "365 Days of Data",
     tag: "Ad creative",
-    image: "/assets/images/landing-page/s-myth1.webp",
+    image: "/assets/images/landing-page/A.png",
   },
   {
     id: "mythra-myth",
     title: "Born of Ancient Myth",
     tag: "Editorial post",
-    image: "/assets/images/landing-page/s-mg.webp",
+    image: "/assets/images/landing-page/B.png",
   },
   {
     id: "mg-espresso",
     title: "Espresso Yourself",
     tag: "Carousel",
-    image: "/assets/images/landing-page/s-spc2.webp",
+    image: "/assets/images/landing-page/C.png",
   },
   {
     id: "sunset-grid",
     title: "Campaign Frame",
     tag: "Launch feed",
-    image: "/assets/images/landing-page/s-myth1.webp",
+    image: "/assets/images/landing-page/D.png",
   },
 ];
 
@@ -52,25 +52,25 @@ const rightColumnItems = [
     id: "cobalt-card",
     title: "Cobalt Limits",
     tag: "Paid social",
-    image: "/assets/images/landing-page/s-cobalt.webp",
+    image: "/assets/images/landing-page/E.png",
   },
   {
     id: "violet-ring",
     title: "Fine Jewelry Reel",
     tag: "Story frame",
-    image: "/assets/images/landing-page/s-orbit8.webp",
+    image: "/assets/images/landing-page/F.png",
   },
   {
     id: "sharjah-business",
     title: "Sharjah Publishing",
     tag: "Lead ad",
-    image: "/assets/images/landing-page/s-paj3.webp",
+    image: "/assets/images/landing-page/G.png",
   },
   {
     id: "wheels-track",
     title: "Track Your Wheels",
     tag: "Performance",
-    image: "/assets/images/landing-page/s-spc1.webp",
+    image: "/assets/images/landing-page/H.png",
   },
 ];
 

@@ -70,7 +70,7 @@ const motionReels = [
     id: "reel-suncomb",
     title: "Suncomb Honey",
     tag: "Turntable 3D",
-    video: "/assets/images/landing-page/v-bottle.mp4",
+    video: "/assets/images/landing-page/ginsakumkumanoor.mp4",
     poster: "/assets/images/landing-page/3d/suncomb-final.webp",
   },
   {
@@ -461,7 +461,7 @@ export default function Packaging3DVisualsSection() {
                   setSplitPercent((p) => Math.min(94, p + 4));
                 }
               }}
-              className="!relative !h-[440px] sm:!h-[540px] !w-full !cursor-ew-resize !touch-none !select-none !overflow-hidden !rounded-[2.15rem] !border !border-neutral-200/90 !bg-[#0A0A0B] !shadow-[0_30px_85px_rgba(10,10,11,0.16)] !ring-1 !ring-black/5 focus:!outline-none focus:!ring-2 focus:!ring-[#F04423]"
+              className="!relative !h-[440px] sm:!h-[540px] !w-full !cursor-ew-resize !touch-none !select-none !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-[#0A0A0B] !shadow-[0_30px_85px_rgba(10,10,11,0.16)] !ring-1 !ring-black/5 focus:!outline-none focus:!ring-2 focus:!ring-[#F04423]"
             >
               <div className="!absolute !inset-0">
                 <VisualLayer
@@ -470,7 +470,7 @@ export default function Packaging3DVisualsSection() {
                   mode="final"
                   fallbackLabel="Finished shot"
                 />
-                <div className="!pointer-events-none !absolute !inset-0 !bg-gradient-to-t !from-[#0A0A0B]/45 !via-transparent !to-[#0A0A0B]/15" />
+                {/* <div className="!pointer-events-none !absolute !inset-0 !bg-gradient-to-t !from-[#0A0A0B]/45 !via-transparent !to-[#0A0A0B]/15" /> */}
               </div>
 
               <div
@@ -517,9 +517,9 @@ export default function Packaging3DVisualsSection() {
               </div>
 
               <div className="!pointer-events-none !absolute !bottom-4 !left-4 !right-4 !z-20 !flex !items-center !justify-between !gap-2">
-                <span className="!rounded-full !bg-[#0A0A0B]/88 !px-3.5 !py-1.5 !text-xs !font-medium !text-white !backdrop-blur-md">
+                {/* <span className="!rounded-full !bg-[#0A0A0B]/88 !px-3.5 !py-1.5 !text-xs !font-medium !text-white !backdrop-blur-md">
                   {currentSubject.caption}
-                </span>
+                </span> */}
                 {/* <span className="!hidden !rounded-full !border !border-white/15 !bg-white/15 !px-3 !py-1 !text-[11px] !font-semibold !text-white !backdrop-blur-md sm:!inline-flex !items-center !gap-1.5">
                   <Box className="!h-3 !w-3 !text-[#C5F021]" />
                   {currentUseCase.preset}

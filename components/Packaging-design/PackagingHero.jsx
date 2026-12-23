@@ -170,12 +170,36 @@ export default function PackagingHero() {
       onMouseMove={handleMouseMove}
       className="!bg-white !text-neutral-900 !font-sans selection:!bg-[#E61C6D] selection:!text-white !overflow-x-clip"
     >
-      {/* ==================== FIXED STICKY NAVBAR (SECTION LINKS ONLY) ==================== */}
+      {/* ==================== PULSE + GRADIENT WHATSAPP BUTTON STYLES ==================== */}
+      <style>{`
+        @keyframes waPulse {
+          0% {
+            box-shadow: 0 0 0 0 rgba(240, 68, 35, 0.55), 0 8px 22px rgba(230, 28, 109, 0.35);
+          }
+          70% {
+            box-shadow: 0 0 0 12px rgba(240, 68, 35, 0), 0 8px 22px rgba(230, 28, 109, 0.35);
+          }
+          100% {
+            box-shadow: 0 0 0 0 rgba(240, 68, 35, 0), 0 8px 22px rgba(230, 28, 109, 0.35);
+          }
+        }
+        .wa-pulse {
+          animation: waPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .wa-gradient {
+          background-image: linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .wa-pulse { animation: none; }
+        }
+      `}</style>
+
+      {/* ==================== FIXED STICKY NAVBAR — PLAIN WHITE ==================== */}
       <header
-        className={`!fixed !top-0 !left-0 !right-0 !z-50 !w-full !transition-all !duration-300 ${
+        className={`!fixed !top-0 !left-0 !right-0 !z-50 !w-full !bg-white !transition-all !duration-300 ${
           isScrolled
-            ? "!bg-[#0A0A0B]/95 !backdrop-blur-xl !shadow-2xl !border-b !border-white/10"
-            : "!bg-[#0A0A0B] !border-b !border-white/5"
+            ? "!shadow-[0_4px_20px_rgba(10,10,11,0.08)] !border-b !border-neutral-200/80"
+            : ""
         }`}
       >
         <div className="!mx-auto !flex !h-16 !max-w-7xl !items-center !justify-between !px-4 sm:!px-6 lg:!px-8">
@@ -189,24 +213,24 @@ export default function PackagingHero() {
             className="group !flex !items-center !gap-1 focus:!outline-none"
           >
             <div className="!relative !flex !h-10 !items-center !overflow-hidden">
-  <img
-    src="/assets/images/landing-page/RCLogo.png"
-    alt="Recreators"
-    className="!h-8 !w-auto !object-contain !transition-transform !duration-300 group-hover:!scale-105"
-    onError={(e) => {
-      e.currentTarget.style.display = "none";
-      const fallback = e.currentTarget.nextElementSibling;
-      if (fallback) fallback.style.display = "inline-flex";
-    }}
-  />
-  <span className="!hidden !items-center !text-xl !font-black !tracking-tighter !text-white">
-    RE<span className="!text-[#F04423]">.</span>
-  </span>
-</div>
+              <img
+                src="/assets/images/landing-page/RCLogo.png"
+                alt="Recreators"
+                className="!h-8 !w-auto !object-contain !transition-transform !duration-300 group-hover:!scale-105"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                  const fallback = e.currentTarget.nextElementSibling;
+                  if (fallback) fallback.style.display = "inline-flex";
+                }}
+              />
+              <span className="!hidden !items-center !text-xl !font-black !tracking-tighter !text-neutral-950">
+                RE<span className="!text-[#F04423]">.</span>
+              </span>
+            </div>
           </a>
 
           {/* Desktop Section Links */}
-          <nav className="!hidden md:!flex !items-center !gap-1 !rounded-full !border !border-white/10 !bg-[#17171A]/90 !p-1">
+          <nav className="!hidden md:!flex !items-center !gap-1 !p-1">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -216,8 +240,8 @@ export default function PackagingHero() {
                   onClick={(e) => handleSectionJump(e, link.href, link.id)}
                   className={`!rounded-full !px-4 !py-1.5 !text-sm !font-medium !transition-all !duration-200 ${
                     isActive
-                      ? "!bg-white/15 !text-[#C5F021] !shadow-sm !ring-1 !ring-white/15"
-                      : "!text-neutral-300 hover:!bg-white/5 hover:!text-white"
+                      ? "!bg-white"
+                      : "!text-neutral-600 hover:!bg-neutral-200/70 hover:!text-neutral-950"
                   }`}
                 >
                   {link.name}
@@ -232,7 +256,7 @@ export default function PackagingHero() {
               href="https://wa.me/919811247795?text=Hi%20Recreators%2C%20I%27m%20interested%20in%20Packaging%20Design"
               target="_blank"
               rel="noopener noreferrer"
-              className="group !inline-flex !items-center !gap-1.5 !rounded-xl !bg-[#F04423] !px-3 sm:!px-4 !py-2 !text-xs sm:!text-sm !font-bold !text-white !shadow-[0_8px_24px_rgba(240,68,35,0.35)] !transition-all !duration-200 hover:!bg-[#e03a1a] hover:!-translate-y-0.5"
+              className="wa-pulse wa-gradient group !inline-flex !items-center !gap-1.5 !rounded-full !px-4 sm:!px-5 !py-2 !text-xs sm:!text-sm !font-bold !text-white !transition-transform !duration-200 hover:!-translate-y-0.5 hover:!brightness-110 active:!translate-y-0"
             >
               <MessageCircle className="!h-4 !w-4 !fill-white/20 !transition-transform !duration-200 group-hover:!scale-110" />
               <span>WhatsApp</span>
@@ -244,7 +268,7 @@ export default function PackagingHero() {
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
-              className="!inline-flex md:!hidden !h-10 !w-10 !cursor-pointer !items-center !justify-center !rounded-xl !border !border-white/15 !bg-white/10 !text-white !transition hover:!border-[#C5F021] hover:!text-[#C5F021]"
+              className="!inline-flex md:!hidden !h-10 !w-10 !cursor-pointer !items-center !justify-center !rounded-xl !border !border-neutral-200 !bg-neutral-50 !text-neutral-900 !transition hover:!border-neutral-400 hover:!text-neutral-950"
             >
               <Menu className="!h-5 !w-5" />
             </button>
@@ -321,7 +345,7 @@ export default function PackagingHero() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setDrawerOpen(false)}
-              className="!flex !w-full !items-center !justify-center !gap-2 !rounded-xl !bg-[#F04423] !px-4 !py-3 !text-sm !font-bold !text-white !shadow-lg !transition hover:!bg-[#d93819]"
+              className="wa-pulse wa-gradient !flex !w-full !items-center !justify-center !gap-2 !rounded-full !px-4 !py-3 !text-sm !font-bold !text-white !transition hover:!brightness-110"
             >
               <MessageCircle className="!h-4 !w-4" />
               <span>Chat on WhatsApp</span>

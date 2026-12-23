@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { MessageCircle, ArrowUpRight, Sparkles, X, ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { MessageCircle, ArrowUpRight, X, ChevronLeft, ChevronRight } from "lucide-react";
 
 const WHATSAPP_NUMBER = "919811247795";
 
@@ -18,8 +18,7 @@ const brandCards = [
     id: "cobalt",
     title: "Cobalt",
     tag: "Name and logo",
-    layout: "half",
-    image: "/assets/images/landing-page/b-cobalt.webp",
+    image: "/assets/images/landing-page/M.png",
     summary: "Distinctive wordmark, card system, and digital-first visual hierarchy built for instant trust.",
     deliverables: ["Identity Audit", "Wordmark & Icon", "Card System"],
     accent: "#E61C6D",
@@ -28,7 +27,6 @@ const brandCards = [
     id: "mg-cafe",
     title: "MG Café",
     tag: "Stationery and signs",
-    layout: "half",
     image: "/assets/images/landing-page/b-store.webp",
     summary: "Storefront signage, menu architecture, and warm tactile print touchpoints across locations.",
     deliverables: ["Fascia & Wayfinding", "Cups & Sleeves", "In-Store Print"],
@@ -38,7 +36,6 @@ const brandCards = [
     id: "burgon",
     title: "Burgon",
     tag: "Characters and illustration",
-    layout: "full",
     image: "/assets/images/landing-page/b-stickers.webp",
     summary: "Expressive mascot cast, sticker packs, and playful campaign graphics engineered for high recall.",
     deliverables: ["Character Library", "Sticker System", "Social Kit"],
@@ -48,7 +45,6 @@ const brandCards = [
     id: "mythra",
     title: "MYTHRA",
     tag: "Brand guidelines",
-    layout: "half",
     image: "/assets/images/landing-page/b-bonefire.webp",
     summary: "Comprehensive typography rules, spacing grids, and print-to-web usage standards.",
     deliverables: ["Design Manual", "Grid Specs", "Asset Tokens"],
@@ -58,7 +54,6 @@ const brandCards = [
     id: "bonefire",
     title: "Bonefire",
     tag: "Colours and type",
-    layout: "half",
     image: "/assets/images/landing-page/b-stationery.webp",
     summary: "High-contrast palette engineering and editorial stationery built to command attention.",
     deliverables: ["Color System", "Type Pairing", "Executive Kit"],
@@ -102,64 +97,8 @@ function BrandMedia({ src, alt, className = "" }) {
 }
 
 export default function PackagingBrandingSection() {
-  const sectionRef = useRef(null);
-  const cardRefs = useRef([]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [cardProgress, setCardProgress] = useState(() => brandCards.map(() => 0));
-  const [sectionProgress, setSectionProgress] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState(null);
-
-  useEffect(() => {
-    let rafId = null;
-
-    const updateScrollState = () => {
-      const vh = window.innerHeight || 900;
-      const center = vh * 0.52;
-      let closestIdx = 0;
-      let closestDist = Infinity;
-
-      const nextProgress = cardRefs.current.map((el, idx) => {
-        if (!el) return 0;
-        const rect = el.getBoundingClientRect();
-        const mid = rect.top + rect.height * 0.5;
-        const dist = Math.abs(mid - center);
-        if (dist < closestDist) {
-          closestDist = dist;
-          closestIdx = idx;
-        }
-        const raw = 1 - dist / (vh * 0.75);
-        return Math.max(0, Math.min(1, raw));
-      });
-
-      setActiveIndex(closestIdx);
-      setCardProgress(nextProgress);
-
-      if (sectionRef.current) {
-        const sRect = sectionRef.current.getBoundingClientRect();
-        const total = Math.max(1, sRect.height - vh * 0.6);
-        const passed = Math.min(Math.max(-sRect.top + vh * 0.15, 0), total);
-        setSectionProgress(passed / total);
-      }
-    };
-
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        updateScrollState();
-        rafId = null;
-      });
-    };
-
-    updateScrollState();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updateScrollState);
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", updateScrollState);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -180,122 +119,30 @@ export default function PackagingBrandingSection() {
 
   const activeBrand = brandCards[activeIndex] || brandCards[0];
   const selectedBrand = selectedIndex !== null ? brandCards[selectedIndex] : null;
-  const firstPair = brandCards.slice(0, 2);
-  const featureCard = brandCards[2];
-  const secondPair = brandCards.slice(3, 5);
 
-  const renderCard = (card, globalIndex, isFull = false) => {
-    const p = cardProgress[globalIndex] || 0;
-    const isActive = activeIndex === globalIndex;
-    const translateY = (1 - p) * 22;
-    const scale = 0.975 + p * 0.025;
-
-    return (
-      <article
-        key={card.id}
-        ref={(node) => {
-          cardRefs.current[globalIndex] = node;
-        }}
-        onClick={() => setSelectedIndex(globalIndex)}
-        style={{
-          transform: `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`,
-        }}
-        className={`group !relative !cursor-pointer !overflow-hidden !rounded-[2rem] !border !bg-[#0A0A0B] !transition-[box-shadow,border-color] !duration-300 ${
-          isFull ? "!h-[330px] sm:!h-[395px] !w-full" : "!h-[370px] sm:!h-[450px] !w-full"
-        } ${
-          isActive
-            ? "!border-neutral-950/30 !shadow-[0_28px_75px_rgba(10,10,11,0.16)]"
-            : "!border-neutral-200/90 !shadow-[0_16px_40px_rgba(15,23,42,0.07)]"
-        }`}
-      >
-        <BrandMedia
-          src={card.image}
-          alt={card.title}
-          className="!h-full !w-full !object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-[1.04]"
-        />
-
-        {/* Subtle Inner Frame Rim */}
-        {/* <div className="!pointer-events-none !absolute !inset-0 !rounded-[2rem] !ring-1 !ring-inset !ring-white/15" /> */}
-
-        {/* Editorial Bottom Gradient */}
-        {/* <div className="!pointer-events-none !absolute !inset-0 !bg-gradient-to-t !from-[#0A0A0B]/85 !via-[#0A0A0B]/15 !to-transparent" /> */}
-
-        {/* Top Bar: Discipline Tag + Action Button */}
-        <div className="!absolute !top-4 !left-4 !right-4 !flex !items-center !justify-between !gap-2">
-          {/* <span className="!rounded-full !border !border-white/15 !bg-[#0A0A0B]/65 !px-3.5 !py-1 !text-[11px] !font-semibold !tracking-wide !text-white !backdrop-blur-md">
-            {card.tag}
-          </span> */}
-
-          {/* <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSelectedIndex(globalIndex);
-            }}
-            aria-label={`Inspect ${card.title} case study`}
-            className="!flex !h-10 !w-10 !cursor-pointer !items-center !justify-center !rounded-full !border !border-white/25 !bg-[#0A0A0B]/70 !text-white !backdrop-blur-md !transition-all !duration-300 group-hover:!border-[#C5F021] group-hover:!bg-[#C5F021] group-hover:!text-neutral-950"
-          >
-            <ArrowUpRight className="!h-4 !w-4" />
-          </button> */}
-        </div>
-
-        {/* Bottom Editorial Caption + Hover Summary */}
-        {/* <div className="!absolute !bottom-4 !left-4 !right-4">
-          <div className="!flex !items-end !justify-between !gap-3">
-            <div className="!rounded-2xl !border !border-white/10 !bg-[#0A0A0B]/85 !px-4 !py-2.5 !backdrop-blur-md !transition-all !duration-300 group-hover:!bg-[#0A0A0B]/95">
-              <div className="!flex !items-center !gap-2">
-                <span
-                  style={{ backgroundColor: isActive ? "#C5F021" : card.accent }}
-                  className="!h-2 !w-2 !rounded-full !transition-colors !duration-300"
-                />
-                <h3 className="!text-sm !font-extrabold !tracking-tight !text-white">
-                  {card.title}
-                </h3>
-              </div>
-              <p className="!mt-1 !max-w-xs !text-xs !leading-snug !text-neutral-300 !line-clamp-2">
-                {card.summary}
-              </p>
-            </div>
-
-            <span className="!shrink-0 !rounded-full !border !border-white/15 !bg-[#0A0A0B]/75 !px-3 !py-1.5 !text-[11px] !font-bold !tracking-wider !text-white/90 !backdrop-blur-md !tabular-nums">
-              0{globalIndex + 1}
-            </span>
-          </div>
-        </div> */}
-      </article>
-    );
-  };
+  const goPrev = () =>
+    setActiveIndex((prev) => (prev - 1 + brandCards.length) % brandCards.length);
+  const goNext = () =>
+    setActiveIndex((prev) => (prev + 1) % brandCards.length);
 
   return (
     <section
-      ref={sectionRef}
       id="branding"
-      className="!relative !block !border-t !overflow-x-clip !border-neutral-200/80 !bg-white !py-12 sm:!py-16 !text-neutral-950"
+      className="!relative !block !overflow-x-clip !border-t !border-neutral-200/80 !bg-white !py-12 sm:!py-16 !text-neutral-950"
     >
-      {/* Subtle White Studio Grid + Cohesive Accent Halos */}
-      {/* <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !inset-0 !bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] !bg-[length:28px_28px] !opacity-40"
-      />
-      <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !-left-36 !top-24 !h-[420px] !w-[420px] !rounded-full !bg-[#E61C6D]/9 !blur-3xl"
-      /> */}
-      {/* <div
-        aria-hidden="true"
-        className="!pointer-events-none !absolute !-right-36 !bottom-24 !h-[420px] !w-[420px] !rounded-full !bg-[#C5F021]/14 !blur-3xl"
-      /> */}
+      <style>{`
+        @keyframes brandFade {
+          from { opacity: 0; transform: scale(1.04); }
+          to { opacity: 1; transform: scale(1); }
+        }
+        .brand-fade { animation: brandFade 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+      `}</style>
 
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
-        <div className="!grid !grid-cols-1 !items-start !gap-12 lg:!grid-cols-12 lg:!gap-14">
-          {/* Left Sticky Column */}
-          <div className="lg:!col-span-5 lg:!sticky lg:!top-24">
-            {/* <div className="!mb-5 !inline-flex !items-center !gap-2 !rounded-full !border !border-neutral-200 !bg-white !px-3.5 !py-1.5 !text-xs !font-bold !tracking-wide !text-neutral-800 !shadow-2xs">
-              <Sparkles className="!h-3.5 !w-3.5 !text-[#E61C6D]" />
-              <span>Brand Identity · Selected Work</span>
-            </div> */}
-
-            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-black !leading-[0.99] !tracking-[-0.035em] !text-neutral-950">
+        <div className="!grid !grid-cols-1 !items-start !gap-10 lg:!grid-cols-12 lg:!gap-10">
+          {/* Left Sticky Column — narrowed slightly to give the image more room */}
+          <div className="lg:!col-span-4 lg:!sticky lg:!top-24">
+            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.6rem] !font-black !leading-[0.99] !tracking-[-0.035em] !text-neutral-950">
               A brand people
               <span className="!mt-1 !block !font-serif !font-medium !italic !tracking-[-0.01em] !text-[#E61C6D]">
                 recognise.
@@ -307,21 +154,26 @@ export default function PackagingBrandingSection() {
               and a look that holds up everywhere, from a bank card to a shop front.
             </p>
 
-            {/* Synced Capability Pills */}
+            {/* Capability Pills */}
             <div className="!mt-7 !flex !flex-wrap !gap-2">
               {brandingPills.map((pill) => {
                 const highlighted = activeBrand.tag === pill;
                 return (
-                  <span
+                  <button
                     key={pill}
-                    className={`!rounded-full !px-3.5 !py-2 !text-xs sm:!text-sm !font-semibold !transition-all !duration-300 ${
+                    type="button"
+                    onClick={() => {
+                      const idx = brandCards.findIndex((c) => c.tag === pill);
+                      if (idx !== -1) setActiveIndex(idx);
+                    }}
+                    className={`!cursor-pointer !rounded-full !px-3.5 !py-2 !text-xs sm:!text-sm !font-semibold !transition-all !duration-300 ${
                       highlighted
                         ? "!bg-[#0A0A0B] !text-[#C5F021] !shadow-md !shadow-black/15"
-                        : "!border !border-neutral-200 !bg-white !text-neutral-700"
+                        : "!border !border-neutral-200 !bg-white !text-neutral-700 hover:!border-neutral-400"
                     }`}
                   >
                     {pill}
-                  </span>
+                  </button>
                 );
               })}
             </div>
@@ -340,70 +192,86 @@ export default function PackagingBrandingSection() {
 
               <button
                 type="button"
-                onClick={() => setSelectedIndex(0)}
+                onClick={() => setSelectedIndex(activeIndex)}
                 className="!inline-flex !cursor-pointer !items-center !gap-1.5 !text-sm !font-bold !text-neutral-900 !underline !decoration-[#E61C6D]/60 !underline-offset-4 !transition hover:!text-[#E61C6D]"
               >
-                <span>See how we made Cobalt</span>
+                <span>See how we made {activeBrand.title}</span>
                 <ArrowUpRight className="!h-4 !w-4" />
               </button>
             </div>
+          </div>
 
-            {/* Sticky Editorial Progress Rail */}
-            {/* <div className="!mt-10 !max-w-sm !rounded-2xl !border !border-neutral-200/80 !bg-neutral-50/80 !p-4 !backdrop-blur-xs">
-              <div className="!mb-2.5 !flex !items-center !justify-between !text-[11px] !font-bold !uppercase !tracking-[0.16em] !text-neutral-500">
-                <span className="!flex !items-center !gap-2 !text-neutral-900">
-                  <span
-                    style={{ backgroundColor: activeBrand.accent }}
-                    className="!h-2 !w-2 !rounded-full"
-                  />
-                  {activeBrand.title}
-                </span>
-                <span className="!tabular-nums !text-neutral-700">
-                  0{activeIndex + 1} / 0{brandCards.length}
-                </span>
-              </div>
-
-              <div className="!h-1.5 !w-full !overflow-hidden !rounded-full !bg-neutral-200">
-                <div
-                  style={{ width: `${Math.max(12, Math.round(sectionProgress * 100))}%` }}
-                  className="!h-full !rounded-full !bg-gradient-to-r !from-[#E61C6D] !via-[#F04423] !to-[#C5F021] !transition-[width] !duration-150"
+          {/* Right — Single Large Showcase Image (now wider + taller) */}
+          <div className="lg:!col-span-8">
+            <article
+              onClick={() => setSelectedIndex(activeIndex)}
+              className="group !relative !h-[520px] sm:!h-[680px] lg:!h-[980px] !w-full !cursor-pointer !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-[#0A0A0B] !shadow-[0_28px_75px_rgba(10,10,11,0.16)] !transition-[box-shadow,border-color] !duration-300 hover:!border-neutral-950/30"
+            >
+              {/* Image (re-animates on switch) */}
+              <div key={activeBrand.id} className="brand-fade !absolute !inset-0">
+                <BrandMedia
+                  src={activeBrand.image}
+                  alt={activeBrand.title}
+                  className="!h-full !w-full !object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-[1.04]"
                 />
               </div>
 
-              <div className="!mt-3.5 !flex !items-center !gap-2">
-                {brandCards.map((card, idx) => (
+              {/* Editorial Gradient */}
+              {/* <div className="!pointer-events-none !absolute !inset-0 !bg-gradient-to-t !from-[#0A0A0B]/90 !via-[#0A0A0B]/25 !to-transparent" /> */}
+
+              {/* Top Bar: Discipline Tag + Counter */}
+              {/* <div className="!absolute !top-5 !left-5 !right-5 !flex !items-center !justify-between !gap-3">
+                <span className="!rounded-full !border !border-white/20 !bg-[#0A0A0B]/60 !px-3.5 !py-1.5 !text-[11px] !font-bold !uppercase !tracking-[0.14em] !text-white !backdrop-blur-md">
+                  {activeBrand.tag}
+                </span>
+                <span className="!rounded-full !border !border-white/20 !bg-[#0A0A0B]/60 !px-3 !py-1.5 !text-[11px] !font-bold !tracking-wider !text-white !backdrop-blur-md !tabular-nums">
+                  0{activeIndex + 1} / 0{brandCards.length}
+                </span>
+              </div> */}
+
+              {/* Bottom Bar: Caption + Prev / Next */}
+              {/* <div className="!absolute !bottom-5 !left-5 !right-5 !flex !items-end !justify-between !gap-4">
+                <div className="!max-w-lg">
+                  <div className="!flex !items-center !gap-2.5">
+                    <span
+                      style={{ backgroundColor: activeBrand.accent }}
+                      className="!h-2.5 !w-2.5 !shrink-0 !rounded-full"
+                    />
+                    <h3 className="!text-2xl sm:!text-3xl !font-black !tracking-tight !text-white">
+                      {activeBrand.title}
+                    </h3>
+                  </div>
+                  <p className="!mt-2 !text-sm !leading-relaxed !text-neutral-200 !line-clamp-2">
+                    {activeBrand.summary}
+                  </p>
+                </div>
+
+                <div className="!flex !shrink-0 !items-center !gap-2">
                   <button
-                    key={card.id}
                     type="button"
-                    onClick={() =>
-                      cardRefs.current[idx]?.scrollIntoView({
-                        behavior: "smooth",
-                        block: "center",
-                      })
-                    }
-                    aria-label={`Jump to ${card.title}`}
-                    className={`!h-1.5 !cursor-pointer !rounded-full !transition-all !duration-300 ${
-                      idx === activeIndex
-                        ? "!w-8 !bg-[#0A0A0B]"
-                        : "!w-2.5 !bg-neutral-300 hover:!bg-[#E61C6D]"
-                    }`}
-                  />
-                ))}
-              </div>
-            </div> */}
-          </div>
-
-          {/* Right Staggered Editorial Stack */}
-          <div className="lg:!col-span-7 !flex !flex-col !gap-5">
-            <div className="!grid !grid-cols-1 sm:!grid-cols-2 !gap-5">
-              {firstPair.map((card, idx) => renderCard(card, idx, false))}
-            </div>
-
-            {renderCard(featureCard, 2, true)}
-
-            <div className="!grid !grid-cols-1 sm:!grid-cols-2 !gap-5">
-              {secondPair.map((card, idx) => renderCard(card, idx + 3, false))}
-            </div>
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      goPrev();
+                    }}
+                    aria-label="Previous brand"
+                    className="!flex !h-10 !w-10 !cursor-pointer !items-center !justify-center !rounded-full !border !border-white/25 !bg-[#0A0A0B]/70 !text-white !backdrop-blur-md !transition-all !duration-300 hover:!border-[#C5F021] hover:!bg-[#C5F021] hover:!text-neutral-950"
+                  >
+                    <ChevronLeft className="!h-4 !w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      goNext();
+                    }}
+                    aria-label="Next brand"
+                    className="!flex !h-10 !w-10 !cursor-pointer !items-center !justify-center !rounded-full !border !border-white/25 !bg-[#0A0A0B]/70 !text-white !backdrop-blur-md !transition-all !duration-300 hover:!border-[#C5F021] hover:!bg-[#C5F021] hover:!text-neutral-950"
+                  >
+                    <ChevronRight className="!h-4 !w-4" />
+                  </button>
+                </div>
+              </div> */}
+            </article>
           </div>
         </div>
       </div>

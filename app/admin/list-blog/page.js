@@ -167,7 +167,7 @@ export default function ListBlog() {
         'Status': blog.status || 'draft',
         'Categories': Array.isArray(blog.blogCategory) ? blog.blogCategory.join(', ') : blog.blogCategory,
         'Tags': blog.blogTags,
-        'URL': `http://localhost:3000/blog/${blog.blogSlug}`
+        'URL': `https://recreatorsdesign.com//blog/${blog.blogSlug}`
       }));
       
       const worksheet = XLSX.utils.json_to_sheet(dataToExport);

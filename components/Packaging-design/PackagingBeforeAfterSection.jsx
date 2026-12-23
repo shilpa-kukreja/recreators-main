@@ -14,8 +14,8 @@ const comparisons = [
       "People decide what your product is worth before they try it. The name, the label and the jar do the talking.",
     subNote:
       "We made both jars in 3D to show the difference. Drag or scroll to compare.",
-    beforeImage: "/assets/images/landing-page/c-plain.webp",
-    afterImage: "/assets/images/landing-page/c-sun.webp",
+    beforeImage: "/assets/images/landing-page/Before1.png",
+    afterImage: "/assets/images/landing-page/After1.png",
     beforeTag: "₹200 shelf feel",
     afterTag: "Premium D2C & retail",
   },
@@ -267,7 +267,7 @@ export default function PackagingBeforeAfterSection() {
                   setSplitPercent((p) => Math.min(94, p + 4));
                 }
               }}
-              className="!relative !h-[440px] sm:!h-[540px] !w-full !cursor-ew-resize !touch-none !select-none !overflow-hidden !rounded-[2.25rem] !border !border-neutral-200/90 !bg-neutral-100 !shadow-[0_30px_85px_rgba(15,23,42,0.14)] !ring-1 !ring-black/5 focus:!outline-none focus:!ring-2 focus:!ring-[#C2410C]"
+              className="!relative !h-[440px] sm:!h-[540px] !w-full !cursor-ew-resize !touch-none !select-none !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-neutral-100 !shadow-[0_30px_85px_rgba(15,23,42,0.14)] !ring-1 !ring-black/5 focus:!outline-none focus:!ring-2 focus:!ring-[#C2410C]"
             >
               {/* AFTER Layer (Full base) */}
               <div className="!absolute !inset-0">
@@ -277,7 +277,7 @@ export default function PackagingBeforeAfterSection() {
                   fallbackLabel="After render"
                   className="!h-full !w-full !object-cover"
                 />
-                <div className="!pointer-events-none !absolute !inset-0 !bg-gradient-to-t !from-black/35 !via-transparent !to-black/15" />
+                {/* <div className="!pointer-events-none !absolute !inset-0 !bg-gradient-to-t !from-black/35 !via-transparent !to-black/15" /> */}
               </div>
 
               {/* BEFORE Layer (Clipped smoothly by splitPercent) */}
