@@ -730,30 +730,23 @@ const useCases = [
 ];
 
 const renderSubjects = [
-  {
-    id: "mossdew",
-    tab: "Mossdew serum",
-    caption: "Mossdew serum · studio concept",
-    wireframeImage: "/assets/images/landing-page/c-wire.webp",
-    finalImage: "/assets/images/landing-page/c-moss.webp",
-    accent: "#C5F021",
-  },
-  {
-    id: "suncomb",
-    tab: "Suncomb jar",
-    caption: "Suncomb wildflower · 3D render",
-    wireframeImage: "/assets/images/landing-page/3d/suncomb-wireframe.webp",
-    finalImage: "/assets/images/landing-page/3d/suncomb-final.webp",
-    accent: "#F04423",
+   {
+    id: "cobalt",
+    tab: "Cobalt card",
+    caption: "Cobalt identity · 3D visual",
+    wireframeImage: "/assets/images/landing-page/RC01.png",
+    finalImage: "/assets/images/landing-page/RC02.png",
+    accent: "#E61C6D",
   },
   {
     id: "cobalt",
     tab: "Cobalt card",
     caption: "Cobalt identity · 3D visual",
-    wireframeImage: "/assets/images/landing-page/3d/cobalt-wireframe.webp",
-    finalImage: "/assets/images/landing-page/3d/cobalt-final.webp",
+    wireframeImage: "/assets/images/landing-page/3d/RC01.png",
+    finalImage: "/assets/images/landing-page/3d/RC02.png",
     accent: "#E61C6D",
   },
+
 ];
 
 const motionReels = [
