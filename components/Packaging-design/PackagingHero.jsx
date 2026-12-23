@@ -1020,7 +1020,7 @@ const allSectionLinks = [...navLinks, ...drawerExtraLinks];
 
 const heroSlides = [
   {
-    src: "/assets/images/landing-page/Mainbanner(2).png",
+    src: "/assets/images/landing-page/Mainbanner(1).png",
     alt: "FMCG, food, and personal care packaging design showcase",
     tag: "FMCG & Retail Shelf Impact",
     stat: "110%",
@@ -1391,7 +1391,7 @@ export default function PackagingHero() {
           <div
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="!relative !mx-auto !mt-6 !max-w-6xl !overflow-hidden !rounded-sm !border !border-neutral-200/80 !bg-neutral-950 !shadow-[0_24px_70px_rgba(10,10,11,0.16)]"
+           className="!relative !mx-auto !mt-6 !max-w-6xl !overflow-hidden  !bg-transparent "
           >
             <div className="!relative !h-[300px] sm:!h-[390px] lg:!h-[440px] !w-full">
               {heroSlides.map((slide, idx) => {
@@ -1409,11 +1409,11 @@ export default function PackagingHero() {
                         : "!opacity-0 !z-0 !pointer-events-none"
                       }`}
                   >
-                    <img
-                      src={slide.src}
-                      alt={slide.alt}
-                      className="!h-full !w-full !object-cover"
-                    />
+                   <img
+  src={slide.src}
+  alt={slide.alt}
+  className="!h-full !w-full !object-contain"
+/>
                   </div>
                 );
               })}
