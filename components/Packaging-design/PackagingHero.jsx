@@ -1020,7 +1020,7 @@ const allSectionLinks = [...navLinks, ...drawerExtraLinks];
 
 const heroSlides = [
   {
-    src: "/assets/images/landing-page/Mainbanner(1).png",
+    src: "/assets/images/landing-page/Mainbanner(2).png",
     alt: "FMCG, food, and personal care packaging design showcase",
     tag: "FMCG & Retail Shelf Impact",
     stat: "110%",
