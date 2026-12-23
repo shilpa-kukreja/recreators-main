@@ -69,7 +69,7 @@ function StepCard({ step, index, isActive, onSelect, progress }) {
       onMouseLeave={() => setSheen((prev) => ({ ...prev, visible: false }))}
       onMouseMove={handleMouseMove}
       onClick={() => onSelect(index)}
-      className={`group !relative !flex !cursor-pointer !flex-col !justify-between !overflow-hidden !rounded-[2.1rem] !border !p-7 sm:!p-8 !transition-all !duration-300 ${
+      className={`group !relative !flex !cursor-pointer !flex-col !justify-between !overflow-hidden !rounded-sm !border !p-7 sm:!p-8 !transition-all !duration-300 ${
         isActive
           ? "!-translate-y-1.5 !border-[#0A0A0B] !bg-[#0A0A0B] !text-white !shadow-[0_30px_80px_rgba(10,10,11,0.2)]"
           : "!border-neutral-200/90 !bg-neutral-50/75 !text-neutral-950 !shadow-[0_14px_38px_rgba(15,23,42,0.06)] hover:!-translate-y-1 hover:!border-neutral-950/35 hover:!bg-white"

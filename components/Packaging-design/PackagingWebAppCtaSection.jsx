@@ -64,7 +64,7 @@ export default function PackagingWebAppCtaSection() {
           ref={cardRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="!relative !overflow-hidden !rounded-[2.35rem] !border !border-neutral-800/90 !bg-[#0A0A0B] !px-6 !py-10 sm:!px-12 sm:!py-14 !text-white !shadow-[0_32px_90px_rgba(10,10,11,0.22)]"
+          className="!relative !overflow-hidden !rounded-sm !border !border-neutral-800/90 !bg-[#0A0A0B] !px-6 !py-10 sm:!px-12 sm:!py-14 !text-white !shadow-[0_32px_90px_rgba(10,10,11,0.22)]"
         >
           {/* Ambient Brand Glows */}
           {/* <div

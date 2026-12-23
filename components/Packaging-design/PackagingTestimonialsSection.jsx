@@ -70,7 +70,7 @@ function TestimonialCard({ item, isVisible, onPlay }) {
 
   return (
     <article
-      className={`group !relative !grid !grid-cols-1 sm:!grid-cols-12 !overflow-hidden !rounded-[2.15rem] !border !border-neutral-200/90 !bg-[#0A0A0B] !text-white !shadow-[0_24px_70px_rgba(10,10,11,0.12)] !transition-all !duration-500 hover:!-translate-y-1 hover:!border-neutral-950/40 hover:!shadow-[0_32px_85px_rgba(10,10,11,0.2)] ${
+      className={`group !relative !grid !grid-cols-1 sm:!grid-cols-12 !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-[#0A0A0B] !text-white !shadow-[0_24px_70px_rgba(10,10,11,0.12)] !transition-all !duration-500 hover:!-translate-y-1 hover:!border-neutral-950/40 hover:!shadow-[0_32px_85px_rgba(10,10,11,0.2)] ${
         isVisible ? "!opacity-100 !translate-y-0" : "!opacity-0 !translate-y-6"
       }`}
     >

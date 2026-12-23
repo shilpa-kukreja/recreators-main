@@ -768,35 +768,35 @@ const motionReels = [
     id: "reel-cans",
     title: "Stack Cans",
     tag: "Macro Orbit",
-    video: "/assets/images/landing-page/v-cans.mp4",
+    video: "/assets/images/landing-page/RECREATORSVIDEO02.mp4",
     poster: "/assets/images/landing-page/3d/cans-final.webp",
   },
   {
     id: "reel-ambre",
     title: "Ambre Flacon",
     tag: "Caustics CGI",
-    video: "/assets/images/landing-page/v-moss.mp4",
+    video: "/assets/images/landing-page/RECREATORSVIDEO03.mp4",
     poster: "/assets/images/landing-page/3d/ambre-final.webp",
   },
   {
     id: "reel-mossdew",
     title: "Mossdew Dropper",
     tag: "Shadow Study",
-    video: "/assets/images/landing-page/v-perfume.mp4",
+    video: "/assets/images/landing-page/RECREATORSVIDEO04.mp4",
     poster: "/assets/images/landing-page/3d/mossdew-final.webp",
   },
   {
     id: "reel-headphones",
     title: "Audio Hardware",
     tag: "Exploded View",
-    video: "/assets/images/landing-page/v-phones.mp4",
+    video: "/assets/images/landing-page/RECREATORSVIDEO05.mp4",
     poster: "/assets/images/landing-page/3d/audio-final.webp",
   },
   {
     id: "reel-flask",
     title: "Thermal Flask",
     tag: "Rim Lighting",
-    video: "/assets/images/landing-page/v-sun.mp4",
+    video: "/assets/images/landing-page/recreators6.mp4",
     poster: "/assets/images/landing-page/3d/flask-final.webp",
   },
 ];
@@ -1079,7 +1079,7 @@ export default function Packaging3DVisualsSection() {
     <section
       ref={sectionRef}
       id="3d-visuals"
-      className="!relative !block !border-t !border-neutral-200/80 !bg-white !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="!relative !block  !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-center !gap-12 lg:!grid-cols-12 lg:!gap-14">

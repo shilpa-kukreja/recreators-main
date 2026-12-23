@@ -213,7 +213,7 @@ if (!response.ok || !data.success) {
 
           {/* Right Architectural Enquiry Card */}
           <div className="lg:!col-span-7">
-            <div className="!relative !overflow-hidden !rounded-[2.25rem] !border !border-neutral-200/90 !bg-neutral-50/75 !p-6 sm:!p-9 !shadow-[0_28px_80px_rgba(10,10,11,0.09)]">
+            <div className="!relative !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-neutral-50/75 !p-6 sm:!p-9 !shadow-[0_28px_80px_rgba(10,10,11,0.09)]">
               {submitted ? (
                 <div className="!rounded-[1.75rem] !border !border-neutral-200 !bg-white !p-8 !text-center !shadow-xs">
                   <div className="!mx-auto !mb-4 !flex !h-14 !w-14 !items-center !justify-center !rounded-full !bg-[#0A0A0B] !text-[#C5F021]">

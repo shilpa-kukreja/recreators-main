@@ -940,7 +940,7 @@ export default function PackagingShowcaseSection() {
     <section
       ref={sectionRef}
       id="work"
-      className="!relative !block !border-t !border-neutral-100 !bg-white !py-20 !text-neutral-950 !opacity-100 !overflow-x-clip sm:!py-12"
+      className="!relative !block  !border-neutral-100 !bg-transparent !py-16 !text-neutral-950 !opacity-100 !overflow-x-clip sm:!py-12"
     >
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-center !gap-10 lg:!grid-cols-12 lg:!gap-12">

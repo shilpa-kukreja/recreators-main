@@ -119,8 +119,6 @@
 // };
 // export default page;
 
-
-
 import PackagingBeforeAfterSection from "@/components/Packaging-design/PackagingBeforeAfterSection";
 import PackagingBrandingSection from "@/components/Packaging-design/PackagingBrandingSection";
 import PackagingHero from "@/components/Packaging-design/PackagingHero";
@@ -137,9 +135,6 @@ import PackagingEnquirySection from "@/components/Packaging-design/PackagingEnqu
 import PackagingFooter from "@/components/Packaging-design/PackagingFooter";
 import MobileStickyActionBar from "@/components/Packaging-design/MobileStickyActionBar";
 
-
-
-
 export const metadata = {
   title: "Packaging Design Company India | Recreators",
   description:
@@ -148,22 +143,99 @@ export const metadata = {
 
 export default function PackagingDesignPage() {
   return (
-    <main className="!min-h-screen !bg-white">
-      <PackagingHero />
-      <PackagingShowcaseSection/>
-      <PackagingBeforeAfterSection/>
-      <PackagingBrandingSection/>
-      <Packaging3DVisualsSection/>
-      <PackagingSocialFeedSection/>
-      <PackagingFilmsSection/>
-      <PackagingWebAppCtaSection/>
-      <PackagingInquirySection/>
-      <PackagingHowItWorksSection/>
-      <PackagingTestimonialsSection />
-      <PackagingFaqSection/>
-      <PackagingEnquirySection/>
-      <PackagingFooter/>
-      <MobileStickyActionBar/>
+    <main className="!relative !min-h-screen !overflow-x-clip">
+      {/* ==================== FIXED BACKGROUND IMAGE ==================== */}
+      <div
+        aria-hidden="true"
+        className="!pointer-events-none !fixed !inset-0 !-z-10"
+      >
+        <img
+          src="/assets/images/landing-page/TEXTURES.png"
+          alt=""
+          className="!h-full !w-full !object-cover"
+        />
+
+        {/* Optional brand gradient overlay — remove this block for the raw image */}
+        {/* <div
+          className="!absolute !inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, rgba(255,154,46,0.55) 0%, rgba(240,68,35,0.55) 48%, rgba(230,28,109,0.55) 100%)",
+          }}
+        /> */}
+      </div>
+
+      {/* ==================== PAGE CONTENT ==================== */}
+      <div className="!relative !z-10">
+        <PackagingHero />
+        <PackagingShowcaseSection />
+        <PackagingBeforeAfterSection />
+        <PackagingBrandingSection />
+        <Packaging3DVisualsSection />
+        <PackagingSocialFeedSection />
+        <PackagingFilmsSection />
+        <PackagingWebAppCtaSection />
+        <PackagingInquirySection />
+        <PackagingHowItWorksSection />
+        <PackagingTestimonialsSection />
+        <PackagingFaqSection />
+        <PackagingEnquirySection />
+        <PackagingFooter />
+        <MobileStickyActionBar />
+      </div>
     </main>
   );
 }
+
+// import PackagingBeforeAfterSection from "@/components/Packaging-design/PackagingBeforeAfterSection";
+// import PackagingBrandingSection from "@/components/Packaging-design/PackagingBrandingSection";
+// import PackagingHero from "@/components/Packaging-design/PackagingHero";
+// import PackagingShowcaseSection from "@/components/Packaging-design/PackagingShowcaseSection";
+// import Packaging3DVisualsSection from "@/components/Packaging-design/Packaging3DVisualsSection";
+// import PackagingSocialFeedSection from "@/components/Packaging-design/PackagingSocialFeedSection";
+// import PackagingFilmsSection from "@/components/Packaging-design/PackagingFilmsSection";
+// import PackagingWebAppCtaSection from "@/components/Packaging-design/PackagingWebAppCtaSection";
+// import PackagingInquirySection from "@/components/Packaging-design/PackagingInquirySection";
+// import PackagingHowItWorksSection from "@/components/Packaging-design/PackagingHowItWorksSection";
+// import PackagingTestimonialsSection from "@/components/Packaging-design/PackagingTestimonialsSection";
+// import PackagingFaqSection from "@/components/Packaging-design/PackagingFaqSection";
+// import PackagingEnquirySection from "@/components/Packaging-design/PackagingEnquirySection";
+// import PackagingFooter from "@/components/Packaging-design/PackagingFooter";
+// import MobileStickyActionBar from "@/components/Packaging-design/MobileStickyActionBar";
+
+
+
+
+// export const metadata = {
+//   title: "Packaging Design Company India | Recreators",
+//   description:
+//     "Packaging design and branding agency in India building high-performing FMCG, food, and cosmetic brands.",
+// };
+
+// export default function PackagingDesignPage() {
+//   return (
+//     <main
+//       className="!min-h-screen"
+//       style={{
+//         backgroundImage:
+//           "linear-gradient(90deg, #FF9A2E 0%, #F04423 48%, #E61C6D 100%)",
+//       }}
+//     >
+//       <PackagingHero />
+//       <PackagingShowcaseSection />
+//       <PackagingBeforeAfterSection />
+//       <PackagingBrandingSection />
+//       <Packaging3DVisualsSection />
+//       <PackagingSocialFeedSection />
+//       <PackagingFilmsSection />
+//       <PackagingWebAppCtaSection />
+//       <PackagingInquirySection />
+//       <PackagingHowItWorksSection />
+//       <PackagingTestimonialsSection />
+//       <PackagingFaqSection />
+//       <PackagingEnquirySection />
+//       <PackagingFooter />
+//       <MobileStickyActionBar />
+//     </main>
+//   );
+// }

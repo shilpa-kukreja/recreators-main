@@ -232,7 +232,7 @@ export default function PackagingInquirySection() {
 
           {/* Right Column: Concierge Preview Card / Inline Form */}
           <div className="lg:!col-span-5">
-            <div className="!relative !overflow-hidden !rounded-[2.25rem] !border !border-neutral-200/90 !bg-neutral-50 !p-5 sm:!p-7 !shadow-[0_28px_75px_rgba(10,10,11,0.09)]">
+            <div className="!relative !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-neutral-50 !p-5 sm:!p-7 !shadow-[0_28px_75px_rgba(10,10,11,0.09)]">
               {!showForm ? (
                 <>
                   {/* Editable Message Box */}

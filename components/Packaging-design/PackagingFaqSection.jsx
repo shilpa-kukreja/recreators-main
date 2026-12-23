@@ -133,7 +133,7 @@ export default function PackagingFaqSection() {
             </p>
 
             {/* Minimal Obsidian Concierge Card */}
-            <div className="!mt-10 !max-w-sm !overflow-hidden !rounded-[1.75rem] !bg-[#0A0A0B] !p-6 !text-white !shadow-[0_24px_60px_rgba(10,10,11,0.16)]">
+            <div className="!mt-10 !max-w-sm !overflow-hidden !rounded-sm !bg-[#0A0A0B] !p-6 !text-white !shadow-[0_24px_60px_rgba(10,10,11,0.16)]">
               <div className="!flex !items-center !justify-between !gap-3">
                 <div className="!flex !items-center !gap-2">
                   <span className="!h-2 !w-2 !rounded-full !bg-[#C5F021]" />
