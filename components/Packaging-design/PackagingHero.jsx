@@ -419,7 +419,7 @@ export default function PackagingHero() {
           <div
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="!relative !mx-auto !mt-6 !max-w-6xl !overflow-hidden !rounded-3xl !border !border-neutral-200/80 !bg-neutral-950 !shadow-[0_24px_70px_rgba(10,10,11,0.16)]"
+            className="!relative !mx-auto !mt-6 !max-w-6xl !overflow-hidden !rounded-sm !border !border-neutral-200/80 !bg-neutral-950 !shadow-[0_24px_70px_rgba(10,10,11,0.16)]"
           >
             <div className="!relative !h-[300px] sm:!h-[390px] lg:!h-[440px] !w-full">
               {heroSlides.map((slide, idx) => {
