@@ -798,7 +798,6 @@ const servicePills = [
   "Pouches and sachets",
   "Labels",
   "Jars, bottles and cans",
-  "Range and SKU systems",
   "Packaging redesign",
   "3D renders and mockups",
   "Festive and gift editions"
