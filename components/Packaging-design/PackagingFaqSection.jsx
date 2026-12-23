@@ -21,17 +21,17 @@ const faqItems = [
   {
     id: "one-thing",
     category: "scope",
-    question: "Can I hire you for just one thing?",
+    question: "How long does packaging design take?",
     answer:
-      "Yes. Many clients start with a single SKU packaging refresh, a 3D product render pack, or a launch film before expanding into a full brand system.",
+      "A focused packaging concept takes 1–2 weeks. A multi-SKU range or a full brand identity takes 3–6 weeks. We confirm your exact timeline in the quote.",
     meta: "Single-SKU or full system",
   },
   {
     id: "cost",
     category: "scope",
-    question: "How much does it cost?",
+    question: "How much does packaging design cost?",
     answer:
-      "Pricing depends on SKU count, structural complexity, and whether you need 3D motion or social reels. After a quick chat, we send a clear, itemized quote with no surprise retainers.",
+      "It depends on the number of SKUs, how complex the structure is, and whether you need 3D renders or motion. After a short call, we send a fixed, itemised quote.",
     meta: "Fixed quote before kickoff",
   },
   {
@@ -45,33 +45,33 @@ const faqItems = [
   {
     id: "3d-requirements",
     category: "process",
-    question: "What do you need to make my product in 3D?",
+    question: "What is a master artwork?",
     answer:
-      "CAD files or dielines are ideal, but rough phone photos, dimensions, reference bottles or jars, and your label copy are enough for us to model the form and light it in 3D.",
+      "It is the final, approved design file that printers and vendors work from. It holds the dieline, exact colours, all text, barcodes and finishes, each in its final position.",
     meta: "No physical sample required",
   },
   {
     id: "existing-logo",
     category: "scope",
-    question: "I already have a logo. Can you work with it?",
+    question: "Can I see my pack before it is printed?",
     answer:
-      "Absolutely. We can build packaging, 3D renders, and campaigns around your existing mark—or quietly refine spacing, contrast, and hierarchy so it holds up on shelf.",
+      "Yes. You see 3D previews of your final design from every angle, and we can 3D-print a physical sample for you to hold.",
     meta: "Keep or refine your mark",
   },
   {
     id: "studio-concepts",
     category: "process",
-    question: "What are the studio concepts?",
+    question: "Can you redesign our existing packaging?",
     answer:
-      "They are realistic, art-directed directions—like Suncomb honey or Mossdew serum—showing how typography, materials, and lighting shift perceived value in the real world.",
+      "Yes. We keep what your loyal buyers recognise and fix what holds the pack back, so the new look feels fresh without losing them.",
     meta: "Real-world shelf validation",
   },
   {
     id: "location-meetings",
     category: "scope",
-    question: "Where are you? Do we need to meet?",
+    question: "Will my packaging meet labelling rules?",
     answer:
-      "No in-person meeting is required. Most clients collaborate smoothly over WhatsApp, shared review links, and quick calls, though local print or sample reviews can be coordinated when needed.",
+      "We lay out every mandatory declaration in the master artwork. Your regulatory or legal team should approve the final legal text and any product claims.",
     meta: "Remote-first · fast feedback",
   },
 ];
