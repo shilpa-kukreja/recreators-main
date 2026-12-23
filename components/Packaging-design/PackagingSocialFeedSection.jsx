@@ -418,7 +418,7 @@ const leftColumnItems = [
     id: "mg-espresso",
     title: "Espresso Yourself",
     tag: "Carousel",
-    image: "/assets/images/landing-page/C.png",
+    image: "/assets/images/landing-page/012.png",
   },
   {
     id: "sunset-grid",

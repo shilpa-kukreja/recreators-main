@@ -1067,7 +1067,7 @@ export default function PackagingShowcaseSection() {
   }}
 >
   <source
-    src="/assets/images/landing-page/Boxvideo.mp4"
+    src="/assets/images/landing-page/boxvideo1.mp4"
     type="video/mp4"
   />
   Your browser does not support HTML video.
