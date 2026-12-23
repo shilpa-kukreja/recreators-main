@@ -787,7 +787,6 @@
 //   );
 // }
 
-
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -876,7 +875,7 @@ export default function PackagingShowcaseSection() {
     window.addEventListener("resize", measure);
 
     let mounted = true;
-    const SPEED = 90; // px per second — a little faster than a default marquee
+    const SPEED = 90; // px per second
 
     const tick = (t) => {
       if (!mounted) return;
@@ -933,6 +932,10 @@ export default function PackagingShowcaseSection() {
     e?.currentTarget?.releasePointerCapture?.(e.pointerId);
   };
 
+  // Carousel cards: slightly bigger cut (8%)
+  const CARD_SHAPE = "polygon(0 0, 100% 0, 100% 92%, 92% 100%, 0 100%)";
+  const CARD_POINTS = "0,0 100,0 100,92 92,100 0,100";
+
   return (
     <section
       ref={sectionRef}
@@ -979,7 +982,7 @@ export default function PackagingShowcaseSection() {
             </div>
           </div>
 
-          {/* ==================== SIMPLE IMAGE (replaces 3D stage) ==================== */}
+          {/* ==================== HERO IMAGE — NO CUT, CLEAN RECTANGLE ==================== */}
           <div className="lg:!col-span-6">
             <div className="group !relative !h-[440px] sm:!h-[520px] !w-full !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-gradient-to-br !from-[#fafaf8] !via-[#f1f5f4] !to-[#e6efed] !shadow-[0_24px_70px_rgba(10,10,11,0.10)]">
               <StudioImage
@@ -1029,18 +1032,38 @@ export default function PackagingShowcaseSection() {
                   {showcaseCards.map((card) => (
                     <article
                       key={`${card.id}-${copy}`}
-                      className="group !relative !h-[330px] !w-[270px] !shrink-0 !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-neutral-100 !shadow-[0_18px_45px_rgba(15,23,42,0.08)] sm:!h-[370px] sm:!w-[330px]"
+                      className="group !relative !h-[330px] !w-[270px] !shrink-0 sm:!h-[370px] sm:!w-[330px]"
+                      // style={{ filter: "drop-shadow(0 18px 30px rgba(15,23,42,0.10))" }}
                     >
-                      <StudioImage
-                        src={card.image}
-                        alt={card.title}
-                        draggable={false}
-                        className="!h-full !w-full !object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-105"
-                      />
-                      {/* <div className="!pointer-events-none !absolute !inset-0 !bg-gradient-to-t !from-black/55 !via-transparent !to-transparent" /> */}
-                      {/* <div className="!absolute !bottom-3.5 !left-3.5 !rounded-full !bg-neutral-950/85 !px-3.5 !py-1.5 !text-xs !font-medium !text-white !backdrop-blur-md">
-                        {card.title}
-                      </div> */}
+                      {/* Clipped image with bottom-right cut */}
+                      <div
+                        style={{ clipPath: CARD_SHAPE, WebkitClipPath: CARD_SHAPE }}
+                        className="!relative !h-full !w-full !overflow-hidden !bg-neutral-100"
+                      >
+                        <StudioImage
+                          src={card.image}
+                          alt={card.title}
+                          draggable={false}
+                          className="!h-full !w-full !object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-105"
+                        />
+                      </div>
+
+                      {/* Outline following the cut */}
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 100 100"
+                        preserveAspectRatio="none"
+                        className="!pointer-events-none !absolute !inset-0 !h-full !w-full"
+                      >
+                        <polygon
+                          points={CARD_POINTS}
+                          fill="none"
+                          stroke="#e5e7eb"
+                          strokeWidth="1.5"
+                          strokeLinejoin="miter"
+                          vectorEffect="non-scaling-stroke"
+                        />
+                      </svg>
                     </article>
                   ))}
                 </div>
