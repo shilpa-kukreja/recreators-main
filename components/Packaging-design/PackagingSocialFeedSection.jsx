@@ -92,7 +92,7 @@ function FeedCard({ item }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <article className="group !relative !overflow-hidden !rounded-[1.45rem] !border !border-neutral-200/90 !bg-neutral-950 !shadow-[0_14px_34px_rgba(10,10,11,0.09)]">
+    <article className="group !relative !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-neutral-950 !shadow-[0_14px_34px_rgba(10,10,11,0.09)]">
       {!failed ? (
         <img
           src={item.image}
