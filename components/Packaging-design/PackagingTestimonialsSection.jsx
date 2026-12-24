@@ -22,7 +22,7 @@ const testimonials = [
     brand: "MYTHRA",
     metric: "3.1× saves on launch reels",
     quote:
-      "The campaign, the films and the website finally feel like one MYTHRA. People stop scrolling for our pieces now.",
+      "ReCreators understood our brand from the very beginning. They transformed our ideas into packaging that feels premium, distinctive and truly reflects our identity. The attention to detail made the entire experience exceptional.",
     image: "/assets/images/landing-page/ella.jpg",
     video: "/assets/videos/landing-page/testimonials/ella-bhatia.mp4",
     accent: "#E61C6D",
@@ -34,7 +34,7 @@ const testimonials = [
     brand: "Cobalt",
     metric: "Launched in 4 weeks",
     quote:
-      "The characters, the card and the whole system were ready to grow with us. We launched without having to explain who we are.",
+      "From the initial concepts to realistic 3D previews and final print-ready artwork, everything was handled with creativity and precision. ReCreators made the entire packaging process smooth and helped us bring our product vision to life.",
     image: "/assets/images/landing-page/aviraj.jpg",
     video: "/assets/videos/landing-page/testimonials/aviraj-sethi.mp4",
     accent: "#C5F021",
