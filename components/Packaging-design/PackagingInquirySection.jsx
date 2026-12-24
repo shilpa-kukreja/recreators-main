@@ -7,8 +7,6 @@ import {
   RotateCcw,
   FileText,
   ArrowUpRight,
-  Send,
-  AlertCircle,
 } from "lucide-react";
 
 const WHATSAPP_NUMBER = "919811247795";
@@ -18,7 +16,6 @@ const helpOptions = [
   "Packaging design",
   "Website development",
   "Social media promotions",
-
 ];
 
 const stageOptions = [
@@ -84,17 +81,6 @@ export default function PackagingInquirySection() {
   const [selectedStage, setSelectedStage] = useState("");
   const [customMessage, setCustomMessage] = useState("");
   const [isCustomEdited, setIsCustomEdited] = useState(false);
-  const [showForm, setShowForm] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const [formData, setFormData] = useState({
-    name: "",
-    contact: "",
-    timeline: "2–4 weeks",
-    notes: "",
-  });
 
   const draftMessage = useMemo(
     () => buildDraftMessage(selectedHelp, selectedStage),
@@ -110,8 +96,6 @@ export default function PackagingInquirySection() {
 
   const toggleHelp = (item) => {
     setIsCustomEdited(false);
-    setSubmitted(false);
-    setSubmitError("");
     setSelectedHelp((prev) =>
       prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]
     );
@@ -119,8 +103,6 @@ export default function PackagingInquirySection() {
 
   const selectStage = (stage) => {
     setIsCustomEdited(false);
-    setSubmitted(false);
-    setSubmitError("");
     setSelectedStage((prev) => (prev === stage ? "" : stage));
   };
 
@@ -129,57 +111,21 @@ export default function PackagingInquirySection() {
     setSelectedStage("");
     setCustomMessage("");
     setIsCustomEdited(false);
-    setSubmitted(false);
-    setSubmitError("");
   };
 
-  const handleFormSubmit = async (e) => {
-    e.preventDefault();
-    setSubmitError("");
-    setSending(true);
-
-    try {
-      const response = await fetch("/api/inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name,
-          contact: formData.contact,
-          timeline: formData.timeline,
-          services: selectedHelp.join(", ") || "Not specified",
-          stage: selectedStage || "Not specified",
-          message: formData.notes || messageValue,
-        }),
-      });
-
-      const rawText = await response.text();
-      let data = {};
-      try {
-        data = JSON.parse(rawText);
-      } catch {
-        throw new Error(
-          `API returned HTML (${response.status}) instead of JSON. Check app/api/inquiry/route.js.`
-        );
-      }
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.error || "Could not send email right now.");
-      }
-
-      setSubmitted(true);
-    } catch (err) {
-      setSubmitError(
-        err?.message || "Failed to send email. Please try WhatsApp instead."
-      );
-    } finally {
-      setSending(false);
+  const scrollToEnquiryForm = () => {
+    const el = document.getElementById("enquiry");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
     }
+    window.location.href = "/#enquiry";
   };
 
   return (
     <section
       id="inquiry"
-      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-8 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !overflow-x-clip !border-neutral-200/80 !bg-transparent !py-5 !text-neutral-950 sm:!py-16"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
@@ -187,14 +133,14 @@ export default function PackagingInquirySection() {
         <div className="!grid !grid-cols-1 !items-start !gap-12 lg:!grid-cols-12 lg:!gap-14">
           {/* Left Column: Selector Chips */}
           <div className="lg:!col-span-7">
-            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
+            <h2 className="!text-4xl !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950 sm:!text-5xl lg:!text-[3.9rem]">
               Tell us what{" "}
               <span className="wa-text-gradient !tracking-[-0.01em]">
                 you need.
               </span>
             </h2>
 
-            <p className="!mt-4 !max-w-xl !text-base sm:!text-lg !leading-relaxed !text-neutral-600">
+            <p className="!mt-4 !max-w-xl !text-base !leading-relaxed !text-neutral-600 sm:!text-lg">
               Tap what fits and we&apos;ll write the message for you. A real person
               replies within a day.
             </p>
@@ -274,176 +220,67 @@ export default function PackagingInquirySection() {
             </div>
           </div>
 
-          {/* Right Column: Concierge Preview Card / Inline Form */}
+          {/* Right Column: Concierge Preview Card */}
           <div className="lg:!col-span-5">
-            <div className="!relative !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-neutral-50 !p-5 sm:!p-7 !shadow-[0_28px_75px_rgba(10,10,11,0.09)]">
-              {!showForm ? (
-                <>
-                  {/* Editable Message Box */}
-                  <div className="!rounded-[1.45rem] !border !border-neutral-200/90 !bg-white !p-4 !shadow-inner">
-                    <textarea
-                      value={messageValue}
-                      onChange={(e) => {
-                        setCustomMessage(e.target.value);
-                        setIsCustomEdited(true);
-                      }}
-                      rows={5}
-                      aria-label="Draft inquiry message"
-                      className="!w-full !resize-none !border-0 !bg-transparent !text-sm sm:!text-[15px] !leading-relaxed !text-neutral-900 focus:!outline-none"
-                    />
-                  </div>
+            <div className="!relative !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-neutral-50 !p-5 !shadow-[0_28px_75px_rgba(10,10,11,0.09)] sm:!p-7">
+              <div className="!rounded-[1.45rem] !border !border-neutral-200/90 !bg-white !p-4 !shadow-inner">
+                <textarea
+                  value={messageValue}
+                  onChange={(e) => {
+                    setCustomMessage(e.target.value);
+                    setIsCustomEdited(true);
+                  }}
+                  rows={5}
+                  aria-label="Draft inquiry message"
+                  className="!w-full !resize-none !border-0 !bg-transparent !text-sm !leading-relaxed !text-neutral-900 focus:!outline-none sm:!text-[15px]"
+                />
+              </div>
 
-                  {/* Selected Chips Summary */}
-                  <div className="!mt-3.5 !flex !flex-wrap !items-center !gap-1.5 !min-h-[24px]">
-                    {selectedHelp.length === 0 && !selectedStage ? (
-                      <span className="!text-xs !text-neutral-500">
-                        Tip: select pills on the left to tailor your quote.
+              <div className="!mt-3.5 !flex !min-h-[24px] !flex-wrap !items-center !gap-1.5">
+                {selectedHelp.length === 0 && !selectedStage ? (
+                  <span className="!text-xs !text-neutral-500">
+                    Tip: select pills on the left to tailor your quote.
+                  </span>
+                ) : (
+                  <>
+                    {selectedHelp.map((h) => (
+                      <span
+                        key={h}
+                        className="!rounded-full !bg-[#0A0A0B] !px-2.5 !py-0.5 !text-[11px] !font-semibold !text-white"
+                      >
+                        {h}
                       </span>
-                    ) : (
-                      <>
-                        {selectedHelp.map((h) => (
-                          <span
-                            key={h}
-                            className="!rounded-full !bg-[#0A0A0B] !px-2.5 !py-0.5 !text-[11px] !font-semibold !text-white"
-                          >
-                            {h}
-                          </span>
-                        ))}
-                        {selectedStage && (
-                          <span className="!rounded-full !bg-[#E61C6D]/12 !px-2.5 !py-0.5 !text-[11px] !font-bold !text-[#E61C6D]">
-                            {selectedStage}
-                          </span>
-                        )}
-                      </>
+                    ))}
+                    {selectedStage && (
+                      <span className="!rounded-full !bg-[#E61C6D]/12 !px-2.5 !py-0.5 !text-[11px] !font-bold !text-[#E61C6D]">
+                        {selectedStage}
+                      </span>
                     )}
-                  </div>
+                  </>
+                )}
+              </div>
 
-                  {/* Primary & Secondary Actions */}
-                  <div className="!mt-5 !flex !flex-col !gap-3">
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="wa-gradient group !inline-flex !w-full !items-center !justify-center !gap-2.5 !rounded-2xl !px-6 !py-4 !text-sm !font-bold !text-white !shadow-[0_14px_34px_rgba(240,68,35,0.3)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!brightness-110"
-                    >
-                      <MessageCircle className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!scale-110" />
-                      <span>Send on WhatsApp</span>
-                      <ArrowUpRight className="!h-4 !w-4" />
-                    </a>
+              <div className="!mt-5 !flex !flex-col !gap-3">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="wa-gradient group !inline-flex !w-full !items-center !justify-center !gap-2.5 !rounded-2xl !px-6 !py-4 !text-sm !font-bold !text-white !shadow-[0_14px_34px_rgba(240,68,35,0.3)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!brightness-110"
+                >
+                  <MessageCircle className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!scale-110" />
+                  <span>Send on WhatsApp</span>
+                  <ArrowUpRight className="!h-4 !w-4" />
+                </a>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowForm(true);
-                        setSubmitted(false);
-                        setSubmitError("");
-                      }}
-                      className="!inline-flex !w-full !cursor-pointer !items-center !justify-center !gap-2 !rounded-2xl !border !border-neutral-300 !bg-white !px-6 !py-3.5 !text-sm !font-bold !text-neutral-900 !transition hover:!border-neutral-950 hover:!bg-neutral-950 hover:!text-white"
-                    >
-                      <FileText className="!h-4 !w-4" />
-                      <span>Use the form instead</span>
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <form onSubmit={handleFormSubmit} className="!flex !flex-col !gap-3.5">
-                  {submitted ? (
-                    <div className="!rounded-2xl !border !border-neutral-200 !bg-white !p-6 !text-center">
-                      <div className="!mx-auto !mb-3 !flex !h-11 !w-11 !items-center !justify-center !rounded-full !bg-[#C5F021]/30 !text-neutral-950">
-                        <Check className="!h-5 !w-5" />
-                      </div>
-                      <h3 className="!text-lg !font-black !text-neutral-950">
-                        Brief received
-                      </h3>
-                      <p className="!mt-1.5 !text-xs !leading-relaxed !text-neutral-600">
-                        Thanks{formData.name ? `, ${formData.name}` : ""}. Our team will
-                        reply with a scope and quote within 24 hours.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSubmitted(false);
-                          setShowForm(false);
-                        }}
-                        className="!mt-5 !cursor-pointer !rounded-xl !bg-[#0A0A0B] !px-4 !py-2.5 !text-xs !font-bold !text-white"
-                      >
-                        Back to WhatsApp draft
-                      </button>
-                    </div>
-                  ) : (
-                    <>
-                      <input
-                        type="text"
-                        required
-                        placeholder="Your name"
-                        value={formData.name}
-                        onChange={(e) =>
-                          setFormData((p) => ({ ...p, name: e.target.value }))
-                        }
-                        className="!w-full !rounded-xl !border !border-neutral-200 !bg-white !px-4 !py-3 !text-sm !text-neutral-900 focus:!border-[#0A0A0B] focus:!outline-none"
-                      />
-                      <input
-                        type="text"
-                        required
-                        placeholder="Email or phone / WhatsApp"
-                        value={formData.contact}
-                        onChange={(e) =>
-                          setFormData((p) => ({ ...p, contact: e.target.value }))
-                        }
-                        className="!w-full !rounded-xl !border !border-neutral-200 !bg-white !px-4 !py-3 !text-sm !text-neutral-900 focus:!border-[#0A0A0B] focus:!outline-none"
-                      />
-                      <select
-                        value={formData.timeline}
-                        onChange={(e) =>
-                          setFormData((p) => ({ ...p, timeline: e.target.value }))
-                        }
-                        className="!w-full !rounded-xl !border !border-neutral-200 !bg-white !px-4 !py-3 !text-sm !text-neutral-900 focus:!border-[#0A0A0B] focus:!outline-none"
-                      >
-                        <option value="Urgent (under 2 weeks)">Urgent (under 2 weeks)</option>
-                        <option value="2–4 weeks">2–4 weeks</option>
-                        <option value="1–2 months">1–2 months</option>
-                        <option value="Flexible">Flexible</option>
-                      </select>
-                      <textarea
-                        rows={3}
-                        placeholder="Tell us about your product or goals..."
-                        value={formData.notes || messageValue}
-                        onChange={(e) =>
-                          setFormData((p) => ({ ...p, notes: e.target.value }))
-                        }
-                        className="!w-full !resize-none !rounded-xl !border !border-neutral-200 !bg-white !px-4 !py-3 !text-sm !text-neutral-900 focus:!border-[#0A0A0B] focus:!outline-none"
-                      />
-
-                      {submitError && (
-                        <div className="!flex !items-start !gap-2 !rounded-xl !border !border-red-200 !bg-red-50 !px-4 !py-3 !text-xs !font-medium !text-red-700">
-                          <AlertCircle className="!mt-0.5 !h-4 !w-4 !shrink-0" />
-                          <span>{submitError}</span>
-                        </div>
-                      )}
-
-                      <button
-                        type="submit"
-                        disabled={sending}
-                        className="wa-gradient !inline-flex !w-full !cursor-pointer !items-center !justify-center !gap-2 !rounded-2xl !px-6 !py-3.5 !text-sm !font-bold !text-white !transition hover:!brightness-110 disabled:!cursor-not-allowed disabled:!opacity-70"
-                      >
-                        <Send className="!h-4 !w-4" />
-                        <span>{sending ? "Sending..." : "Send brief"}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShowForm(false);
-                          setSubmitError("");
-                        }}
-                        className="!cursor-pointer !text-center !text-xs !font-semibold !text-neutral-500 !underline !underline-offset-4 hover:!text-neutral-950"
-                      >
-                        Back to WhatsApp draft
-                      </button>
-                    </>
-                  )}
-                </form>
-              )}
+                <button
+                  type="button"
+                  onClick={scrollToEnquiryForm}
+                  className="!inline-flex !w-full !cursor-pointer !items-center !justify-center !gap-2 !rounded-2xl !border !border-neutral-300 !bg-white !px-6 !py-3.5 !text-sm !font-bold !text-neutral-900 !transition hover:!border-neutral-950 hover:!bg-neutral-950 hover:!text-white"
+                >
+                  <FileText className="!h-4 !w-4" />
+                  <span>Use the form instead</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

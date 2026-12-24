@@ -434,13 +434,13 @@ const rightColumnItems = [
     id: "sharjah-business",
     title: "Sharjah Publishing",
     tag: "Lead ad",
-    image: "/assets/images/landing-page/G.png",
+    image: "/assets/images/landing-page/organic2.png",
   },
   {
     id: "wheels-track",
     title: "Track Your Wheels",
     tag: "Performance",
-    image: "/assets/images/landing-page/H.png",
+    image: "/assets/images/landing-page/organic1.png",
   },
 ];
 
@@ -653,7 +653,7 @@ export default function PackagingSocialFeedSection() {
   return (
     <section
       id="social-media"
-      className="ht-scope !relative !block !overflow-x-clip !border-neutral-200/80 !bg-transparent !py-8 !text-neutral-950 sm:!py-16"
+      className="ht-scope !relative !block !overflow-x-clip !border-neutral-200/80 !bg-transparent !py-5 !text-neutral-950 sm:!py-16"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 

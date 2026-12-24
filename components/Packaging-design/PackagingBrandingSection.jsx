@@ -666,7 +666,7 @@ export default function PackagingBrandingSection() {
       ref={sectionRef}
       id="branding"
       data-section-progress={sectionProgress.toFixed(2)}
-      className="ht-scope !relative !block !overflow-x-clip !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950"
+      className="ht-scope !relative !block !overflow-x-clip !border-neutral-200/80 !bg-transparent !py-5 sm:!py-16 !text-neutral-950"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
@@ -717,14 +717,14 @@ export default function PackagingBrandingSection() {
                 <span>Ask about branding</span>
               </a>
 
-              <button
+              {/* <button
                 type="button"
                 onClick={() => setSelectedIndex(0)}
                 className="!inline-flex !cursor-pointer !items-center !gap-1.5 !text-sm !font-bold !text-neutral-900 !underline !decoration-[#E61C6D]/60 !underline-offset-4 !transition hover:!text-[#E61C6D]"
               >
                 <span>See how we made Cobalt</span>
                 <ArrowUpRight className="!h-4 !w-4" />
-              </button>
+              </button> */}
             </div>
           </div>
 

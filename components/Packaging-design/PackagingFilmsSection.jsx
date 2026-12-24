@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { MessageCircle, Film, ArrowUpRight, X } from "lucide-react";
+import React, { useState } from "react";
+import { MessageCircle, Film } from "lucide-react";
 
 const WHATSAPP_NUMBER = "919811247795";
 
@@ -106,14 +106,13 @@ function buildWhatsAppUrl(topic = "Brand & Product Films") {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
 }
 
-function FilmCard({ item, onOpen, className = "" }) {
+function FilmCard({ item, className = "" }) {
   const [posterFailed, setPosterFailed] = useState(false);
 
   return (
     <article
-      onClick={() => onOpen(item)}
       style={{ filter: "drop-shadow(0 18px 40px rgba(10,10,11,0.14))" }}
-      className={`group !relative !w-full !cursor-pointer !transition-transform !duration-300 hover:!-translate-y-1 ${className}`}
+      className={`group !relative !w-full !transition-transform !duration-300 ${className}`}
     >
       <div
         style={{ clipPath: CARD_SHAPE, WebkitClipPath: CARD_SHAPE }}
@@ -157,32 +156,11 @@ function FilmCard({ item, onOpen, className = "" }) {
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-
-      <div className="!pointer-events-none !absolute !top-4 !left-4 !right-4 !z-10 !flex !items-center !justify-between !gap-2">
-        <span className="!inline-flex !items-center !gap-1 !rounded-full !border !border-white/25 !bg-white/95 !px-3 !py-1 !text-[11px] !font-bold !text-neutral-950 !opacity-0 !backdrop-blur-md !transition-all !duration-300 group-hover:!opacity-100">
-          <span>View full</span>
-          <ArrowUpRight className="!h-3.5 !w-3.5" />
-        </span>
-      </div>
     </article>
   );
 }
 
 export default function PackagingFilmsSection() {
-  const [activeFilm, setActiveFilm] = useState(null);
-  const [modalPosterFailed, setModalPosterFailed] = useState(false);
-
-  useEffect(() => {
-    if (!activeFilm) return;
-    setModalPosterFailed(false);
-
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") setActiveFilm(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeFilm]);
-
   const heroFilm = filmItems[0];
   const tallFilm = filmItems[1];
   const bottomLeftFilm = filmItems[2];
@@ -191,7 +169,7 @@ export default function PackagingFilmsSection() {
   return (
     <section
       id="films"
-      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-8 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !overflow-x-clip !border-neutral-200/80 !bg-transparent !py-5 !text-neutral-950 sm:!py-16"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
@@ -199,19 +177,19 @@ export default function PackagingFilmsSection() {
         {/* Header Row */}
         <div className="!mb-12 !flex !flex-col !items-start !justify-between !gap-6 md:!flex-row md:!items-end">
           <div className="!max-w-2xl">
-            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.85rem] !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
+            <h2 className="!text-4xl !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950 sm:!text-5xl lg:!text-[3.85rem]">
               The journey:{" "}
               <span className="wa-text-gradient !tracking-[-0.01em]">
                 from blank page to master artwork.
               </span>
             </h2>
 
-            <p className="!mt-4 !max-w-xl !text-base sm:!text-lg !leading-relaxed !text-neutral-600">
+            <p className="!mt-4 !max-w-xl !text-base !leading-relaxed !text-neutral-600 sm:!text-lg">
               Every Recreators pack goes through eight stages. Here is what happens
               at each one, and what you hold at the end of it.
             </p>
 
-            {/* Gradient Quote Buttons */}
+            {/* Gradient Quote Rows */}
             <div className="!mt-7 !space-y-3">
               {[
                 [
@@ -229,15 +207,18 @@ export default function PackagingFilmsSection() {
               ].map((row, rowIndex) => (
                 <div
                   key={rowIndex}
-                  className="!flex !flex-wrap !items-center !gap-y-2"
+                  className="!flex !flex-col !gap-y-1 sm:!flex-row sm:!flex-wrap sm:!items-center sm:!gap-y-2"
                 >
                   {row.map((quote, index) => (
                     <React.Fragment key={quote}>
                       {index !== 0 && (
-                        <span className="!mx-3 sm:!mx-4 !h-5 !w-px !shrink-0 !bg-neutral-800" />
+                        <span
+                          aria-hidden="true"
+                          className="!hidden !h-5 !w-px !shrink-0 !bg-neutral-800 sm:!mx-4 sm:!inline-block"
+                        />
                       )}
 
-                      <span className="!text-sm sm:!text-base !font-semibold !leading-relaxed !text-neutral-800 !transition-colors hover:!text-orange-600">
+                      <span className="!text-sm !font-semibold !leading-relaxed !text-neutral-800 !transition-colors hover:!text-orange-600 sm:!text-base">
                         {quote}
                       </span>
                     </React.Fragment>
@@ -264,125 +245,25 @@ export default function PackagingFilmsSection() {
         <div className="!grid !grid-cols-1 !gap-5 lg:!grid-cols-12">
           <FilmCard
             item={heroFilm}
-            onOpen={setActiveFilm}
             className="!aspect-[16/9] sm:!aspect-auto sm:!h-[440px] lg:!col-span-8"
           />
 
           <FilmCard
             item={tallFilm}
-            onOpen={setActiveFilm}
             className="!aspect-[4/5] sm:!aspect-auto sm:!h-[440px] lg:!col-span-4"
           />
 
           <FilmCard
             item={bottomLeftFilm}
-            onOpen={setActiveFilm}
             className="!aspect-[5/3] sm:!aspect-auto sm:!h-[340px] lg:!col-span-6"
           />
 
           <FilmCard
             item={bottomRightFilm}
-            onOpen={setActiveFilm}
             className="!aspect-[5/3] sm:!aspect-auto sm:!h-[340px] lg:!col-span-6"
           />
         </div>
       </div>
-
-      {/* Screening Modal */}
-      {activeFilm && (
-        <div
-          onClick={() => setActiveFilm(null)}
-          className="!fixed !inset-0 !z-50 !flex !items-center !justify-center !bg-black/80 !p-4 !backdrop-blur-md"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="!grid !w-full !max-w-5xl !grid-cols-1 lg:!grid-cols-12 !overflow-hidden !rounded-[2rem] !border !border-white/15 !bg-[#0A0A0B] !text-white !shadow-2xl"
-          >
-            <div className="!relative !min-h-[300px] sm:!min-h-[420px] lg:!col-span-8 !bg-black">
-              {!modalPosterFailed ? (
-                <img
-                  src={activeFilm.poster}
-                  alt={activeFilm.title}
-                  onError={() => setModalPosterFailed(true)}
-                  className="!h-full !w-full !object-cover"
-                />
-              ) : (
-                <div className="!flex !h-full !w-full !items-center !justify-center !text-sm !text-neutral-400">
-                  Preview unavailable
-                </div>
-              )}
-            </div>
-
-            <div className="!flex !flex-col !justify-between lg:!col-span-4 !p-6 sm:!p-7">
-              <div>
-                <div className="!flex !items-center !justify-between !gap-2">
-                  <span className="!rounded-full !bg-white/10 !px-3 !py-1 !text-[11px] !font-bold !text-[#C5F021]">
-                    {activeFilm.format}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setActiveFilm(null)}
-                    aria-label="Close screening modal"
-                    className="!flex !h-9 !w-9 !cursor-pointer !items-center !justify-center !rounded-full !border !border-white/15 !text-white !transition hover:!bg-white hover:!text-neutral-950"
-                  >
-                    <X className="!h-4 !w-4" />
-                  </button>
-                </div>
-
-                <h3 className="!mt-5 !text-2xl !font-black !tracking-tight">
-                  {activeFilm.title}
-                </h3>
-                <p className="!mt-1 !text-xs !font-semibold !text-neutral-400">
-                  {activeFilm.meta}
-                </p>
-                <p className="!mt-4 !text-sm !leading-relaxed !text-neutral-300">
-                  {activeFilm.summary}
-                </p>
-
-                <div className="!mt-5 !flex !flex-wrap !gap-2">
-                  {activeFilm.deliverables.map((d) => (
-                    <span
-                      key={d}
-                      className="!rounded-full !border !border-white/15 !bg-white/5 !px-3 !py-1 !text-xs !font-medium !text-neutral-200"
-                    >
-                      {d}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="!mt-8 !flex !flex-col !gap-3">
-                <a
-                  href={buildWhatsAppUrl(activeFilm.title)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="wa-gradient !inline-flex !w-full !items-center !justify-center !gap-2 !rounded-xl !px-4 !py-3 !text-sm !font-bold !text-white !transition hover:!brightness-110"
-                >
-                  <MessageCircle className="!h-4 !w-4" />
-                  <span>Book a similar film</span>
-                </a>
-
-                <div className="!grid !grid-cols-2 !gap-2">
-                  {filmItems.map((film, idx) => (
-                    <button
-                      key={film.id}
-                      type="button"
-                      onClick={() => setActiveFilm(film)}
-                      className={`!cursor-pointer !truncate !rounded-lg !px-2.5 !py-1.5 !text-[11px] !font-semibold !transition ${
-                        activeFilm.id === film.id
-                          ? "!bg-white !text-neutral-950"
-                          : "!bg-white/10 !text-neutral-300 hover:!bg-white/20"
-                      }`}
-                    >
-                      0{idx + 1} · {film.title.split(" ")[0]}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

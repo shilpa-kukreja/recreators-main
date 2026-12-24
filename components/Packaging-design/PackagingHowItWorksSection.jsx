@@ -246,7 +246,7 @@ export default function PackagingHowItWorksSection() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-8 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-5 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 

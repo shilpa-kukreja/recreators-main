@@ -23,6 +23,7 @@ const serviceOptions = [
   "Packaging design",
   "Website development",
   "Social media promotions",
+  "Ads",
 ];
 
 // Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)
@@ -69,11 +70,16 @@ const sectionStyles = `
 `;
 
 function buildWhatsAppUrl(values) {
+  const scopeText =
+    Array.isArray(values.need) && values.need.length > 0
+      ? values.need.join(", ")
+      : "";
+
   const parts = [
-    "Hi Desigyn, I'd like to share a quick project brief.",
+    "Hi Recreators, I'd like to share a quick project brief.",
     values.name ? `Name: ${values.name}` : "",
     values.business ? `Brand: ${values.business}` : "",
-    values.need ? `Scope: ${values.need}` : "",
+    scopeText ? `Scope: ${scopeText}` : "",
     values.notes ? `Notes: ${values.notes}` : "",
   ].filter(Boolean);
 
@@ -85,13 +91,23 @@ export default function PackagingEnquirySection() {
     name: "",
     phone: "",
     business: "",
-    need: "",
+    need: [],
     notes: "",
   });
   const [copiedKey, setCopiedKey] = useState("");
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  const toggleService = (opt) => {
+    setSubmitError("");
+    setForm((p) => ({
+      ...p,
+      need: p.need.includes(opt)
+        ? p.need.filter((item) => item !== opt)
+        : [...p.need, opt],
+    }));
+  };
 
   const copyValue = async (key, text) => {
     try {
@@ -106,6 +122,12 @@ export default function PackagingEnquirySection() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitError("");
+
+    if (form.need.length === 0) {
+      setSubmitError("Please select at least one service you need.");
+      return;
+    }
+
     setSending(true);
 
     try {
@@ -116,7 +138,7 @@ export default function PackagingEnquirySection() {
           name: form.name,
           contact: form.phone,
           timeline: "Not specified",
-          services: form.need || "Not specified",
+          services: form.need.join(", ") || "Not specified",
           stage: form.business ? `Business: ${form.business}` : "Not specified",
           message: form.notes || `Business: ${form.business || "N/A"}`,
         }),
@@ -151,7 +173,7 @@ export default function PackagingEnquirySection() {
       name: "",
       phone: "",
       business: "",
-      need: "",
+      need: [],
       notes: "",
     });
     setSubmitError("");
@@ -161,7 +183,7 @@ export default function PackagingEnquirySection() {
   return (
     <section
       id="enquiry"
-      className="ht-scope !relative !block !border-neutral-200/90 !bg-transparent !py-12 sm:!py-16 !text-[#0A0A0B] !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/90 !bg-transparent !py-5 sm:!py-16 !text-[#0A0A0B] !overflow-x-clip"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
@@ -355,50 +377,38 @@ export default function PackagingEnquirySection() {
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="enquiry-need"
-                      className="!mb-2 !block !text-xs !font-bold !text-neutral-800"
-                    >
-                      What do you need?
-                    </label>
-                    <select
-                      id="enquiry-need"
-                      required
-                      value={form.need}
-                      onChange={(e) =>
-                        setForm((p) => ({ ...p, need: e.target.value }))
-                      }
-                      className="!w-full !cursor-pointer !rounded-xl !border !border-neutral-200 !bg-white !px-4 !py-3.5 !text-sm !font-medium !text-[#0A0A0B] !transition focus:!border-[#0A0A0B] focus:!outline-none focus:!ring-2 focus:!ring-[#0A0A0B]/10"
-                    >
-                      <option value="">Choose one</option>
-                      {serviceOptions.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="!mb-2.5 !flex !items-center !justify-between">
+                      <span className="!text-xs !font-bold !text-neutral-800">
+                        What do you need?{" "}
+                        <span className="!font-normal !text-neutral-400">
+                          (select one or more)
+                        </span>
+                      </span>
+                      {form.need.length > 0 && (
+                        <span className="!text-[11px] !font-semibold !text-neutral-500">
+                          {form.need.length} selected
+                        </span>
+                      )}
+                    </div>
 
-                    {/* Quick Scope Pills */}
-                    <div className="!mt-2.5 !flex !flex-wrap !gap-1.5">
+                    {/* Multi-Select Service Pills */}
+                    <div className="!flex !flex-wrap !gap-2">
                       {serviceOptions.map((opt) => {
-                        const active = form.need === opt;
+                        const active = form.need.includes(opt);
                         return (
                           <button
                             key={opt}
                             type="button"
-                            onClick={() =>
-                              setForm((p) => ({
-                                ...p,
-                                need: p.need === opt ? "" : opt,
-                              }))
-                            }
-                            className={`!cursor-pointer !rounded-full !px-3 !py-1 !text-[11px] !font-semibold !transition ${
+                            onClick={() => toggleService(opt)}
+                            aria-pressed={active}
+                            className={`!inline-flex !cursor-pointer !items-center !gap-1.5 !rounded-full !px-4 !py-2.5 !text-xs sm:!text-sm !font-semibold !transition-all !duration-200 ${
                               active
-                                ? "!bg-[#0A0A0B] !text-[#C5F021]"
-                                : "!border !border-neutral-200 !bg-white !text-neutral-600 hover:!border-[#0A0A0B] hover:!text-[#0A0A0B]"
+                                ? "!border !border-[#0A0A0B] !bg-[#0A0A0B] !text-[#C5F021] !shadow-[0_8px_20px_rgba(10,10,11,0.14)]"
+                                : "!border !border-neutral-200 !bg-white !text-neutral-700 hover:!-translate-y-0.5 hover:!border-[#0A0A0B] hover:!text-[#0A0A0B]"
                             }`}
                           >
-                            {opt}
+                            {active && <Check className="!h-3.5 !w-3.5" />}
+                            <span>{opt}</span>
                           </button>
                         );
                       })}
@@ -443,7 +453,7 @@ export default function PackagingEnquirySection() {
                     <span>{sending ? "Sending..." : "Send enquiry"}</span>
                   </button>
 
-                  <p className="!text-center !text-xs !text-neutral-500">
+                  {/* <p className="!text-center !text-xs !text-neutral-500">
                     We only use your details to reply to you.{" "}
                     <Link
                       href="/privacy-policy"
@@ -451,7 +461,7 @@ export default function PackagingEnquirySection() {
                     >
                       Privacy policy
                     </Link>
-                  </p>
+                  </p> */}
                 </form>
               )}
             </div>

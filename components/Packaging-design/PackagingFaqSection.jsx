@@ -152,7 +152,7 @@ export default function PackagingFaqSection() {
   return (
     <section
       id="faq"
-      className="ht-scope !relative !block !border-neutral-200/90 !bg-transparent !py-12 sm:!py-16 !text-[#0A0A0B]"
+      className="ht-scope !relative !block !border-neutral-200/90 !bg-transparent !py-5 sm:!py-16 !text-[#0A0A0B]"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 

@@ -995,7 +995,7 @@ export default function PackagingShowcaseSection() {
     <section
       ref={sectionRef}
       id="work"
-      className="ht-scope !relative !block !overflow-x-clip !border-neutral-100 !bg-transparent !py-16 !text-neutral-950 !opacity-100 sm:!py-8"
+      className="ht-scope !relative !block !overflow-x-clip !border-neutral-100 !bg-transparent !py-16 !text-neutral-950 !opacity-100 sm:!py-5"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 

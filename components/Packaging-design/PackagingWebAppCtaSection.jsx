@@ -1,8 +1,12 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Globe, Smartphone, Layers, Sparkles } from "lucide-react";
+import { MessageCircle, Globe, Smartphone, Layers } from "lucide-react";
+
+const WHATSAPP_NUMBER = "919811247795";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hi Recreators, I'm interested in a website or app."
+)}`;
 
 const scopes = [
   {
@@ -76,8 +80,6 @@ export default function PackagingWebAppCtaSection() {
   const [selectedScope, setSelectedScope] = useState(0);
   const [sheen, setSheen] = useState({ x: 75, y: 30, active: false });
 
-  const currentScope = scopes[selectedScope];
-
   const handleMouseMove = (e) => {
     const el = cardRef.current;
     if (!el) return;
@@ -94,7 +96,7 @@ export default function PackagingWebAppCtaSection() {
   return (
     <section
       id="websites-and-apps"
-      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-10 sm:!py-8 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-10 sm:!py-5 !text-neutral-950 !overflow-x-clip"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
@@ -123,19 +125,21 @@ export default function PackagingWebAppCtaSection() {
 
               <p className="!mt-4 !max-w-xl !text-sm sm:!text-base !leading-relaxed !text-neutral-300">
                 We design and build those in-house as well. They have their own page,
-                with a planner that works out your project in 30 seconds[cite: 9].
+                with a planner that works out your project in 30 seconds.
               </p>
             </div>
 
             {/* Right Action Cluster */}
             <div className="!flex !flex-col !items-start sm:!items-end !gap-3 !shrink-0">
-              <Link
-                href={currentScope.href}
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="wa-gradient group !inline-flex !items-center !gap-3 !rounded-2xl !px-7 !py-4 !text-sm sm:!text-base !font-bold !text-white !shadow-[0_16px_40px_rgba(240,68,35,0.35)] !transition-all !duration-300 hover:!-translate-y-0.5 hover:!brightness-110"
               >
-                <span>See websites and apps</span>
-                <ArrowRight className="!h-4 !w-4 !transition-transform !duration-300 group-hover:!translate-x-1" />
-              </Link>
+                <MessageCircle className="!h-5 !w-5 !transition-transform !duration-300 group-hover:!scale-110" />
+                <span>Chat on WhatsApp</span>
+              </a>
             </div>
           </div>
         </div>

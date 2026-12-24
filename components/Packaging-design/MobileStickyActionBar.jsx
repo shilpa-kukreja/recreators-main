@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { MessageCircle, Phone } from "lucide-react";
 
 const WHATSAPP_URL =
@@ -9,42 +9,6 @@ const WHATSAPP_URL =
 const PHONE_TEL = "tel:+917340906729";
 
 export default function MobileStickyActionBar() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    let rafId = null;
-
-    const updateVisibility = () => {
-      rafId = null;
-      const doc = document.documentElement;
-      const scrollable = doc.scrollHeight - window.innerHeight;
-
-      if (scrollable <= 0) {
-        setVisible(false);
-        return;
-      }
-
-      const progress = window.scrollY / scrollable;
-      setVisible(progress >= 0.1);
-    };
-
-    const onScroll = () => {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(updateVisibility);
-    };
-
-    updateVisibility();
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-
-    return () => {
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
   return (
     <>
       <style jsx>{`
@@ -82,12 +46,7 @@ export default function MobileStickyActionBar() {
       `}</style>
 
       <div
-        aria-hidden={!visible}
-        className={`!fixed !inset-x-0 !bottom-0 !z-40 md:!hidden !px-3.5 !pb-[calc(0.95rem+env(safe-area-inset-bottom))] !pt-2 !transition-all !duration-500 !ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          visible
-            ? "!pointer-events-auto !translate-y-0 !opacity-100"
-            : "!pointer-events-none !translate-y-24 !opacity-0"
-        }`}
+        className="!pointer-events-auto !fixed !inset-x-0 !bottom-0 !z-40 !px-3.5 !pb-[calc(0.95rem+env(safe-area-inset-bottom))] !pt-2 !translate-y-0 !opacity-100 md:!hidden"
       >
         <div className="!mx-auto !flex !max-w-md !items-center !gap-3 !bg-transparent !p-0">
           {/* WhatsApp Button — keeps your original .wa-gradient color */}
@@ -95,9 +54,7 @@ export default function MobileStickyActionBar() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`wa-gradient wa-prev-blink group !relative !flex !flex-1 !items-center !justify-center !gap-2 !overflow-hidden !rounded-full !px-4 !py-3.5 !text-sm !font-extrabold !tracking-tight !text-white !transition-all !duration-300 active:!scale-[0.97] ${
-              visible ? "!scale-100" : "!scale-95"
-            }`}
+            className="wa-gradient wa-prev-blink group !relative !flex !flex-1 !scale-100 !items-center !justify-center !gap-2 !overflow-hidden !rounded-full !px-4 !py-3.5 !text-sm !font-extrabold !tracking-tight !text-white !transition-all !duration-300 active:!scale-[0.97]"
           >
             {/* Subtle glossy sweep */}
             <span
@@ -118,9 +75,7 @@ export default function MobileStickyActionBar() {
           {/* Call Button */}
           <a
             href={PHONE_TEL}
-            className={`group !flex !flex-1 !items-center !justify-center !gap-2 !rounded-full !border !border-neutral-200 !bg-white !px-4 !py-3.5 !text-sm !font-extrabold !tracking-tight !text-neutral-950 !shadow-[0_10px_28px_rgba(0,0,0,0.18)] !transition-all !duration-300 active:!scale-[0.97] hover:!bg-neutral-100 ${
-              visible ? "!scale-100" : "!scale-95"
-            }`}
+            className="group !flex !flex-1 !scale-100 !items-center !justify-center !gap-2 !rounded-full !border !border-neutral-200 !bg-white !px-4 !py-3.5 !text-sm !font-extrabold !tracking-tight !text-neutral-950 !shadow-[0_10px_28px_rgba(0,0,0,0.18)] !transition-all !duration-300 hover:!bg-neutral-100 active:!scale-[0.97]"
           >
             <Phone className="!h-4 !w-4 !text-neutral-900 !transition-transform !duration-300 group-hover:!rotate-12" />
             <span>Call</span>

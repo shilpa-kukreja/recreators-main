@@ -983,16 +983,12 @@
 //   );
 // }
 
-
 "use client";
 
 import React, { useEffect, useState } from "react";
 import {
   MessageCircle,
   ArrowUpRight,
-  Sparkles,
-  ChevronLeft,
-  ChevronRight,
   Menu,
   X,
 } from "lucide-react";
@@ -1000,18 +996,18 @@ import {
 const navLinks = [
   { name: "Packaging", href: "#work", id: "work" },
   { name: "Branding", href: "#branding", id: "branding" },
-  { name: "3D visuals", href: "#3d-visuals", id: "3d-visuals" },
-  { name: "Social media", href: "#social-media", id: "social-media" },
-  { name: "Films", href: "#films", id: "films" },
-  { name: "FAQ", href: "#faq", id: "faq" },
+  { name: "Pack", href: "#social-media", id: "social-media" },
+  { name: "Journey", href: "#films", id: "films" },
+  { name: "How it works", href: "#how-it-works", id: "how-it-works" },
+  { name: "Testimonials", href: "#brands", id: "brands" },
+  { name: "FAQs", href: "#faq", id: "faq" },
 ];
 
 const drawerExtraLinks = [
-  { name: "Before & after", href: "#before-after", id: "before-after" },
-  { name: "Brief builder", href: "#inquiry", id: "inquiry" },
-  { name: "How it works", href: "#how-it-works", id: "how-it-works" },
-  { name: "Client stories", href: "#brands", id: "brands" },
-  { name: "Enquiry form", href: "#enquiry", id: "enquiry" },
+  // { name: "Before & after", href: "#before-after", id: "before-after" },
+  // { name: "3D visuals", href: "#3d-visuals", id: "3d-visuals" },
+  // { name: "Brief builder", href: "#inquiry", id: "inquiry" },
+  // { name: "Enquiry form", href: "#enquiry", id: "enquiry" },
 ];
 
 const allSectionLinks = [...navLinks, ...drawerExtraLinks];
@@ -1101,7 +1097,6 @@ const heroStyles = `
 `;
 
 export default function PackagingHero() {
-  const [count, setCount] = useState(0);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -1110,24 +1105,6 @@ export default function PackagingHero() {
   const [activeSection, setActiveSection] = useState("work");
 
   const currentSlide = heroSlides[activeSlide];
-
-  useEffect(() => {
-    const target = parseFloat(currentSlide.stat) || 110;
-    const isDecimal = !Number.isInteger(target);
-    let frame = 0;
-    const totalFrames = 36;
-
-    const timer = setInterval(() => {
-      frame += 1;
-      const progress = Math.min(frame / totalFrames, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const val = target * eased;
-      setCount(isDecimal ? Number(val.toFixed(1)) : Math.round(val));
-      if (progress >= 1) clearInterval(timer);
-    }, 24);
-
-    return () => clearInterval(timer);
-  }, [activeSlide, currentSlide.stat]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -1153,7 +1130,7 @@ export default function PackagingHero() {
   }, [activeSection]);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || heroSlides.length <= 1) return;
     const interval = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % heroSlides.length);
     }, 4200);
@@ -1184,44 +1161,33 @@ export default function PackagingHero() {
   };
 
   const handleSectionJump = (e, href, id) => {
+    const target = document.getElementById(id) || document.querySelector(href);
+    if (!target) return;
+
     e.preventDefault();
     setDrawerOpen(false);
     setActiveSection(id);
-
-    const target = document.querySelector(href);
-    if (!target) return;
 
     const HEADER_OFFSET = 80;
     const elementTop = target.getBoundingClientRect().top + window.scrollY;
     const scrollTo = Math.max(elementTop - HEADER_OFFSET, 0);
 
+    window.history.replaceState(null, "", href);
     window.scrollTo({ top: scrollTo, behavior: "smooth" });
   };
-
-  const goToSlide = (index) => {
-    setActiveSlide((index + heroSlides.length) % heroSlides.length);
-  };
-
-  const statSuffix = currentSlide.stat.includes("%")
-    ? "%"
-    : currentSlide.stat.includes("x")
-      ? "x"
-      : currentSlide.stat.includes("+")
-        ? "+"
-        : "";
 
   return (
     <div
       id="top"
       onMouseMove={handleMouseMove}
-      className="ht-scope !bg-transparent !text-neutral-900 selection:!bg-[#E61C6D] selection:!text-white !overflow-x-clip"
+      className="ht-scope !overflow-x-clip !bg-transparent !text-neutral-900 selection:!bg-[#E61C6D] selection:!text-white"
     >
       <style dangerouslySetInnerHTML={{ __html: heroStyles }} />
 
       <header
         className={`!fixed !top-0 !left-0 !right-0 !z-50 !w-full !transition-all !duration-300 ${
           isScrolled
-            ? "!bg-white/95 !backdrop-blur-md !shadow-[0_4px_20px_rgba(10,10,11,0.08)] !border-b !border-neutral-200/80"
+            ? "!border-b !border-neutral-200/80 !bg-white/95 !shadow-[0_4px_20px_rgba(10,10,11,0.08)] !backdrop-blur-md"
             : "!bg-transparent"
         }`}
       >
@@ -1230,6 +1196,8 @@ export default function PackagingHero() {
             href="#top"
             onClick={(e) => {
               e.preventDefault();
+              setActiveSection("work");
+              window.history.replaceState(null, "", "#top");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             className="group !flex !items-center !gap-1 focus:!outline-none"
@@ -1251,7 +1219,7 @@ export default function PackagingHero() {
             </div>
           </a>
 
-          <nav className="!hidden md:!flex !items-center !gap-1 !p-1">
+          <nav aria-label="Primary navigation" className="!hidden md:!flex !items-center !gap-1 !p-1">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -1259,9 +1227,10 @@ export default function PackagingHero() {
                   key={link.id}
                   href={link.href}
                   onClick={(e) => handleSectionJump(e, link.href, link.id)}
-                  className={`!rounded-full !px-4 !py-1.5 !text-sm !font-medium !transition-all !duration-200 ${
+                  aria-current={isActive ? "location" : undefined}
+                  className={`!whitespace-nowrap !rounded-full !px-3.5 !py-1.5 !text-sm !font-medium !transition-all !duration-200 ${
                     isActive
-                      ? "!bg-white"
+                      ? "!bg-white !text-neutral-950 !shadow-xs"
                       : "!text-neutral-600 hover:!bg-neutral-200/70 hover:!text-neutral-950"
                   }`}
                 >
@@ -1276,7 +1245,7 @@ export default function PackagingHero() {
               href="https://wa.me/919811247795?text=Hi%20Recreators%2C%20I%27m%20interested%20in%20Packaging%20Design"
               target="_blank"
               rel="noopener noreferrer"
-              className="wa-pulse wa-gradient group !inline-flex !items-center !gap-1.5 !rounded-full !px-4 sm:!px-5 !py-2 !text-xs sm:!text-sm !font-bold !text-white !transition-transform !duration-200 hover:!-translate-y-0.5 hover:!brightness-110 active:!translate-y-0"
+              className="wa-pulse wa-gradient group !inline-flex !items-center !gap-1.5 !rounded-full !px-4 !py-2 !text-xs !font-bold !text-white !transition-transform !duration-200 hover:!-translate-y-0.5 hover:!brightness-110 active:!translate-y-0 sm:!px-5 sm:!text-sm"
             >
               <MessageCircle className="!h-4 !w-4 !fill-white/20 !transition-transform !duration-200 group-hover:!scale-110" />
               <span>WhatsApp</span>
@@ -1288,7 +1257,7 @@ export default function PackagingHero() {
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
-              className="!inline-flex md:!hidden !h-10 !w-10 !cursor-pointer !items-center !justify-center !rounded-xl !border !border-neutral-200 !bg-neutral-50 !text-neutral-900 !transition hover:!border-neutral-400 hover:!text-neutral-950"
+              className="!inline-flex !h-10 !w-10 !cursor-pointer !items-center !justify-center !rounded-xl !border !border-neutral-200 !bg-neutral-50 !text-neutral-900 !transition hover:!border-neutral-400 hover:!text-neutral-950 md:!hidden"
             >
               <Menu className="!h-5 !w-5" />
             </button>
@@ -1297,7 +1266,7 @@ export default function PackagingHero() {
       </header>
 
       <div
-        className={`!fixed !inset-0 !z-[70] md:!hidden !transition-opacity !duration-300 ${
+        className={`!fixed !inset-0 !z-[70] !transition-opacity !duration-300 md:!hidden ${
           drawerOpen
             ? "!pointer-events-auto !opacity-100"
             : "!pointer-events-none !opacity-0"
@@ -1311,7 +1280,7 @@ export default function PackagingHero() {
 
         <aside
           aria-label="Mobile navigation"
-          className={`!absolute !top-0 !right-0 !bottom-0 !flex !w-[84vw] !max-w-[340px] !flex-col !justify-between !border-l !border-white/10 !bg-[#0A0A0B] !p-5 !text-white !shadow-2xl !transition-transform !duration-300 !ease-out ${
+          className={`!fixed !top-0 !right-0 !bottom-0 !flex !w-[84vw] !max-w-[340px] !flex-col !justify-between !border-l !border-white/10 !bg-[#0A0A0B] !p-5 !text-white !shadow-2xl !transition-transform !duration-300 !ease-out ${
             drawerOpen ? "!translate-x-0" : "!translate-x-full"
           }`}
         >
@@ -1383,7 +1352,7 @@ export default function PackagingHero() {
             <a
               href="#work"
               onClick={(e) => handleSectionJump(e, "#work", "work")}
-              className="wa-gradient group !inline-flex !items-center !gap-1.5 !rounded-full !px-5 !py-2 !text-xs sm:!text-sm !font-bold !text-white !shadow-md !transition-all !duration-200 hover:!brightness-110"
+              className="wa-gradient group !inline-flex !items-center !gap-1.5 !rounded-full !px-5 !py-2 !text-xs !font-bold !text-white !shadow-md !transition-all !duration-200 hover:!brightness-110 sm:!text-sm"
             >
               <span>View Packaging Work</span>
               <ArrowUpRight className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!translate-x-0.5 group-hover:!-translate-y-0.5" />
@@ -1391,7 +1360,7 @@ export default function PackagingHero() {
             <a
               href="#enquiry"
               onClick={(e) => handleSectionJump(e, "#enquiry", "enquiry")}
-              className="!inline-flex !items-center !gap-1.5 !rounded-full !border !border-neutral-200 !bg-white !px-5 !py-2 !text-xs sm:!text-sm !font-bold !text-neutral-900 !transition-all !duration-200 hover:!border-neutral-400"
+              className="!inline-flex !items-center !gap-1.5 !rounded-full !border !border-neutral-200 !bg-white !px-5 !py-2 !text-xs !font-bold !text-neutral-900 !transition-all !duration-200 hover:!border-neutral-400 sm:!text-sm"
             >
               Get a Quote
             </a>
@@ -1403,8 +1372,7 @@ export default function PackagingHero() {
             onMouseLeave={() => setIsPaused(false)}
             className="!relative !mx-auto !mt-6 !max-w-6xl !overflow-hidden !bg-transparent"
           >
-            {/* ✅ FIX: h-auto on mobile (natural height), fixed height on desktop */}
-            <div className="!relative !h-auto md:!h-[390px] lg:!h-[440px] !w-full">
+            <div className="!relative !h-auto !w-full md:!h-[390px] lg:!h-[440px]">
               {heroSlides.map((slide, idx) => {
                 const isActive = idx === activeSlide;
                 return (
@@ -1418,10 +1386,9 @@ export default function PackagingHero() {
                     className={`!transition-all !duration-700 !ease-out ${
                       isActive
                         ? "!relative !z-10 !opacity-100 md:!absolute md:!inset-0"
-                        : "!absolute !inset-0 !z-0 !opacity-0 !pointer-events-none"
+                        : "!pointer-events-none !absolute !inset-0 !z-0 !opacity-0"
                     }`}
                   >
-                    {/* ✅ Mobile → mobileSrc at natural ratio. Desktop → src filling the box */}
                     <picture className="!block !h-auto !w-full md:!h-full">
                       <source
                         media="(max-width: 767px)"
