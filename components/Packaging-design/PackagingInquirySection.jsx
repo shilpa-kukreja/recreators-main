@@ -14,12 +14,11 @@ import {
 const WHATSAPP_NUMBER = "919811247795";
 
 const helpOptions = [
-  "Packaging",
-  "Branding",
-  "3D product visuals",
-  "Social media",
-  "Film",
-  "Website or app",
+  "Logo",
+  "Packaging design",
+  "Website development",
+  "Social media promotions",
+
 ];
 
 const stageOptions = [
@@ -180,7 +179,7 @@ export default function PackagingInquirySection() {
   return (
     <section
       id="inquiry"
-      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-8 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 

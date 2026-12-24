@@ -191,26 +191,61 @@ export default function PackagingFilmsSection() {
   return (
     <section
       id="films"
-      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-8 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         {/* Header Row */}
+
         <div className="!mb-12 !flex !flex-col !items-start !justify-between !gap-6 md:!flex-row md:!items-end">
           <div className="!max-w-2xl">
             <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.85rem] !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
-              Films people{" "}
+              The journey:{" "}
               <span className="wa-text-gradient !tracking-[-0.01em]">
-                watch to the end.
+                from blank page to master artwork.
               </span>
             </h2>
 
             <p className="!mt-4 !max-w-xl !text-base sm:!text-lg !leading-relaxed !text-neutral-600">
-              Explainers that make a hard idea simple, brand films, product films and
-              logo animations. We write the script, design the frames, animate and add
-              the sound.
+              Every Recreators pack goes through eight stages. Here is what happens
+              at each one, and what you hold at the end of it.
             </p>
+
+            {/* Gradient Quote Buttons */}
+            <div className="!mt-7 !space-y-3">
+              {[
+                [
+                  "We listen before we draw.",
+                  "What must your pack say in three seconds?",
+                ],
+                [
+                  "Sketches, moodboards and a few wild ideas.",
+                  "See it on the shelf before it exists.",
+                ],
+                [
+                  "Your feedback, our craft.",
+                  "From our screen to your production line.",
+                ],
+              ].map((row, rowIndex) => (
+                <div
+                  key={rowIndex}
+                  className="!flex !flex-wrap !items-center !gap-y-2"
+                >
+                  {row.map((quote, index) => (
+                    <React.Fragment key={quote}>
+                      {index !== 0 && (
+                        <span className="!mx-3 sm:!mx-4 !h-5 !w-px !shrink-0  !bg-neutral-800" />
+                      )}
+
+                      <span className="!text-sm sm:!text-base !font-semibold !leading-relaxed !text-neutral-800 !transition-colors hover:!text-orange-600">
+                        {quote}
+                      </span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="!flex !flex-wrap !items-center !gap-3">
@@ -221,10 +256,11 @@ export default function PackagingFilmsSection() {
               className="wa-gradient group !inline-flex !shrink-0 !items-center !gap-2.5 !rounded-xl !px-6 !py-3.5 !text-sm !font-bold !text-white !shadow-[0_12px_30px_rgba(240,68,35,0.28)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!brightness-110"
             >
               <MessageCircle className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!scale-110" />
-              <span>Ask about a film</span>
+              <span>Send my brief</span>
             </a>
           </div>
         </div>
+
 
         {/* Asymmetric Cinema Grid */}
         <div className="!grid !grid-cols-1 !gap-5 lg:!grid-cols-12">
@@ -334,11 +370,10 @@ export default function PackagingFilmsSection() {
                       key={film.id}
                       type="button"
                       onClick={() => setActiveFilm(film)}
-                      className={`!cursor-pointer !truncate !rounded-lg !px-2.5 !py-1.5 !text-[11px] !font-semibold !transition ${
-                        activeFilm.id === film.id
-                          ? "!bg-white !text-neutral-950"
-                          : "!bg-white/10 !text-neutral-300 hover:!bg-white/20"
-                      }`}
+                      className={`!cursor-pointer !truncate !rounded-lg !px-2.5 !py-1.5 !text-[11px] !font-semibold !transition ${activeFilm.id === film.id
+                        ? "!bg-white !text-neutral-950"
+                        : "!bg-white/10 !text-neutral-300 hover:!bg-white/20"
+                        }`}
                     >
                       0{idx + 1} · {film.title.split(" ")[0]}
                     </button>

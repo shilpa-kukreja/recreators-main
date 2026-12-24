@@ -254,7 +254,7 @@ export default function PackagingTestimonialsSection() {
     <section
       ref={sectionRef}
       id="brands"
-      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-8 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 

@@ -168,7 +168,7 @@ export default function PackagingFaqSection() {
             </h2>
 
             <p className="!mt-6 !max-w-sm !text-base sm:!text-[17px] !leading-relaxed !text-neutral-600">
-              Straight answers on pricing, timelines, 3D renders, and how we
+              Straight answers on pricing, timelines,  and how we
               work together before you commit to anything.
             </p>
 

@@ -710,22 +710,28 @@ const WHATSAPP_NUMBER = "919811247795";
 
 const useCases = [
   {
-    id: "launches",
-    label: "Launches.",
-    detail: "Show the product before it's made.",
+    id: "team",
+    label: "One team, start to finish.",
+    detail: "Strategy, design, 3D and print files under one roof, with no hand-offs between agencies.",
     preset: "Pre-Production Render",
   },
   {
-    id: "stores",
-    label: "Online stores.",
-    detail: "Clean images for your site and marketplace listings.",
+    id: "pricing",
+    label: "A fixed quote, a clear timeline.",
+    detail: "After a short first call, you get an itemised quote with no surprise retainers.",
     preset: "E-Commerce Studio Pack",
   },
   {
-    id: "ads",
-    label: "Ads and reels.",
-    detail: "Short films with camera moves, splashes and slow motion.",
+    id: "speed",
+    label: "A fast first look.",
+    detail: "Focused packaging concepts in 1–2 days; full ranges and identity systems in 3–6 days.",
     preset: "Motion & CGI Ready",
+  },
+   {
+    id: "production",
+    label: "Made to work in the real world.",
+    detail: "Every pack is checked for the shelf, the screen and the printing press.",
+    preset: "Pre-Production Render",
   },
 ];
 
@@ -823,6 +829,10 @@ const sectionStyles = `
   .ht-scope h6,
   .ht-scope th {
     font-weight: 400 !important;
+  }
+
+  .ht-scope .use-case-label {
+    font-weight: 700 !important;
   }
 
   .wa-gradient {
@@ -1117,11 +1127,9 @@ export default function Packaging3DVisualsSection() {
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
-        <div className="!grid !grid-cols-1 !items-center !gap-12 lg:!grid-cols-12 lg:!gap-14">
+        <div className="!grid !grid-cols-1 !items-start !gap-12 lg:!grid-cols-12 lg:!items-stretch lg:!gap-14">
           {/* Left Column: Interactive Wireframe vs. Finished Shot Stage */}
           <div className="lg:!col-span-6">
-            <div className="!mb-4 !flex !flex-wrap !items-center !justify-between !gap-2.5" />
-
             <div
               ref={frameRef}
               onPointerDown={handlePointerDown}
@@ -1199,53 +1207,64 @@ export default function Packaging3DVisualsSection() {
           </div>
 
           {/* Right Column: Editorial Copy & Use-Case Rows */}
-          <div className="lg:!col-span-6">
-            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.85rem] !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
-              Product shots,{" "}
+          <div className="lg:!col-span-6 lg:!h-[540px] lg:!min-h-[540px] !flex !flex-col !justify-between">
+            <div className="!flex !flex-col">
+            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.15rem] !font-light !leading-[1.02] !tracking-[-0.035em] !text-neutral-950">
+               Why brands,{" "}
               <span className="wa-text-gradient !tracking-[-0.01em]">
-                no
+                choose
               </span>
               <span className="wa-text-gradient !mt-1 !block !tracking-[-0.01em]">
-                photo shoot.
+                Recreators.
               </span>
             </h2>
 
-            <p className="!mt-6 !max-w-xl !text-base sm:!text-lg !leading-relaxed !text-neutral-600">
-              We build your product once in 3D. After that, a new angle, colour or
-              background is a new render, not another day in a studio. It works even if
-              the sample isn&apos;t ready yet.
+            <p className="!mt-4 !max-w-xl !text-sm sm:!text-base !leading-relaxed !text-neutral-600">
+             Creative enough to stand out. Precise enough to print right the first time.
             </p>
 
-            <div className="!mt-8 !divide-y !divide-neutral-200 !border-y !border-neutral-200">
+            <div className="!mt-5 !border-y !border-neutral-200">
               {useCases.map((item, idx) => {
                 const active = idx === activeUseCase;
+
                 return (
                   <button
                     key={item.id}
                     type="button"
                     onMouseEnter={() => setActiveUseCase(idx)}
+                    onFocus={() => setActiveUseCase(idx)}
                     onClick={() => setActiveUseCase(idx)}
-                    className={`!group !flex !w-full !cursor-pointer !flex-col sm:!flex-row sm:!items-baseline !gap-1 sm:!gap-3 !py-4 !text-left !transition-colors ${
-                      active ? "!text-neutral-950" : "!text-neutral-600 hover:!text-neutral-950"
+                    aria-pressed={active}
+                    className={`group !grid !w-full !grid-cols-1 sm:!grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)] !items-start sm:!items-center !gap-2 sm:!gap-6 !border-b !border-neutral-200 last:!border-b-0 !px-1 !py-3.5 sm:!py-4 !text-left !transition-all !duration-300 ${
+                      active ? "!bg-white/60" : "hover:!bg-neutral-50/70"
                     }`}
                   >
-                    <span className="!inline-flex !items-center !gap-2 !text-sm !font-extrabold !text-neutral-950">
+                    {/* Left column: heading and active indicator */}
+                    <span className="!flex !items-start !gap-3">
                       <span
-                        className={`!h-2 !w-2 !rounded-full !transition-all ${
+                        aria-hidden="true"
+                        className={`!mt-[7px] !h-2.5 !w-2.5 !shrink-0 !rounded-full !transition-all !duration-300 ${
                           active
-                            ? "!scale-110 !bg-[#F04423]"
-                            : "!bg-neutral-300 group-hover:!bg-neutral-500"
+                            ? "!scale-110 !bg-[#F04423] !shadow-[0_0_12px_rgba(240,68,35,0.3)]"
+                            : "!bg-neutral-300 group-hover:!bg-[#F04423]"
                         }`}
                       />
-                      {item.label}
+                      <span className="use-case-label !text-sm sm:!text-base lg:!text-[15px] !leading-snug !text-neutral-950">
+                        {item.label}
+                      </span>
                     </span>
-                    <span className="!text-sm !text-neutral-600">{item.detail}</span>
+
+                    {/* Right column: supporting description */}
+                    <span className="!pl-[22px] sm:!pl-0 !text-xs sm:!text-sm !leading-relaxed !text-neutral-600 !transition-colors group-hover:!text-neutral-900">
+                      {item.detail}
+                    </span>
                   </button>
                 );
               })}
             </div>
+            </div>
 
-            <div className="!mt-8 !flex !flex-wrap !items-center !gap-4">
+            <div className="!mt-6 lg:!mt-4 !flex !flex-wrap !items-center !gap-4">
               <a
                 href={buildWhatsAppUrl(currentSubject.tab)}
                 target="_blank"

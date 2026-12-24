@@ -19,12 +19,10 @@ const WHATSAPP_NUMBER = "919811247795";
 const EMAIL_ADDRESS = "shilpa@recreatorsdesign.com";
 
 const serviceOptions = [
-  "Packaging & dielines",
-  "Brand identity",
-  "3D product visuals",
-  "Social & reels",
-  "Brand film",
-  "Website or app",
+  "Logo",
+  "Packaging design",
+  "Website development",
+  "Social media promotions",
 ];
 
 // Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)

@@ -673,9 +673,9 @@ export default function PackagingBrandingSection() {
           {/* Left Sticky Column */}
           <div className="lg:!col-span-5 lg:!sticky lg:!top-24">
             <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.9rem] !font-light !leading-[0.99] !tracking-[-0.035em] !text-neutral-950">
-              A brand people
+              Real packs
               <span className="wa-text-gradient !mt-1 !block !tracking-[-0.01em]">
-                recognise.
+                real journeys.
               </span>
             </h2>
 

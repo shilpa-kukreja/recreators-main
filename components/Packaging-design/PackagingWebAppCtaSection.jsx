@@ -94,7 +94,7 @@ export default function PackagingWebAppCtaSection() {
   return (
     <section
       id="websites-and-apps"
-      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-10 sm:!py-14 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-10 sm:!py-8 !text-neutral-950 !overflow-x-clip"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 

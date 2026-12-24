@@ -794,13 +794,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 
 const servicePills = [
-  "Boxes and cartons",
-  "Pouches and sachets",
-  "Labels",
-  "Jars, bottles and cans",
-  "Packaging redesign",
-  "3D renders and mockups",
-  "Festive and gift editions"
+  "Dielines",
+  "3D previews ",
+  "3D-printed samples",
+  "Print-ready master files",
+  "Original concepts",
 ];
 
 // const HERO_IMAGE = "/assets/images/landing-page/hero.webp";
@@ -1001,24 +999,22 @@ export default function PackagingShowcaseSection() {
     <section
       ref={sectionRef}
       id="work"
-      className="ht-scope !relative !block !border-neutral-100 !bg-transparent !py-16 !text-neutral-950 !opacity-100 !overflow-x-clip sm:!py-12"
+      className="ht-scope !relative !block !border-neutral-100 !bg-transparent !py-16 !text-neutral-950 !opacity-100 !overflow-x-clip sm:!py-8"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-center !gap-10 lg:!grid-cols-12 lg:!gap-12">
           <div className="lg:!col-span-6">
-            <h2 className="!text-4xl !font-light !leading-[1.03] !tracking-[-0.03em] !text-neutral-950 sm:!text-5xl lg:!text-[3.6rem]">
-              Packaging that gets{" "}
+            <h2 className="!text-4xl !font-light !leading-[1.03] !tracking-[-0.03em] !text-neutral-950 sm:!text-5xl lg:!text-[3rem]">
+              Packaging that refuses to{" "}
               <span className="wa-text-gradient !mt-1 !block !tracking-normal">
-                picked up.
+                blend in.
               </span>
             </h2>
 
             <p className="!mt-6 !max-w-xl !text-base !leading-relaxed !text-neutral-600 sm:!text-lg">
-              Boxes, jars, cans, pouches and labels. You see the finished pack in 3D
-              before anything is printed, and your printer gets files that fold the way
-              they should.
+              We are Recreators, a creative design agency that takes your product from a blank page to a print-ready master artwork. We design boxes, pouches, jars, labels and cans for FMCG, food and cosmetic brands that want to be picked first.
             </p>
 
             <div className="!mt-7 !flex !flex-wrap !gap-2.5">
@@ -1040,7 +1036,7 @@ export default function PackagingShowcaseSection() {
                 className="wa-gradient group !inline-flex !items-center !gap-2.5 !rounded-xl !px-6 !py-3.5 !text-sm !font-bold !text-white !shadow-xl !shadow-neutral-950/15 !transition-all !duration-300 hover:!-translate-y-0.5 hover:!brightness-110"
               >
                 <MessageCircle className="!h-4 !w-4 !transition-transform !duration-300 group-hover:!scale-110" />
-                <span>Ask about packaging</span>
+                <span>Start your packaging project</span>
               </a>
             </div>
           </div>

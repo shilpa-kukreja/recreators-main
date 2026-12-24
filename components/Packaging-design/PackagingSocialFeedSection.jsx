@@ -632,14 +632,14 @@ export default function PackagingSocialFeedSection() {
     if (paused) {
       el.pause();
     } else {
-      el.play().catch(() => {});
+      el.play().catch(() => { });
     }
   }, [paused, videoFailed]);
 
   return (
     <section
       id="social-media"
-      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-8 sm:!py-16 !text-neutral-950 !overflow-x-clip"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
@@ -648,19 +648,34 @@ export default function PackagingSocialFeedSection() {
           {/* Left Editorial Column */}
           <div className="lg:!col-span-5">
             <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.85rem] !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
-              A feed that looks
+              What you get
               <span className="wa-text-gradient !mt-1 !block !tracking-[-0.01em]">
-                like one brand.
+                with every project
               </span>
             </h2>
 
-            <p className="!mt-6 !max-w-md !text-base sm:!text-lg !leading-relaxed !text-neutral-600">
-              We plan, design and edit your posts, reels and ad creatives. Same
-              colours, same voice, every time, with 3D when a photo won&apos;t do.
-            </p>
+            <div className="!mt-6 !max-w-md !space-y-1">
+              {[
+                "Original packaging concept, made for your brand",
+                "Structural dieline with cut, fold and glue lines",
+                "Master artwork files with all layers, colours and finishes",
+                "Print-ready PDFs to your printer’s specs",
+                "3D previews of the final pack",
+                "3D-printed sample (on request)",
+                "E-commerce and social media renders",
+                "Artwork for every SKU and size in the range",
+              ].map((point, index) => (
+                <div key={index} className="!flex !items-start !gap-3">
+                  <span className="!mt-2 !h-2 !w-2 !shrink-0 !rounded-full !bg-orange-500" />
+                  <p className="!text-sm sm:!text-base !leading-relaxed !text-neutral-600">
+                    {point}
+                  </p>
+                </div>
+              ))}
+            </div>
 
             {/* Capability Pills */}
-            <div className="!mt-7 !flex !flex-wrap !gap-2">
+            {/* <div className="!mt-7 !flex !flex-wrap !gap-2">
               {socialPills.map((pill) => (
                 <span
                   key={pill}
@@ -669,7 +684,7 @@ export default function PackagingSocialFeedSection() {
                   {pill}
                 </span>
               ))}
-            </div>
+            </div> */}
 
             {/* CTA + Motion Toggle */}
             <div className="!mt-8 !flex !flex-wrap !items-center !gap-3.5">
@@ -680,7 +695,7 @@ export default function PackagingSocialFeedSection() {
                 className="wa-gradient group !inline-flex !items-center !gap-2.5 !rounded-xl !px-6 !py-3.5 !text-sm !font-bold !text-white !shadow-[0_12px_30px_rgba(240,68,35,0.28)] !transition-all !duration-200 hover:!-translate-y-0.5 hover:!brightness-110"
               >
                 <MessageCircle className="!h-4 !w-4 !transition-transform !duration-200 group-hover:!scale-110" />
-                <span>Ask about social media</span>
+                <span>Ask about your pack </span>
               </a>
 
               <button

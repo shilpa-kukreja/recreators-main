@@ -353,12 +353,12 @@ import { ChevronsLeftRight, Sparkles, ArrowUpRight } from "lucide-react";
 const comparisons = [
   {
     id: "suncomb-honey",
-    label: "Suncomb honey",
+    label: "Sketches",
     caption: "Suncomb honey · studio concept",
-    headlineStart: "Same honey.",
-    headlineItalic: "Which one costs more?",
+    headlineStart: "A design studio.",
+    headlineItalic: "that starts where templates end",
     description:
-      "People decide what your product is worth before they try it. The name, the label and the jar do the talking.",
+      "Our designers, illustrators and 3D artists work as one team. That means we plan your packaging as an object, not a flat label: how it stands on a crowded shelf, how it reads as a small thumbnail online, and how it feels when the lid comes off.",
     subNote:
       "We made both jars in 3D to show the difference. Drag or scroll to compare.",
     beforeImage: "/assets/images/landing-page/Before1.png",
@@ -368,7 +368,7 @@ const comparisons = [
   },
   {
     id: "spice-carton",
-    label: "Heritage spices",
+    label: "Moodboards",
     caption: "Rajwada blend · studio concept",
     headlineStart: "Same spice.",
     headlineItalic: "Different shelf power.",
@@ -382,7 +382,7 @@ const comparisons = [
   },
   {
     id: "botanical-serum",
-    label: "Botanical care",
+    label: "Wild ideas",
     caption: "Mossdew care · studio concept",
     headlineStart: "Same formula.",
     headlineItalic: "Instant authority.",
@@ -569,9 +569,9 @@ export default function PackagingBeforeAfterSection() {
               {current.description}
             </p>
 
-            <p className="!mt-4 !max-w-md !text-sm !leading-relaxed !text-neutral-500">
+            {/* <p className="!mt-4 !max-w-md !text-sm !leading-relaxed !text-neutral-500">
               {current.subNote}
-            </p>
+            </p> */}
 
             {/* Concept Switcher Pills */}
             <div className="!mt-7 !flex !flex-wrap !gap-2">
