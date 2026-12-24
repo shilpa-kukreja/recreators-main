@@ -1,10 +1,12 @@
+
 "use client";
 
 import React, { useEffect, useState } from "react";
 import { MessageCircle, Phone } from "lucide-react";
 
 const WHATSAPP_URL =
-  "https://wa.me/917340906729?text=Hi%20Desigyn%2C%20I%27m%20interested%20in%20Packaging%20Design";
+  "https://wa.me/917340906729?text=Hi%20ReCreators%2C%20I%27m%20interested%20in%20Packaging%20Design";
+
 const PHONE_TEL = "tel:+917340906729";
 
 export default function MobileStickyActionBar() {
@@ -33,6 +35,7 @@ export default function MobileStickyActionBar() {
     };
 
     updateVisibility();
+
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
 
@@ -53,27 +56,31 @@ export default function MobileStickyActionBar() {
       }`}
     >
       <div className="!mx-auto !flex !max-w-md !items-center !gap-2 !rounded-[1.65rem] !border !border-white/15 !bg-[#0A0A0B]/95 !p-2 !shadow-[0_18px_48px_rgba(10,10,11,0.38)] !backdrop-blur-xl">
+
+        {/* WhatsApp Button */}
         <a
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className={`group !flex !flex-1 !items-center !justify-center !gap-2 !rounded-[1.15rem] !bg-[#F04423] !px-4 !py-3.5 !text-sm !font-extrabold !tracking-tight !text-white !shadow-[0_8px_22px_rgba(240,68,35,0.35)] !transition-all !duration-300 active:!scale-[0.97] hover:!bg-[#d93819] ${
+          className={`wa-gradient group !flex !flex-1 !items-center !justify-center !gap-2 !rounded-[1.15rem] !px-4 !py-3.5 !text-sm !font-extrabold !tracking-tight !text-white !shadow-[0_8px_22px_rgba(240,68,35,0.25)] !transition-all !duration-300 active:!scale-[0.97] hover:!-translate-y-0.5 hover:!brightness-110 ${
             visible ? "!scale-100" : "!scale-95"
           }`}
         >
-          <MessageCircle className="!h-4 !w-4 !fill-white/20 !transition-transform !duration-300 group-hover:!scale-110" />
+          <MessageCircle className="!h-4 !w-4 !transition-transform !duration-300 group-hover:!scale-110" />
           <span>WhatsApp</span>
         </a>
 
+        {/* Call Button */}
         <a
           href={PHONE_TEL}
-          className={`group !flex !flex-1 !items-center !justify-center !gap-2 !rounded-[1.15rem] !border !border-white/15 !bg-[#1A1A1D] !px-4 !py-3.5 !text-sm !font-extrabold !tracking-tight !text-white !transition-all !duration-300 active:!scale-[0.97] hover:!border-[#C5F021]/60 hover:!text-[#C5F021] ${
+          className={`group !flex !flex-1 !items-center !justify-center !gap-2 !rounded-[1.15rem] !border !border-white/20 !bg-white !px-4 !py-3.5 !text-sm !font-extrabold !tracking-tight !text-neutral-950 !transition-all !duration-300 active:!scale-[0.97] hover:!bg-neutral-100 ${
             visible ? "!scale-100" : "!scale-95"
           }`}
         >
           <Phone className="!h-4 !w-4 !transition-transform !duration-300 group-hover:!rotate-12" />
           <span>Call</span>
         </a>
+
       </div>
     </div>
   );
