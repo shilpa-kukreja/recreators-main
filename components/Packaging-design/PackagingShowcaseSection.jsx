@@ -787,7 +787,6 @@
 //   );
 // }
 
-
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -801,8 +800,6 @@ const servicePills = [
   "Print-ready master files",
 ];
 
-// const HERO_IMAGE = "/assets/images/landing-page/hero.webp";
-
 const showcaseCards = [
   { id: "kokumba", title: "Kokumba soda · studio concept", image: "/assets/images/landing-page/01.png" },
   { id: "mg-cafe", title: "MG Café", image: "/assets/images/landing-page/02.png" },
@@ -814,7 +811,6 @@ const showcaseCards = [
   { id: "sunbox", title: "Suncomb wildflower · studio concept", image: "/assets/images/landing-page/08.png" },
 ];
 
-// Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)
 const sectionStyles = `
   .ht-scope,
   .ht-scope * {
@@ -878,11 +874,11 @@ function StudioImage({ src, alt, className = "", draggable = true }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
     return (
-      <div className="!flex !h-full !w-full !flex-col !items-center !justify-center !gap-2 !bg-neutral-900 !p-6 !text-center !text-neutral-200">
-        <span className="!rounded-full !border !border-white/15 !bg-white/10 !px-3 !py-1 !text-[11px] !font-semibold !uppercase !tracking-wider">
+      <div className="!flex !min-h-[240px] !w-full !flex-col !items-center !justify-center !gap-2 !bg-neutral-100 !p-6 !text-center !text-neutral-700 sm:!h-full">
+        <span className="!rounded-full !border !border-neutral-300 !bg-white !px-3 !py-1 !text-[11px] !font-semibold !uppercase !tracking-wider">
           Missing asset
         </span>
-        <p className="!max-w-[240px] !break-all !font-mono !text-[11px] !text-neutral-400">
+        <p className="!max-w-[240px] !break-all !font-mono !text-[11px] !text-neutral-500">
           public{src}
         </p>
       </div>
@@ -999,7 +995,7 @@ export default function PackagingShowcaseSection() {
     <section
       ref={sectionRef}
       id="work"
-      className="ht-scope !relative !block !border-neutral-100 !bg-transparent !py-16 !text-neutral-950 !opacity-100 !overflow-x-clip sm:!py-8"
+      className="ht-scope !relative !block !overflow-x-clip !border-neutral-100 !bg-transparent !py-16 !text-neutral-950 !opacity-100 sm:!py-8"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
@@ -1042,34 +1038,27 @@ export default function PackagingShowcaseSection() {
           </div>
 
           <div className="lg:!col-span-6">
-            <div className="group !relative !h-[440px] sm:!h-[620px] !w-full !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-gradient-to-br !from-[#fafaf8] !via-[#f1f5f4] !to-[#e6efed] !shadow-[0_24px_70px_rgba(10,10,11,0.10)]">
-              {/* <StudioImage
-                src={HERO_IMAGE}
-                alt="Packaging design studio concept"
-                draggable={false}
-                className="!h-full !w-full !object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-[1.03]"
-              /> */}
+            <div className="group !relative !w-full !overflow-hidden !rounded-sm !bg-transparent sm:!h-[620px]">
               <video
-  autoPlay
-  muted
-  loop
-  playsInline
-  
-  preload="auto"
-  className="!block !h-full !w-full !object-cover"
-  onError={(e) => {
-    console.error("Video loading error:", e.currentTarget.error);
-  }}
-  onCanPlay={() => {
-    console.log("Packaging video is ready to play");
-  }}
->
-  <source
-    src="/assets/images/landing-page/boxvideo1.mp4"
-    type="video/mp4"
-  />
-  Your browser does not support HTML video.
-</video> 
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                className="!block !h-auto !w-full sm:!h-full sm:!object-cover"
+                onError={(e) => {
+                  console.error("Video loading error:", e.currentTarget.error);
+                }}
+                onCanPlay={() => {
+                  console.log("Packaging video is ready to play");
+                }}
+              >
+                <source
+                  src="/assets/images/landing-page/boxvideo1.mp4"
+                  type="video/mp4"
+                />
+                Your browser does not support HTML video.
+              </video>
             </div>
           </div>
         </div>
@@ -1102,42 +1091,26 @@ export default function PackagingShowcaseSection() {
             onPointerMove={handlePointerMove}
             onPointerUp={finishDrag}
             onPointerCancel={finishDrag}
-            className="!relative !cursor-grab !touch-pan-y !select-none !overflow-hidden active:!cursor-grabbing"
+            className="!relative !cursor-grab !select-none !overflow-hidden !touch-pan-y active:!cursor-grabbing"
           >
-            <div ref={trackRef} className="!flex !w-max !will-change-transform">
+            <div ref={trackRef} className="!flex !w-max !items-start sm:!items-stretch !will-change-transform">
               {[0, 1].map((copy) => (
-                <div key={copy} className="!flex !gap-5 !pr-5">
+                <div key={copy} className="!flex !items-start sm:!items-stretch !gap-5 !pr-5">
                   {showcaseCards.map((card) => (
                     <article
                       key={`${card.id}-${copy}`}
-                      className="group !relative !h-[330px] !w-[270px] !shrink-0 sm:!h-[370px] sm:!w-[330px]"
+                      className="group !relative !w-[78vw] !max-w-[330px] !shrink-0 sm:!h-[370px] sm:!w-[330px] sm:!max-w-none"
                     >
                       <div
                         style={{ clipPath: CARD_SHAPE, WebkitClipPath: CARD_SHAPE }}
-                        className="!relative !h-full !w-full !overflow-hidden !bg-neutral-100"
+                        className="!relative !w-full !overflow-hidden !bg-transparent sm:!h-full"
                       >
                         <StudioImage
                           src={card.image}
                           alt={card.title}
                           draggable={false}
-                          className="!h-full !w-full !object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-105"
+                          className="!block !h-auto !w-full sm:!h-full sm:!object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-105"
                         />
-
-                        {/* <video
-  className="!h-full !w-full !object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-[1.03]"
-  autoPlay
-  muted
-  loop
-  playsInline
-  preload="metadata"
-  poster="/assets/images/landing-page/hero.webp"
->
-  <source
-    src="/assets/videos/packaging-showreel.mp4"
-    type="video/mp4"
-  />
-  Your browser does not support the video tag.
-</video> */}
                       </div>
 
                       <svg

@@ -377,13 +377,11 @@
 //     </section>
 //   );
 // }
-
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import {
   MessageCircle,
-  Sparkles,
   Pause,
   Play,
   Volume2,
@@ -391,14 +389,6 @@ import {
 } from "lucide-react";
 
 const WHATSAPP_NUMBER = "919811247795";
-
-const socialPills = [
-  "Monthly posts",
-  "Reels",
-  "Ad creatives",
-  "Carousels",
-  "Emailers",
-];
 
 const leftColumnItems = [
   {
@@ -520,7 +510,7 @@ function FeedCard({ item }) {
     <article className="group !relative !w-full !shrink-0">
       <div
         style={{ clipPath: CARD_SHAPE, WebkitClipPath: CARD_SHAPE }}
-        className="!relative !aspect-[4/5] !w-full !overflow-hidden !bg-neutral-950"
+        className="!relative !w-full !overflow-hidden !bg-neutral-950 sm:!aspect-[4/5] sm:!h-full"
       >
         {!failed ? (
           <img
@@ -529,10 +519,10 @@ function FeedCard({ item }) {
             loading="lazy"
             decoding="async"
             onError={() => setFailed(true)}
-            className="!h-full !w-full !object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-105"
+            className="!block !h-auto !w-full sm:!h-full sm:!object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-105"
           />
         ) : (
-          <div className="!flex !h-full !w-full !flex-col !items-center !justify-center !gap-1.5 !bg-neutral-900 !p-4 !text-center !text-neutral-300">
+          <div className="!flex !min-h-[220px] !w-full !flex-col !items-center !justify-center !gap-1.5 !bg-neutral-900 !p-4 !text-center !text-neutral-300 sm:!h-full">
             <p className="!break-all !font-mono !text-[10px] !text-neutral-400">
               public{item.image}
             </p>
@@ -571,7 +561,6 @@ function VerticalMarqueeColumn({
   const [translateY, setTranslateY] = useState(0);
 
   useEffect(() => {
-    // ✅ Skip the animation entirely on mobile — column is static stacked cards
     if (isMobile) return;
 
     let rafId = 0;
@@ -608,7 +597,6 @@ function VerticalMarqueeColumn({
     return () => window.cancelAnimationFrame(rafId);
   }, [direction, paused, speed, isMobile]);
 
-  // ✅ MOBILE: Show ALL items stacked vertically, static, one after another
   if (isMobile) {
     return (
       <div className="!relative !flex !flex-col !gap-4">
@@ -619,7 +607,6 @@ function VerticalMarqueeColumn({
     );
   }
 
-  // ✅ DESKTOP: Original marquee (duplicated items, fixed height, animated)
   const duplicated = [...items, ...items];
 
   return (
@@ -666,7 +653,7 @@ export default function PackagingSocialFeedSection() {
   return (
     <section
       id="social-media"
-      className="ht-scope !relative !block !border-neutral-200/80 !bg-transparent !py-8 sm:!py-16 !text-neutral-950 !overflow-x-clip"
+      className="ht-scope !relative !block !overflow-x-clip !border-neutral-200/80 !bg-transparent !py-8 !text-neutral-950 sm:!py-16"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
 
@@ -674,7 +661,7 @@ export default function PackagingSocialFeedSection() {
         <div className="!grid !grid-cols-1 !items-center !gap-12 lg:!grid-cols-12 lg:!gap-10">
           {/* Left Editorial Column */}
           <div className="lg:!col-span-5">
-            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.85rem] !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
+            <h2 className="!text-4xl !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950 sm:!text-5xl lg:!text-[3.85rem]">
               What you get
               <span className="wa-text-gradient !mt-1 !block !tracking-[-0.01em]">
                 with every project
@@ -694,7 +681,7 @@ export default function PackagingSocialFeedSection() {
               ].map((point, index) => (
                 <div key={index} className="!flex !items-start !gap-3">
                   <span className="!mt-2 !h-2 !w-2 !shrink-0 !rounded-full !bg-orange-500" />
-                  <p className="!text-sm sm:!text-base !leading-relaxed !text-neutral-600">
+                  <p className="!text-sm !leading-relaxed !text-neutral-600 sm:!text-base">
                     {point}
                   </p>
                 </div>
@@ -738,17 +725,16 @@ export default function PackagingSocialFeedSection() {
             onMouseLeave={() => setPaused(false)}
             className="lg:!col-span-7 !relative"
           >
-            {/* ✅ Hide fade overlays on mobile — they'd cover the first/last stacked card */}
             <div
               aria-hidden="true"
-              className="!hidden sm:!block !pointer-events-none !absolute !top-0 !left-0 !right-0 !z-20 !h-20 !bg-gradient-to-b !from-white !to-transparent"
+              className="!pointer-events-none !absolute !left-0 !right-0 !top-0 !z-20 !hidden !h-20 !bg-gradient-to-b !from-white !to-transparent sm:!block"
             />
             <div
               aria-hidden="true"
-              className="!hidden sm:!block !pointer-events-none !absolute !bottom-0 !left-0 !right-0 !z-20 !h-20 !bg-gradient-to-t !from-white !to-transparent"
+              className="!pointer-events-none !absolute !bottom-0 !left-0 !right-0 !z-20 !hidden !h-20 !bg-gradient-to-t !from-white !to-transparent sm:!block"
             />
 
-            <div className="!grid !grid-cols-1 sm:!grid-cols-12 !gap-4 !items-center">
+            <div className="!grid !grid-cols-1 !items-center !gap-4 sm:!grid-cols-12">
               {/* Left Column */}
               <div className="sm:!col-span-4">
                 <VerticalMarqueeColumn
@@ -761,11 +747,11 @@ export default function PackagingSocialFeedSection() {
               </div>
 
               {/* Middle Column: Phone Video Reel */}
-              <div className="sm:!col-span-4 !flex !items-center !justify-center">
-                <div className="!relative !h-[470px] sm:!h-[520px] !w-[255px] sm:!w-full !overflow-hidden !rounded-[2.6rem] !border-[7px] !border-[#0A0A0B] !bg-[#0A0A0B] !shadow-[0_32px_85px_rgba(10,10,11,0.24)] !ring-1 !ring-black/10">
+              <div className="!flex !items-center !justify-center sm:!col-span-4">
+                <div className="!relative !h-[470px] !w-[255px] !overflow-hidden !rounded-[2.6rem] !border-[7px] !border-[#0A0A0B] !bg-[#0A0A0B] !shadow-[0_32px_85px_rgba(10,10,11,0.24)] !ring-1 !ring-black/10 sm:!h-[520px] sm:!w-full">
                   <div
                     aria-hidden="true"
-                    className="!pointer-events-none !absolute !top-2.5 !left-1/2 !z-30 !h-4 !w-24 !-translate-x-1/2 !rounded-full !bg-[#0A0A0B]"
+                    className="!pointer-events-none !absolute !left-1/2 !top-2.5 !z-30 !h-4 !w-24 !-translate-x-1/2 !rounded-full !bg-[#0A0A0B]"
                   />
 
                   {!videoFailed ? (
