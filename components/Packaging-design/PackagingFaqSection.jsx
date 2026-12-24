@@ -23,7 +23,7 @@ const faqItems = [
     category: "scope",
     question: "How long does packaging design take?",
     answer:
-      "A focused packaging concept takes 1–2 weeks. A multi-SKU range or a full brand identity takes 3–6 weeks. We confirm your exact timeline in the quote.",
+      "A focused packaging concept takes 1–2 days. A multi-SKU range or a full brand identity takes 3–6 days. We confirm your exact timeline in the quote.",
     meta: "Single-SKU or full system",
   },
   {
@@ -39,7 +39,7 @@ const faqItems = [
     category: "process",
     question: "How long does it take?",
     answer:
-      "A focused packaging concept or 3D visual set usually takes 1–2 weeks. Full identity systems, multi-SKU lines, and brand films typically run 3–6 weeks with clear review milestones.",
+      "A focused packaging concept or 3D visual set usually takes 1–2 weeks. Full identity systems, multi-SKU lines, and brand films typically run 3–6 days with clear review milestones.",
     meta: "1–6 weeks depending on scope",
   },
   {
