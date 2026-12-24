@@ -17,25 +17,25 @@ import {
 const testimonials = [
   {
     id: "ella-mythra",
-    name: "Ella Bhatia",
-    role: "Marketing Head, MYTHRA Jewellery",
+    name: "Ananya Sharma",
+    role: "Founder & CEO, AURELIA Lifestyle",
     brand: "MYTHRA",
     metric: "3.1× saves on launch reels",
     quote:
       "ReCreators understood our brand from the very beginning. They transformed our ideas into packaging that feels premium, distinctive and truly reflects our identity. The attention to detail made the entire experience exceptional.",
-    image: "/assets/images/landing-page/ella.jpg",
+    image: "/assets/images/landing-page/testimonial2.png",
     video: "/assets/videos/landing-page/testimonials/ella-bhatia.mp4",
     accent: "#E61C6D",
   },
   {
     id: "aviraj-cobalt",
-    name: "Aviraj Sethi",
-    role: "Operations Head, Cobalt",
+    name: "Rahul Malhotra",
+    role: "Chief Technology Officer, NOVEX Solutions",
     brand: "Cobalt",
     metric: "Launched in 4 weeks",
     quote:
       "From the initial concepts to realistic 3D previews and final print-ready artwork, everything was handled with creativity and precision. ReCreators made the entire packaging process smooth and helped us bring our product vision to life.",
-    image: "/assets/images/landing-page/aviraj.jpg",
+    image: "/assets/images/landing-page/testimonial1.png",
     video: "/assets/videos/landing-page/testimonials/aviraj-sethi.mp4",
     accent: "#C5F021",
   },
@@ -144,11 +144,11 @@ function TestimonialCard({ item, isVisible, onPlay }) {
             </p>
           </div>
         )}
-
-        <div className="!pointer-events-none !absolute !inset-0 !bg-gradient-to-t !from-black/55 !via-transparent !to-transparent" />
+{/* 
+        <div className="!pointer-events-none !absolute !inset-0 !bg-gradient-to-t !from-black/55 !via-transparent !to-transparent" /> */}
 
         {/* Play Trigger */}
-        <button
+        {/* <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
@@ -158,7 +158,7 @@ function TestimonialCard({ item, isVisible, onPlay }) {
           className="!absolute !bottom-4 !left-4 !flex !h-12 !w-12 !cursor-pointer !items-center !justify-center !rounded-full !border !border-white/40 !bg-white !text-[#0A0A0B] !shadow-[0_12px_30px_rgba(0,0,0,0.4)] !transition-all !duration-300 group-hover:!scale-110 hover:!bg-[#F04423] hover:!text-white hover:!border-[#F04423]"
         >
           <Play className="!ml-0.5 !h-4 !w-4 !fill-current" />
-        </button>
+        </button> */}
       </div>
 
       {/* Right Editorial Quote Panel */}

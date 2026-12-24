@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUp, Copy, Check, ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
 
-const EMAIL = "shilpa@recreatorsdesign.com";
+const EMAIL = "reachus@recreatorsdesign.com";
 const PHONE_DISPLAY = "+91 98112 47795";
 const PHONE_TEL = "tel:+919811247795";
 
@@ -86,8 +86,7 @@ export default function PackagingFooter() {
             <address className="!mt-4 !flex !max-w-sm !items-start !gap-2 !not-italic !text-xs sm:!text-sm !leading-relaxed !text-neutral-600">
               <MapPin className="!mt-0.5 !h-4 !w-4 !shrink-0 !text-[#F04423]" />
               <span>
-                Metro Station, Tower-A, Office No. 910, Spectrum Mall,
-                Sector 75, Noida, Uttar Pradesh 201301
+                Office 910, Tower A, Spectrum@Metro, Sector 75, Noida, Uttar Pradesh – 201301, India
               </span>
             </address>
           </div>

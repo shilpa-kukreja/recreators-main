@@ -16,7 +16,7 @@ import {
 const PHONE_DISPLAY = "+919811247795";
 const PHONE_TEL = "tel:+919811247795";
 const WHATSAPP_NUMBER = "919811247795";
-const EMAIL_ADDRESS = "shilpa@recreatorsdesign.com";
+const EMAIL_ADDRESS = "reachus@recreatorsdesign.com";
 
 const serviceOptions = [
   "Logo",
@@ -349,7 +349,7 @@ export default function PackagingEnquirySection() {
                       onChange={(e) =>
                         setForm((p) => ({ ...p, business: e.target.value }))
                       }
-                      placeholder="Suncomb / Rajwada / Your brand"
+                      placeholder="Your brand"
                       className="!w-full !rounded-xl !border !border-neutral-200 !bg-white !px-4 !py-3.5 !text-sm !text-[#0A0A0B] !placeholder:text-neutral-400 !transition focus:!border-[#0A0A0B] focus:!outline-none focus:!ring-2 focus:!ring-[#0A0A0B]/10"
                     />
                   </div>

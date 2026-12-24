@@ -374,10 +374,11 @@
 // }
 
 
+
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { MessageCircle, ArrowUpRight, Sparkles, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { MessageCircle, ArrowUpRight, X, ChevronLeft, ChevronRight } from "lucide-react";
 
 const WHATSAPP_NUMBER = "919811247795";
 
@@ -541,20 +542,20 @@ export default function PackagingBrandingSection() {
       let closestIdx = 0;
       let closestDist = Infinity;
 
-      const nextProgress = cardRefs.current.map((el, idx) => {
+      const nextProgress = cardRefs.current.map((el) => {
         if (!el) return 0;
         const rect = el.getBoundingClientRect();
         const mid = rect.top + rect.height * 0.5;
         const dist = Math.abs(mid - center);
         if (dist < closestDist) {
           closestDist = dist;
-          closestIdx = idx;
+          closestIdx = cardRefs.current.indexOf(el);
         }
         const raw = 1 - dist / (vh * 0.75);
         return Math.max(0, Math.min(1, raw));
       });
 
-      setActiveIndex(closestIdx);
+      setActiveIndex(closestIdx >= 0 ? closestIdx : 0);
       setCardProgress(nextProgress);
 
       if (sectionRef.current) {
@@ -627,17 +628,17 @@ export default function PackagingBrandingSection() {
             : "drop-shadow(0 14px 30px rgba(15,23,42,0.09))",
         }}
         className={`group !relative !w-full !cursor-pointer !transition-[filter] !duration-300 ${
-          isFull ? "!h-[330px] sm:!h-[395px]" : "!h-[370px] sm:!h-[450px]"
+          isFull ? "!h-auto sm:!h-[395px]" : "!h-auto sm:!h-[450px]"
         }`}
       >
         <div
           style={{ clipPath: CARD_SHAPE, WebkitClipPath: CARD_SHAPE }}
-          className="!relative !h-full !w-full !overflow-hidden !bg-[#0A0A0B]"
+          className="!relative !w-full !overflow-hidden !bg-[#0A0A0B] sm:!h-full"
         >
           <BrandMedia
             src={card.image}
             alt={card.title}
-            className="!h-full !w-full !object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-[1.04]"
+            className="!block !h-auto !w-full !object-contain sm:!h-full sm:!object-cover !transition-transform !duration-700 !ease-out group-hover:!scale-[1.04]"
           />
         </div>
 
@@ -664,6 +665,7 @@ export default function PackagingBrandingSection() {
     <section
       ref={sectionRef}
       id="branding"
+      data-section-progress={sectionProgress.toFixed(2)}
       className="ht-scope !relative !block !overflow-x-clip !border-neutral-200/80 !bg-transparent !py-12 sm:!py-16 !text-neutral-950"
     >
       <style dangerouslySetInnerHTML={{ __html: sectionStyles }} />
@@ -751,11 +753,11 @@ export default function PackagingBrandingSection() {
             onClick={(e) => e.stopPropagation()}
             className="!relative !grid !w-full !max-w-4xl !grid-cols-1 md:!grid-cols-12 !overflow-hidden !rounded-[2rem] !border !border-white/15 !bg-white !shadow-2xl"
           >
-            <div className="!relative !h-72 md:!col-span-7 md:!h-[460px] !bg-[#0A0A0B]">
+            <div className="!relative !h-auto !w-full md:!col-span-7 md:!h-[460px] !bg-[#0A0A0B]">
               <BrandMedia
                 src={selectedBrand.image}
                 alt={selectedBrand.title}
-                className="!h-full !w-full !object-cover"
+                className="!block !h-auto !w-full !object-contain md:!h-full md:!object-cover"
               />
             </div>
 

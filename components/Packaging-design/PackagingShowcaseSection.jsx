@@ -794,11 +794,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 
 const servicePills = [
+  "Original concepts",
   "Dielines",
   "3D previews ",
   "3D-printed samples",
   "Print-ready master files",
-  "Original concepts",
 ];
 
 // const HERO_IMAGE = "/assets/images/landing-page/hero.webp";

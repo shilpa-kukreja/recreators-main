@@ -984,7 +984,6 @@
 // }
 
 
-
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -998,7 +997,6 @@ import {
   X,
 } from "lucide-react";
 
-// ✅ FIX 1: "Packaging" now points to #work (the real id on PackagingShowcaseSection)
 const navLinks = [
   { name: "Packaging", href: "#work", id: "work" },
   { name: "Branding", href: "#branding", id: "branding" },
@@ -1018,9 +1016,11 @@ const drawerExtraLinks = [
 
 const allSectionLinks = [...navLinks, ...drawerExtraLinks];
 
+// ✅ Replace mobileSrc with your actual mobile hero image path
 const heroSlides = [
   {
     src: "/assets/images/landing-page/Mainbanner(1).png",
+    mobileSrc: "/assets/images/landing-page/CoverBanner5.png",
     alt: "FMCG, food, and personal care packaging design showcase",
     tag: "FMCG & Retail Shelf Impact",
     stat: "110%",
@@ -1057,7 +1057,6 @@ const heroStyles = `
     font-weight: 400 !important;
   }
 
-  /* ✅ FIX 2b: scroll-margin so any native anchor jump also clears the header */
   #work,
   #branding,
   #3d-visuals,
@@ -1108,7 +1107,6 @@ export default function PackagingHero() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  // ✅ FIX 3: initial active section is now "work", not "packaging-showcase"
   const [activeSection, setActiveSection] = useState("work");
 
   const currentSlide = heroSlides[activeSlide];
@@ -1185,7 +1183,6 @@ export default function PackagingHero() {
     setMousePos({ x, y });
   };
 
-  // ✅ FIX 2a: manual scroll with header offset so headings aren't hidden under the navbar
   const handleSectionJump = (e, href, id) => {
     e.preventDefault();
     setDrawerOpen(false);
@@ -1221,13 +1218,13 @@ export default function PackagingHero() {
     >
       <style dangerouslySetInnerHTML={{ __html: heroStyles }} />
 
-     <header
-  className={`!fixed !top-0 !left-0 !right-0 !z-50 !w-full !transition-all !duration-300 ${
-    isScrolled
-      ? "!bg-white/95 !backdrop-blur-md !shadow-[0_4px_20px_rgba(10,10,11,0.08)] !border-b !border-neutral-200/80"
-      : "!bg-transparent"
-  }`}
->
+      <header
+        className={`!fixed !top-0 !left-0 !right-0 !z-50 !w-full !transition-all !duration-300 ${
+          isScrolled
+            ? "!bg-white/95 !backdrop-blur-md !shadow-[0_4px_20px_rgba(10,10,11,0.08)] !border-b !border-neutral-200/80"
+            : "!bg-transparent"
+        }`}
+      >
         <div className="!mx-auto !flex !h-16 !max-w-7xl !items-center !justify-between !px-4 sm:!px-6 lg:!px-8">
           <a
             href="#top"
@@ -1383,7 +1380,6 @@ export default function PackagingHero() {
           </h1>
 
           <div className="!mt-4 !flex !flex-wrap !items-center !justify-center !gap-2.5">
-            {/* ✅ FIX 4: href + id now match the real #work section */}
             <a
               href="#work"
               onClick={(e) => handleSectionJump(e, "#work", "work")}
@@ -1401,12 +1397,14 @@ export default function PackagingHero() {
             </a>
           </div>
 
+          {/* ==================== HERO IMAGE ==================== */}
           <div
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             className="!relative !mx-auto !mt-6 !max-w-6xl !overflow-hidden !bg-transparent"
           >
-            <div className="!relative !h-[300px] sm:!h-[390px] lg:!h-[440px] !w-full">
+            {/* ✅ FIX: h-auto on mobile (natural height), fixed height on desktop */}
+            <div className="!relative !h-auto md:!h-[390px] lg:!h-[440px] !w-full">
               {heroSlides.map((slide, idx) => {
                 const isActive = idx === activeSlide;
                 return (
@@ -1417,17 +1415,24 @@ export default function PackagingHero() {
                         ? `translate3d(${mousePos.x * 0.25}px, ${mousePos.y * 0.25}px, 0) scale(1.03)`
                         : "scale(1.08)",
                     }}
-                    className={`!absolute !inset-0 !transition-all !duration-700 !ease-out ${
+                    className={`!transition-all !duration-700 !ease-out ${
                       isActive
-                        ? "!opacity-100 !z-10"
-                        : "!opacity-0 !z-0 !pointer-events-none"
+                        ? "!relative !z-10 !opacity-100 md:!absolute md:!inset-0"
+                        : "!absolute !inset-0 !z-0 !opacity-0 !pointer-events-none"
                     }`}
                   >
-                    <img
-                      src={slide.src}
-                      alt={slide.alt}
-                      className="!h-full !w-full !object-contain"
-                    />
+                    {/* ✅ Mobile → mobileSrc at natural ratio. Desktop → src filling the box */}
+                    <picture className="!block !h-auto !w-full md:!h-full">
+                      <source
+                        media="(max-width: 767px)"
+                        srcSet={slide.mobileSrc}
+                      />
+                      <img
+                        src={slide.src}
+                        alt={slide.alt}
+                        className="!block !h-auto !w-full md:!h-full md:!object-contain"
+                      />
+                    </picture>
                   </div>
                 );
               })}

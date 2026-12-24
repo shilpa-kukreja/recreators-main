@@ -727,7 +727,7 @@ const useCases = [
     detail: "Focused packaging concepts in 1–2 days; full ranges and identity systems in 3–6 days.",
     preset: "Motion & CGI Ready",
   },
-   {
+  {
     id: "production",
     label: "Made to work in the real world.",
     detail: "Every pack is checked for the shelf, the screen and the printing press.",
@@ -736,7 +736,7 @@ const useCases = [
 ];
 
 const renderSubjects = [
-   {
+  {
     id: "cobalt",
     tab: "Cobalt card",
     caption: "Cobalt identity · 3D visual",
@@ -752,7 +752,6 @@ const renderSubjects = [
     finalImage: "/assets/images/landing-page/3d/RC02.png",
     accent: "#E61C6D",
   },
-
 ];
 
 const motionReels = [
@@ -800,7 +799,6 @@ const motionReels = [
   },
 ];
 
-// Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)
 const sectionStyles = `
   .ht-scope,
   .ht-scope * {
@@ -847,7 +845,6 @@ const sectionStyles = `
   }
 `;
 
-// Reel cards: bottom-right cut (same 8% as the packaging carousel cards)
 const REEL_SHAPE = "polygon(0 0, 100% 0, 100% 92%, 92% 100%, 0 100%)";
 const REEL_POINTS = "0,0 100,0 100,92 92,100 0,100";
 
@@ -904,11 +901,13 @@ function ReelCard({ reel, reelsPaused, onOpen }) {
   const videoRef = useRef(null);
   const [videoFailed, setVideoFailed] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
-  const [muted, setMuted] = useState(true);
 
   useEffect(() => {
     const el = videoRef.current;
     if (!el || videoFailed) return;
+
+    el.muted = true;
+    el.defaultMuted = true;
 
     if (reelsPaused) {
       el.pause();
@@ -918,26 +917,6 @@ function ReelCard({ reel, reelsPaused, onOpen }) {
         playPromise.catch(() => {});
       }
     }
-  }, [reelsPaused, videoFailed]);
-
-  useEffect(() => {
-    const el = videoRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (videoFailed) return;
-        if (entry.isIntersecting && !reelsPaused) {
-          el.play().catch(() => {});
-        } else {
-          el.pause();
-        }
-      },
-      { threshold: 0.25 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
   }, [reelsPaused, videoFailed]);
 
   return (
@@ -957,7 +936,7 @@ function ReelCard({ reel, reelsPaused, onOpen }) {
             poster={!posterFailed ? reel.poster : undefined}
             autoPlay={!reelsPaused}
             loop
-            muted={muted}
+            muted
             playsInline
             preload="metadata"
             onError={() => setVideoFailed(true)}
@@ -1011,6 +990,73 @@ function ReelCard({ reel, reelsPaused, onOpen }) {
   );
 }
 
+/* ==================== NEW: Horizontal Auto-Scrolling Marquee ==================== */
+function ReelMarquee({ reels, reelsPaused, onOpen }) {
+  const trackRef = useRef(null);
+  const offsetRef = useRef(0);
+  const [paused, setPaused] = useState(false);
+  const lastTimeRef = useRef(0);
+  const rafRef = useRef(null);
+  const SPEED = 60; // px per second — smooth, slow marquee
+
+  useEffect(() => {
+    let mounted = true;
+
+    const tick = (t) => {
+      if (!mounted) return;
+      if (!lastTimeRef.current) lastTimeRef.current = t;
+      const dt = Math.min((t - lastTimeRef.current) / 1000, 0.1);
+      lastTimeRef.current = t;
+
+      const track = trackRef.current;
+      if (track && !paused && !reelsPaused) {
+        const halfWidth = track.scrollWidth / 2;
+        if (halfWidth > 0) {
+          offsetRef.current -= SPEED * dt;
+          if (Math.abs(offsetRef.current) >= halfWidth) {
+            offsetRef.current = 0;
+          }
+          track.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
+        }
+      }
+
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      mounted = false;
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      lastTimeRef.current = 0;
+    };
+  }, [paused, reelsPaused]);
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => setPaused(false)}
+      className="!relative !w-full !overflow-hidden"
+    >
+      <div
+        ref={trackRef}
+        className="!flex !gap-4 !will-change-transform"
+      >
+        {[...reels, ...reels].map((reel, idx) => (
+          <div key={`${reel.id}-${idx}`} className="!w-[235px] !shrink-0">
+            <ReelCard
+              reel={reel}
+              reelsPaused={reelsPaused}
+              onOpen={onOpen}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Packaging3DVisualsSection() {
   const sectionRef = useRef(null);
   const frameRef = useRef(null);
@@ -1023,6 +1069,16 @@ export default function Packaging3DVisualsSection() {
   const [isScanning, setIsScanning] = useState(false);
   const [reelsPaused, setReelsPaused] = useState(false);
   const [activeReel, setActiveReel] = useState(null);
+  // ✅ NEW: detect below-desktop to swap grid ↔ marquee
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const handler = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
 
   const currentSubject = renderSubjects[subjectIndex];
   const currentUseCase = useCases[activeUseCase];
@@ -1209,59 +1265,57 @@ export default function Packaging3DVisualsSection() {
           {/* Right Column: Editorial Copy & Use-Case Rows */}
           <div className="lg:!col-span-6 lg:!h-[540px] lg:!min-h-[540px] !flex !flex-col !justify-between">
             <div className="!flex !flex-col">
-            <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.15rem] !font-light !leading-[1.02] !tracking-[-0.035em] !text-neutral-950">
-               Why brands,{" "}
-              <span className="wa-text-gradient !tracking-[-0.01em]">
-                choose
-              </span>
-              <span className="wa-text-gradient !mt-1 !block !tracking-[-0.01em]">
-                Recreators.
-              </span>
-            </h2>
+              <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.15rem] !font-light !leading-[1.02] !tracking-[-0.035em] !text-neutral-950">
+                Why brands,{" "}
+                <span className="wa-text-gradient !tracking-[-0.01em]">
+                  choose
+                </span>
+                <span className="wa-text-gradient !mt-1 !block !tracking-[-0.01em]">
+                  Recreators.
+                </span>
+              </h2>
 
-            <p className="!mt-4 !max-w-xl !text-sm sm:!text-base !leading-relaxed !text-neutral-600">
-             Creative enough to stand out. Precise enough to print right the first time.
-            </p>
+              <p className="!mt-4 !max-w-xl !text-sm sm:!text-base !leading-relaxed !text-neutral-600">
+                Creative enough to stand out. Precise enough to print right the first time.
+              </p>
 
-            <div className="!mt-5 !border-y !border-neutral-200">
-              {useCases.map((item, idx) => {
-                const active = idx === activeUseCase;
+              <div className="!mt-5 !border-y !border-neutral-200">
+                {useCases.map((item, idx) => {
+                  const active = idx === activeUseCase;
 
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onMouseEnter={() => setActiveUseCase(idx)}
-                    onFocus={() => setActiveUseCase(idx)}
-                    onClick={() => setActiveUseCase(idx)}
-                    aria-pressed={active}
-                    className={`group !grid !w-full !grid-cols-1 sm:!grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)] !items-start sm:!items-center !gap-2 sm:!gap-6 !border-b !border-neutral-200 last:!border-b-0 !px-1 !py-3.5 sm:!py-4 !text-left !transition-all !duration-300 ${
-                      active ? "!bg-white/60" : "hover:!bg-neutral-50/70"
-                    }`}
-                  >
-                    {/* Left column: heading and active indicator */}
-                    <span className="!flex !items-start !gap-3">
-                      <span
-                        aria-hidden="true"
-                        className={`!mt-[7px] !h-2.5 !w-2.5 !shrink-0 !rounded-full !transition-all !duration-300 ${
-                          active
-                            ? "!scale-110 !bg-[#F04423] !shadow-[0_0_12px_rgba(240,68,35,0.3)]"
-                            : "!bg-neutral-300 group-hover:!bg-[#F04423]"
-                        }`}
-                      />
-                      <span className="use-case-label !text-sm sm:!text-base lg:!text-[15px] !leading-snug !text-neutral-950">
-                        {item.label}
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onMouseEnter={() => setActiveUseCase(idx)}
+                      onFocus={() => setActiveUseCase(idx)}
+                      onClick={() => setActiveUseCase(idx)}
+                      aria-pressed={active}
+                      className={`group !grid !w-full !grid-cols-1 sm:!grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)] !items-start sm:!items-center !gap-2 sm:!gap-6 !border-b !border-neutral-200 last:!border-b-0 !px-1 !py-3.5 sm:!py-4 !text-left !transition-all !duration-300 ${
+                        active ? "!bg-white/60" : "hover:!bg-neutral-50/70"
+                      }`}
+                    >
+                      <span className="!flex !items-start !gap-3">
+                        <span
+                          aria-hidden="true"
+                          className={`!mt-[7px] !h-2.5 !w-2.5 !shrink-0 !rounded-full !transition-all !duration-300 ${
+                            active
+                              ? "!scale-110 !bg-[#F04423] !shadow-[0_0_12px_rgba(240,68,35,0.3)]"
+                              : "!bg-neutral-300 group-hover:!bg-[#F04423]"
+                          }`}
+                        />
+                        <span className="use-case-label !text-sm sm:!text-base lg:!text-[15px] !leading-snug !text-neutral-950">
+                          {item.label}
+                        </span>
                       </span>
-                    </span>
 
-                    {/* Right column: supporting description */}
-                    <span className="!pl-[22px] sm:!pl-0 !text-xs sm:!text-sm !leading-relaxed !text-neutral-600 !transition-colors group-hover:!text-neutral-900">
-                      {item.detail}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                      <span className="!pl-[22px] sm:!pl-0 !text-xs sm:!text-sm !leading-relaxed !text-neutral-600 !transition-colors group-hover:!text-neutral-900">
+                        {item.detail}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="!mt-6 lg:!mt-4 !flex !flex-wrap !items-center !gap-4">
@@ -1292,16 +1346,25 @@ export default function Packaging3DVisualsSection() {
         <div className="!mt-16 sm:!mt-20 !rounded-sm !border !border-neutral-200/80 !bg-neutral-50/80 !p-4 sm:!p-6 !shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
           <div className="!mb-4 !flex !flex-wrap !items-center !justify-between !gap-3 !px-1" />
 
-          <div className="!flex !gap-4 !overflow-x-auto !pb-2 lg:!grid lg:!grid-cols-6 lg:!overflow-visible lg:!pb-0">
-            {motionReels.map((reel) => (
-              <ReelCard
-                key={reel.id}
-                reel={reel}
-                reelsPaused={reelsPaused}
-                onOpen={setActiveReel}
-              />
-            ))}
-          </div>
+          {/* ✅ MOBILE: auto-scrolling horizontal marquee. DESKTOP: 6-col grid */}
+          {isMobile ? (
+            <ReelMarquee
+              reels={motionReels}
+              reelsPaused={reelsPaused}
+              onOpen={setActiveReel}
+            />
+          ) : (
+            <div className="!grid !grid-cols-6 !gap-4">
+              {motionReels.map((reel) => (
+                <ReelCard
+                  key={reel.id}
+                  reel={reel}
+                  reelsPaused={reelsPaused}
+                  onOpen={setActiveReel}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

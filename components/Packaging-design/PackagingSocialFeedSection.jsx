@@ -378,7 +378,6 @@
 //   );
 // }
 
-
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -462,7 +461,6 @@ const centerReel = {
   poster: "/assets/images/landing-page/social/kokumba-poster.webp",
 };
 
-// Inline CSS — Helvetica-Thin everywhere, all weights forced to 400 (regular)
 const sectionStyles = `
   .ht-scope,
   .ht-scope * {
@@ -505,7 +503,6 @@ const sectionStyles = `
   }
 `;
 
-// Feed cards: bottom-right cut (same 8% as the packaging carousel & 3D reel cards)
 const CARD_SHAPE = "polygon(0 0, 100% 0, 100% 92%, 92% 100%, 0 100%)";
 const CARD_POINTS = "0,0 100,0 100,92 92,100 0,100";
 
@@ -562,12 +559,21 @@ function FeedCard({ item }) {
   );
 }
 
-function VerticalMarqueeColumn({ items, direction = "up", paused = false, speed = 0.45 }) {
+function VerticalMarqueeColumn({
+  items,
+  direction = "up",
+  paused = false,
+  speed = 0.45,
+  isMobile = false,
+}) {
   const trackRef = useRef(null);
   const offsetRef = useRef(0);
   const [translateY, setTranslateY] = useState(0);
 
   useEffect(() => {
+    // ✅ Skip the animation entirely on mobile — column is static stacked cards
+    if (isMobile) return;
+
     let rafId = 0;
     let lastTime = performance.now();
 
@@ -600,12 +606,24 @@ function VerticalMarqueeColumn({ items, direction = "up", paused = false, speed 
 
     rafId = window.requestAnimationFrame(step);
     return () => window.cancelAnimationFrame(rafId);
-  }, [direction, paused, speed]);
+  }, [direction, paused, speed, isMobile]);
 
+  // ✅ MOBILE: Show ALL items stacked vertically, static, one after another
+  if (isMobile) {
+    return (
+      <div className="!relative !flex !flex-col !gap-4">
+        {items.map((item) => (
+          <FeedCard key={item.id} item={item} />
+        ))}
+      </div>
+    );
+  }
+
+  // ✅ DESKTOP: Original marquee (duplicated items, fixed height, animated)
   const duplicated = [...items, ...items];
 
   return (
-    <div className="!relative !h-[540px] sm:!h-[620px] !overflow-hidden !rounded-sm">
+    <div className="!relative !h-[620px] !overflow-hidden !rounded-sm">
       <div
         ref={trackRef}
         style={{ transform: `translate3d(0, ${translateY.toFixed(2)}px, 0)` }}
@@ -625,6 +643,15 @@ export default function PackagingSocialFeedSection() {
   const [muted, setMuted] = useState(true);
   const [videoFailed, setVideoFailed] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const handler = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
 
   useEffect(() => {
     const el = videoRef.current;
@@ -632,7 +659,7 @@ export default function PackagingSocialFeedSection() {
     if (paused) {
       el.pause();
     } else {
-      el.play().catch(() => { });
+      el.play().catch(() => {});
     }
   }, [paused, videoFailed]);
 
@@ -674,18 +701,6 @@ export default function PackagingSocialFeedSection() {
               ))}
             </div>
 
-            {/* Capability Pills */}
-            {/* <div className="!mt-7 !flex !flex-wrap !gap-2">
-              {socialPills.map((pill) => (
-                <span
-                  key={pill}
-                  className="!rounded-full !border !border-neutral-200 !bg-white !px-3.5 !py-2 !text-xs sm:!text-sm !font-semibold !text-neutral-800 !shadow-2xs !transition hover:!border-neutral-950 hover:!bg-neutral-950 hover:!text-white"
-                >
-                  {pill}
-                </span>
-              ))}
-            </div> */}
-
             {/* CTA + Motion Toggle */}
             <div className="!mt-8 !flex !flex-wrap !items-center !gap-3.5">
               <a
@@ -704,39 +719,48 @@ export default function PackagingSocialFeedSection() {
                 className="!inline-flex !cursor-pointer !items-center !gap-2 !rounded-xl !border !border-neutral-200 !bg-white !px-4 !py-3.5 !text-xs !font-bold !text-neutral-900 !transition hover:!border-neutral-950 hover:!bg-neutral-950 hover:!text-white"
               >
                 {paused ? <Play className="!h-4 !w-4" /> : <Pause className="!h-4 !w-4" />}
-                <span>{paused ? "Resume feed" : "Pause feed"}</span>
+                <span>
+                  {paused
+                    ? isMobile
+                      ? "Play video"
+                      : "Resume feed"
+                    : isMobile
+                      ? "Pause video"
+                      : "Pause feed"}
+                </span>
               </button>
             </div>
           </div>
 
-          {/* Right 3-Column Counter-Scrolling Feed + Center Phone Reel */}
+          {/* Right Column */}
           <div
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             className="lg:!col-span-7 !relative"
           >
-            {/* Top & Bottom White Edge Fades */}
+            {/* ✅ Hide fade overlays on mobile — they'd cover the first/last stacked card */}
             <div
               aria-hidden="true"
-              className="!pointer-events-none !absolute !top-0 !left-0 !right-0 !z-20 !h-20 !bg-gradient-to-b !from-white !to-transparent"
+              className="!hidden sm:!block !pointer-events-none !absolute !top-0 !left-0 !right-0 !z-20 !h-20 !bg-gradient-to-b !from-white !to-transparent"
             />
             <div
               aria-hidden="true"
-              className="!pointer-events-none !absolute !bottom-0 !left-0 !right-0 !z-20 !h-20 !bg-gradient-to-t !from-white !to-transparent"
+              className="!hidden sm:!block !pointer-events-none !absolute !bottom-0 !left-0 !right-0 !z-20 !h-20 !bg-gradient-to-t !from-white !to-transparent"
             />
 
             <div className="!grid !grid-cols-1 sm:!grid-cols-12 !gap-4 !items-center">
-              {/* Left Column: Running UP */}
+              {/* Left Column */}
               <div className="sm:!col-span-4">
                 <VerticalMarqueeColumn
                   items={leftColumnItems}
                   direction="up"
                   paused={paused}
                   speed={0.48}
+                  isMobile={isMobile}
                 />
               </div>
 
-              {/* Middle Column: Centered Phone Video Reel */}
+              {/* Middle Column: Phone Video Reel */}
               <div className="sm:!col-span-4 !flex !items-center !justify-center">
                 <div className="!relative !h-[470px] sm:!h-[520px] !w-[255px] sm:!w-full !overflow-hidden !rounded-[2.6rem] !border-[7px] !border-[#0A0A0B] !bg-[#0A0A0B] !shadow-[0_32px_85px_rgba(10,10,11,0.24)] !ring-1 !ring-black/10">
                   <div
@@ -775,7 +799,6 @@ export default function PackagingSocialFeedSection() {
                     </div>
                   )}
 
-                  {/* Reel Controls */}
                   <div className="!absolute !bottom-4 !left-3.5 !right-3.5 !z-20 !flex !items-center !justify-between !gap-2">
                     {!videoFailed && (
                       <button
@@ -795,13 +818,14 @@ export default function PackagingSocialFeedSection() {
                 </div>
               </div>
 
-              {/* Right Column: Running DOWN */}
+              {/* Right Column */}
               <div className="sm:!col-span-4">
                 <VerticalMarqueeColumn
                   items={rightColumnItems}
                   direction="down"
                   paused={paused}
                   speed={0.48}
+                  isMobile={isMobile}
                 />
               </div>
             </div>

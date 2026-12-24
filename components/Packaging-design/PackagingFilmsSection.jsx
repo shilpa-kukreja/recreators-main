@@ -197,7 +197,6 @@ export default function PackagingFilmsSection() {
 
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         {/* Header Row */}
-
         <div className="!mb-12 !flex !flex-col !items-start !justify-between !gap-6 md:!flex-row md:!items-end">
           <div className="!max-w-2xl">
             <h2 className="!text-4xl sm:!text-5xl lg:!text-[3.85rem] !font-light !leading-[1.01] !tracking-[-0.035em] !text-neutral-950">
@@ -235,7 +234,7 @@ export default function PackagingFilmsSection() {
                   {row.map((quote, index) => (
                     <React.Fragment key={quote}>
                       {index !== 0 && (
-                        <span className="!mx-3 sm:!mx-4 !h-5 !w-px !shrink-0  !bg-neutral-800" />
+                        <span className="!mx-3 sm:!mx-4 !h-5 !w-px !shrink-0 !bg-neutral-800" />
                       )}
 
                       <span className="!text-sm sm:!text-base !font-semibold !leading-relaxed !text-neutral-800 !transition-colors hover:!text-orange-600">
@@ -261,31 +260,30 @@ export default function PackagingFilmsSection() {
           </div>
         </div>
 
-
-        {/* Asymmetric Cinema Grid */}
+        {/* Asymmetric Cinema Grid — aspect ratios on mobile, fixed heights on desktop */}
         <div className="!grid !grid-cols-1 !gap-5 lg:!grid-cols-12">
           <FilmCard
             item={heroFilm}
             onOpen={setActiveFilm}
-            className="!h-[340px] sm:!h-[440px] lg:!col-span-8"
+            className="!aspect-[16/9] sm:!aspect-auto sm:!h-[440px] lg:!col-span-8"
           />
 
           <FilmCard
             item={tallFilm}
             onOpen={setActiveFilm}
-            className="!h-[380px] sm:!h-[440px] lg:!col-span-4"
+            className="!aspect-[4/5] sm:!aspect-auto sm:!h-[440px] lg:!col-span-4"
           />
 
           <FilmCard
             item={bottomLeftFilm}
             onOpen={setActiveFilm}
-            className="!h-[290px] sm:!h-[340px] lg:!col-span-6"
+            className="!aspect-[5/3] sm:!aspect-auto sm:!h-[340px] lg:!col-span-6"
           />
 
           <FilmCard
             item={bottomRightFilm}
             onOpen={setActiveFilm}
-            className="!h-[290px] sm:!h-[340px] lg:!col-span-6"
+            className="!aspect-[5/3] sm:!aspect-auto sm:!h-[340px] lg:!col-span-6"
           />
         </div>
       </div>
@@ -370,10 +368,11 @@ export default function PackagingFilmsSection() {
                       key={film.id}
                       type="button"
                       onClick={() => setActiveFilm(film)}
-                      className={`!cursor-pointer !truncate !rounded-lg !px-2.5 !py-1.5 !text-[11px] !font-semibold !transition ${activeFilm.id === film.id
-                        ? "!bg-white !text-neutral-950"
-                        : "!bg-white/10 !text-neutral-300 hover:!bg-white/20"
-                        }`}
+                      className={`!cursor-pointer !truncate !rounded-lg !px-2.5 !py-1.5 !text-[11px] !font-semibold !transition ${
+                        activeFilm.id === film.id
+                          ? "!bg-white !text-neutral-950"
+                          : "!bg-white/10 !text-neutral-300 hover:!bg-white/20"
+                      }`}
                     >
                       0{idx + 1} · {film.title.split(" ")[0]}
                     </button>
