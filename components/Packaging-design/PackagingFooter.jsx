@@ -159,7 +159,7 @@ export default function PackagingFooter() {
             · {EMAIL} · {PHONE_DISPLAY}
           </p>
 
-          <nav
+          {/* <nav
             aria-label="Footer navigation"
             className="!flex !flex-wrap !items-center !gap-x-6 !gap-y-2"
           >
@@ -173,7 +173,7 @@ export default function PackagingFooter() {
                 <ArrowUpRight className="!h-3.5 !w-3.5 !opacity-0 !-translate-x-1 !transition-all !duration-200 group-hover:!opacity-100 group-hover:!translate-x-0" />
               </Link>
             ))}
-          </nav>
+          </nav> */}
         </div>
       </div>
     </footer>
