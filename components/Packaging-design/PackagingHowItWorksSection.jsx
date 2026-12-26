@@ -37,7 +37,7 @@ const steps = [
     badge: "Production ready",
     description:
       "We make everything and send you files that are ready for print, your website and your ads.",
-    deliverables: ["Print dielines", "4K renders", "Source & ad kits"],
+    deliverables: ["Print dielines", "4K renders", "File kits"],
     accent: "#C5F021",
     Icon: PackageCheck,
   },

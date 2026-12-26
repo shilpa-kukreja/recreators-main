@@ -51,7 +51,7 @@ export default function FloatingBookNowButton() {
         className="book-now-btn group !fixed !right-0 !top-1/2 !z-50 !-translate-y-1/2 !flex !cursor-pointer !items-center !gap-2 !rounded-l-2xl !border !border-r-0 !border-white/25 !px-3 !py-5 !text-xs !font-bold !uppercase !tracking-[0.18em] !text-white !transition-all !duration-300 hover:!pr-4 sm:!px-3.5 sm:!py-6 sm:!text-[13px]"
       >
         <CalendarCheck className="!h-4 !w-4 !rotate-90 !transition-transform !duration-300 group-hover:!scale-110" />
-        <span className="!rotate-180">Book Now</span>
+        <span className="!rotate-180">Book Free Appointment</span>
       </button>
     </>
   );
