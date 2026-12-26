@@ -1285,13 +1285,13 @@ export default function PackagingHero() {
           }`}
         >
           <div className="!flex !min-h-0 !flex-1 !flex-col !overflow-y-auto !pr-1">
-            <div className="!flex !items-center !justify-between !border-b !border-white/10 !pb-4">
-              <div className="!flex !items-center !gap-2">
-                <span className="!h-2 !w-2 !rounded-full !bg-[#C5F021]" />
+            <div className="!flex !items-center !justify-between  !border-white/10 !pb-4">
+              {/* <div className="!flex !items-center !gap-2">
+                <span className="!h-2 !w-2 !rounded-full !bg-[#E61C6D]" />
                 <span className="!text-xs !font-extrabold !uppercase !tracking-[0.18em] !text-neutral-300">
                   Jump to section
                 </span>
-              </div>
+              </div> */}
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
@@ -1312,7 +1312,7 @@ export default function PackagingHero() {
                     onClick={(e) => handleSectionJump(e, sec.href, sec.id)}
                     className={`!flex !items-center !justify-between !rounded-xl !px-4 !py-3 !text-sm !font-bold !transition ${
                       isActive
-                        ? "!bg-white/12 !text-[#C5F021] !ring-1 !ring-white/15"
+                        ? "!bg-white/12 wa-text-gradient !ring-1 !ring-white/15"
                         : "!text-neutral-200 hover:!bg-white/5 hover:!text-white"
                     }`}
                   >

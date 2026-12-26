@@ -180,7 +180,7 @@ export default function PackagingEnquirySection() {
     setSubmitted(false);
   };
 
-  return (
+  return (      
     <section
       id="enquiry"
       className="ht-scope !relative !block !border-neutral-200/90 !bg-transparent !py-5 sm:!py-16 !text-[#0A0A0B] !overflow-x-clip"
@@ -279,7 +279,7 @@ export default function PackagingEnquirySection() {
             <div className="!relative !overflow-hidden !rounded-sm !border !border-neutral-200/90 !bg-neutral-50/75 !p-6 sm:!p-9 !shadow-[0_28px_80px_rgba(10,10,11,0.09)]">
               {submitted ? (
                 <div className="!rounded-[1.75rem] !border !border-neutral-200 !bg-white !p-8 !text-center !shadow-xs">
-                  <div className="!mx-auto !mb-4 !flex !h-14 !w-14 !items-center !justify-center !rounded-full !bg-[#0A0A0B] !text-[#C5F021]">
+                  <div className="!mx-auto !mb-4 !flex !h-14 !w-14 !items-center !justify-center !rounded-full !bg-[#0A0A0B] wa-text-gradient">
                     <Check className="!h-6 !w-6" />
                   </div>
                   <h3 className="!text-2xl !font-black !tracking-tight !text-[#0A0A0B]">
@@ -403,7 +403,7 @@ export default function PackagingEnquirySection() {
                             aria-pressed={active}
                             className={`!inline-flex !cursor-pointer !items-center !gap-1.5 !rounded-full !px-4 !py-2.5 !text-xs sm:!text-sm !font-semibold !transition-all !duration-200 ${
                               active
-                                ? "!border !border-[#0A0A0B] !bg-[#0A0A0B] !text-[#C5F021] !shadow-[0_8px_20px_rgba(10,10,11,0.14)]"
+                                ? "!border !border-[#0A0A0B] !bg-[#0A0A0B] !text-white !shadow-[0_8px_20px_rgba(10,10,11,0.14)]"
                                 : "!border !border-neutral-200 !bg-white !text-neutral-700 hover:!-translate-y-0.5 hover:!border-[#0A0A0B] hover:!text-[#0A0A0B]"
                             }`}
                           >

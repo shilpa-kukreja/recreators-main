@@ -787,6 +787,8 @@
 //   );
 // }
 
+
+
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -907,10 +909,19 @@ export default function PackagingShowcaseSection() {
   const lastTimeRef = useRef(0);
   const dragRef = useRef({ active: false, startX: 0, startOffset: 0 });
 
+  // ✅ NEW: speed ref that changes based on screen size
+  const speedRef = useRef(90);
+
   useEffect(() => {
     const track = trackRef.current;
     const viewport = viewportRef.current;
     if (!track) return;
+
+    // ✅ NEW: pick speed based on mobile vs desktop
+    const updateSpeed = () => {
+      speedRef.current = window.innerWidth < 640 ? 200 : 90;
+    };
+    updateSpeed();
 
     const measure = () => {
       if (track.children.length < 2) return;
@@ -918,6 +929,7 @@ export default function PackagingShowcaseSection() {
       const second = track.children[1];
       const w = second.offsetLeft - first.offsetLeft;
       if (w > 0) loopWidthRef.current = w;
+      updateSpeed();
     };
 
     measure();
@@ -931,7 +943,6 @@ export default function PackagingShowcaseSection() {
     window.addEventListener("resize", measure);
 
     let mounted = true;
-    const SPEED = 90;
 
     const tick = (t) => {
       if (!mounted) return;
@@ -942,7 +953,7 @@ export default function PackagingShowcaseSection() {
       const loopWidth = loopWidthRef.current;
       if (loopWidth > 0) {
         if (!dragRef.current.active) {
-          offsetRef.current -= SPEED * dt;
+          offsetRef.current -= speedRef.current * dt; // ✅ uses dynamic speed
         }
         while (offsetRef.current <= -loopWidth) offsetRef.current += loopWidth;
         while (offsetRef.current > 0) offsetRef.current -= loopWidth;

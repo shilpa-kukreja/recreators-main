@@ -174,7 +174,7 @@ export default function PackagingInquirySection() {
                       aria-pressed={active}
                       className={`!inline-flex !cursor-pointer !items-center !gap-2 !rounded-full !px-4.5 !py-2.5 !text-sm !font-semibold !transition-all !duration-200 ${
                         active
-                          ? "!border !border-[#0A0A0B] !bg-[#0A0A0B] !text-[#C5F021] !shadow-[0_10px_24px_rgba(10,10,11,0.16)]"
+                          ? "!border !border-[#0A0A0B] !bg-[#0A0A0B] wa-text-gradient !shadow-[0_10px_24px_rgba(10,10,11,0.16)]"
                           : "!border !border-neutral-200 !bg-white !text-neutral-800 !shadow-2xs hover:!-translate-y-0.5 hover:!border-neutral-950"
                       }`}
                     >
@@ -209,7 +209,7 @@ export default function PackagingInquirySection() {
                     >
                       <span
                         className={`!h-2 !w-2 !rounded-full ${
-                          active ? "!bg-[#C5F021]" : "!bg-neutral-300"
+                          active ? "wa-gradient" : "!bg-neutral-300"
                         }`}
                       />
                       <span>{stage}</span>

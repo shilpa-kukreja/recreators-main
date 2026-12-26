@@ -991,13 +991,28 @@ function ReelCard({ reel, reelsPaused, onOpen }) {
 }
 
 /* ==================== NEW: Horizontal Auto-Scrolling Marquee ==================== */
+/* ==================== NEW: Horizontal Auto-Scrolling Marquee ==================== */
 function ReelMarquee({ reels, reelsPaused, onOpen }) {
   const trackRef = useRef(null);
   const offsetRef = useRef(0);
   const [paused, setPaused] = useState(false);
   const lastTimeRef = useRef(0);
   const rafRef = useRef(null);
-  const SPEED = 60; // px per second — smooth, slow marquee
+  // ✅ NEW: responsive speed — fast on phones, gentle on tablet/desktop
+  const speedRef = useRef(160);
+
+  // ✅ NEW: keep speed in sync with viewport width
+  useEffect(() => {
+    const updateSpeed = () => {
+      const w = window.innerWidth;
+      if (w < 640) speedRef.current = 200;        // phones — fast
+      else if (w < 1024) speedRef.current = 140;  // tablet — medium
+      else speedRef.current = 60;                 // desktop — slow
+    };
+    updateSpeed();
+    window.addEventListener("resize", updateSpeed);
+    return () => window.removeEventListener("resize", updateSpeed);
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -1012,7 +1027,8 @@ function ReelMarquee({ reels, reelsPaused, onOpen }) {
       if (track && !paused && !reelsPaused) {
         const halfWidth = track.scrollWidth / 2;
         if (halfWidth > 0) {
-          offsetRef.current -= SPEED * dt;
+          // ✅ uses dynamic speed
+          offsetRef.current -= speedRef.current * dt;
           if (Math.abs(offsetRef.current) >= halfWidth) {
             offsetRef.current = 0;
           }
