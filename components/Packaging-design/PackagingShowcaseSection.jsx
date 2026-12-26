@@ -1013,7 +1013,7 @@ export default function PackagingShowcaseSection() {
       <div className="!relative !z-10 !mx-auto !max-w-7xl !px-4 sm:!px-6 lg:!px-8">
         <div className="!grid !grid-cols-1 !items-center !gap-10 lg:!grid-cols-12 lg:!gap-12">
           <div className="lg:!col-span-6">
-            <h2 className="!text-4xl !font-light !leading-[1.03] !tracking-[-0.03em] !text-neutral-950 sm:!text-5xl lg:!text-[3rem]">
+            <h2 className="!text-3xl !font-light !leading-[1.03] !tracking-[-0.03em] !text-neutral-950 sm:!text-5xl lg:!text-[3rem]">
               Packaging that refuses to{" "}
               <span className="wa-text-gradient !mt-1 !block !tracking-normal">
                 blend in.
