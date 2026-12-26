@@ -117,9 +117,9 @@ export default function PackagingWebAppCtaSection() {
             {/* Left Copy & Scope Switcher */}
             <div className="!max-w-2xl">
               <h2 className="!text-3xl sm:!text-4xl lg:!text-[3.1rem] !font-light !leading-[1.04] !tracking-[-0.03em] !text-white">
-                Need a website or{" "}
+                Need a {" "}
                 <span className="wa-text-gradient">
-                  app too?
+                  website
                 </span>
               </h2>
 
